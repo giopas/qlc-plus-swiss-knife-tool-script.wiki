@@ -69,8 +69,21 @@ Descriptions entered in the Dictionary appear inline in the pool — the main pl
 
 ## Cleaning up clones
 
-- 🧹 **Purge Clones** — unassigns every song currently linked to a clone, clearing the slate for fresh matching. Clone definitions stay in the workspace.
-- 🗑 **Delete Clones from WS** — removes clone function definitions entirely from the in-memory workspace (and unassigns affected songs). Generate afterwards to get a clean file without clone bloat.
+Two buttons deal with generated clones — they differ in **scope** and in **what they touch**:
+
+| | 🧹 Purge Clones | 🗑 Delete Clones from WS |
+|---|---|---|
+| Scope | Active slot only | Whole workspace, all slots |
+| Touches | Song **assignments** only | Clone **function definitions** in the XML |
+| Clone functions | Stay in the workspace | Deleted (incl. legacy unmarked leftovers from pre-v1.1.2 versions) |
+| Affected songs | Unassigned — Re-Match or assign manually | Re-pointed to the surviving original function; unassigned only if none exists |
+| Typical use | "My matches in this slot are wrong, start over" | "Strip all clone bloat from previous generations" |
+
+- 🧹 **Purge Clones** — unassigns the songs in the active slot that are linked to a generated clone, clearing the slate for fresh matching. Nothing is deleted from the workspace.
+- 🗑 **Delete Clones from WS** — removes every generated clone function from the in-memory workspace: clones marked with the `SwissKnifeClone` attribute, legacy `(Setlist)`-suffixed ones, and unmarked structural duplicates left by older versions. Songs assigned to a removed clone are automatically re-pointed to their original function, so assignments (and their VC button display) survive the cleanup.
+
+**To get a clean showfile:** click 🗑 **Delete Clones from WS**, then **Generate QXW**. Generation additionally runs an integrity pass that strips empty or dangling chaser steps and empty leftover `(Auto)` chasers, so the saved file contains no residue from previous iterations.
+
 - ✎ **Rename to CueList** — renames the underlying Chaser in the XML to match its CueList caption, keeping the show file tidy.
 - **Unassign All** — clears every assignment in the active slot (with confirmation).
 
