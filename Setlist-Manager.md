@@ -1,41 +1,99 @@
 # 🎵 Setlist Manager
 
-Build a complete show cue list from a plain-text setlist and map each song to a QLC+ function — without touching any XML by hand.
+Build a complete show cue list from a plain-text setlist and map each song to a QLC+ function — without touching any XML by hand. The **multi-slot architecture** gives every QLC+ CueList in your workspace its own tab, so an entire multi-set show is managed in one session.
+
+---
+
+## Layout
+
+Three-column, FileBot-style view:
+
+| Column | Contents |
+|---|---|
+| **Slots** | One tab per CueList/Chaser pair detected in the workspace, plus `+ Add Slot` / `× Remove Slot` |
+| **Songs** | Your setlist — editable rows with per-song timing |
+| **Function pool** | Every function parsed from the workspace, with usage counts and descriptions |
 
 ---
 
 ## Workflow
 
 ### 1. Load your workspace
-Paste the path to your `.qxw` file in the header bar and click **Load**, or use **Browse…** to pick it from a file dialog. All tabs populate from the same loaded file.
+Open a `.qxw` from the Start screen (drag & drop, Open Workspace, or path mode). Every CueList found gets its own slot tab, auto-linked by position, with the VC CueList caption shown for orientation.
 
 ### 2. Build your setlist
-The left panel is your **setlist** — a list of songs. You can:
-- Type song names directly into the table
-- Paste a plain-text setlist (one song per line) using the **Paste setlist** button
+- Type song names directly into the song table, or
+- **Paste a plain-text setlist** — one song per line, or
+- **Load Slot File** to restore a previously saved per-slot `.txt` (see *Per-slot files* below).
+
+Reorder with the ▲/▼ buttons; add or remove rows as needed.
 
 ### 3. Assign functions
-The right panel shows your **function pool** — every function parsed from the workspace. For each song, pick the matching QLC+ function from the pool. You can:
-- Drag a function row onto a song row
-- Use **Auto-match** to let the tool fuzzy-match names automatically (exact → substring → token → fuzzy)
-- Override any assignment manually
+For each song, pick the matching QLC+ function from the pool:
 
-The pool shows usage counts and marks already-generated clones with ✦.
+- **Auto-match** — the four-stage fuzzy matcher (exact → substring → token → fuzzy) maps all unassigned songs in one click. It always prefers base functions over existing clones when both are present.
+- **Manual** — select a song, click a pool function (or press ◀ Assign).
+- **Bulk assignment** — `Ctrl+click` (⌘+click on macOS) toggles songs in a multi-selection; `Shift+click` range-selects. Clicking a pool function assigns it to **all selected songs at once**; ✕ Clear Song clears them all.
+
+Each assigned song shows a dedicated **origin line** with the function ID, its **VC button caption** (blue monospace), and its dictionary description (italic grey), so you always know exactly what will fire. Songs assigned to a generated clone additionally show `↑ [ID] Parent Name` — the base function the clone came from.
 
 ### 4. Set timing (optional)
-For each song you can set **Fade In**, **Hold**, and **Fade Out** times (in seconds). These are written into the generated Chaser steps.
+Per-song **Fade In**, **Hold**, and **Fade Out** times, written into the generated Chaser steps. `Hold = 0` is treated as QLC+'s "infinite / defer to Common speed" sentinel, so cues wait for your Go. When multiple songs are selected, the timing panel shows "— N songs selected —" and disables.
 
-### 5. Generate QXW
-Click **Generate QXW** to produce a new workspace containing cloned Chaser functions for each assigned song. A native Save dialog opens — choose where to save. Your original file is untouched.
+### 5. Save Songs
+💾 **Save Songs** stores assignments and timing on the server — required before generating. Switching slots **auto-saves silently**, so nothing is lost when you navigate.
 
-### 6. Export PDF
-Click **Export PDF** to produce a formatted setlist document with song names, assigned functions, and timing. A paper/font-size selector appears first.
+### 6. Generate QXW
+**Generate QXW** processes **every slot that has at least one assignment** and produces a single new workspace with cloned Chaser sequences — one click for the whole show. Slots with songs but no assignments are skipped, never wiped. A Save dialog opens; your original file is untouched.
+
+Clones are tagged internally with a `SwissKnifeClone` XML attribute instead of a name suffix, so QLC+'s Show Manager displays **clean song names**. QLC+ ignores the attribute — playback is unaffected. Clone-of-clone chains are prevented: regenerating always traces back to the ultimate original.
+
+### 7. Export
+- **Export PDF** — a formatted per-slot setlist document (song names, functions, timing) with paper/font-size selector. Print it and tape it to the desk.
+- **Export XML text summary** — the raw chaser block as text, for pasting or inspection.
 
 ---
 
-## Tips
+## The function pool
 
-- **Used / Not Used filter** — toggle in the pool toolbar to see only unassigned or already-used functions.
-- **Slot tabs** — if your workspace has multiple CueLists, each gets its own slot tab. Switch between them to manage multiple cue lists in one session.
-- **✦ star** — click the star on a pool row to copy its name into the clipboard for reference.
-- The **Rename to CueList** button renames the underlying Chaser in the XML to match its CueList caption, keeping your show file clean.
+| Marker | Meaning |
+|---|---|
+| ★N | Function is assigned to N songs |
+| ✦ (orange) | Function is a Swiss Knife-generated clone |
+| Used / Unused filter | Show only assigned or only free functions |
+| ↺ refresh | Re-fetch functions with the latest descriptions from the [[Dictionary Manager]] |
+
+Descriptions entered in the Dictionary appear inline in the pool — the main place they help, since they identify which of five similarly named scenes is the right one.
+
+---
+
+## Cleaning up clones
+
+- 🧹 **Purge Clones** — unassigns every song currently linked to a clone, clearing the slate for fresh matching. Clone definitions stay in the workspace.
+- 🗑 **Delete Clones from WS** — removes clone function definitions entirely from the in-memory workspace (and unassigns affected songs). Generate afterwards to get a clean file without clone bloat.
+- ✎ **Rename to CueList** — renames the underlying Chaser in the XML to match its CueList caption, keeping the show file tidy.
+- **Unassign All** — clears every assignment in the active slot (with confirmation).
+
+---
+
+## Per-slot files
+
+Each slot tracks its own `.txt` file path. **Save Slot File** writes the full state, one song per line:
+
+```
+Song title|qxw_id|qxw_name|fade_in|hold|fade_out
+```
+
+**Load Slot File** restores it — assignments, re-match data, and timing all survive a server restart. Session files (`.qsk`) remember the per-slot paths and reload everything automatically (see [[Sessions and Files]]).
+
+---
+
+## Example use cases
+
+**Weekly cover-band gig.** Your master workspace has one polished function per song. Each week: paste the new setlist, hit Auto-match (most titles match instantly), fix the two or three odd ones by hand, Generate QXW, and load the output file on the gig laptop. Ten minutes, no XML.
+
+**Three-set wedding show.** The workspace has three CueLists (Set 1 / Set 2 / Dance). Each gets its own slot tab. Paste each set's songs into its slot, assign, then a single Generate QXW writes all three cue lists into one output file.
+
+**Re-matching an updated setlist.** The band swaps two songs the day before. Load your saved `.qsk` session, edit the two rows, re-run Auto-match (it finds the existing clones and shows their `↑ parent` origin), regenerate. Because the generator traces clones to their originals, repeated regeneration never stacks clones.
+
+**Generic filler cues.** Assign the same "Warm wash" function to all five in-between talking moments at once: Ctrl+click the five rows, click the function — done.

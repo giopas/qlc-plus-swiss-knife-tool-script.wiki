@@ -8,15 +8,19 @@ Common issues and how to fix them.
 
 **Error:** `ModuleNotFoundError: No module named 'flask'`
 
-**Fix:**
+**Easiest fix (macOS / Linux):** run `bash run.sh` — it creates the `.venv` and installs Flask automatically.
+
+**Manual fix:**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate   # macOS / Linux
-pip install flask
+pip install -r requirements.txt
 python3 app.py
 ```
 
 On Windows (Command Prompt):
+
 ```bat
 python -m venv .venv
 .venv\Scripts\activate.bat
@@ -26,49 +30,93 @@ python app.py
 
 ---
 
+## App opens in the browser instead of a native window
+
+Native window mode requires the optional `pywebview` package:
+
+```bash
+.venv/bin/pip install pywebview      # macOS / Linux
+.venv\Scripts\pip install pywebview  # Windows
+```
+
+On Linux, pywebview also needs a GTK WebKit backend (e.g. `sudo apt install gir1.2-webkit2-4.1`). If pywebview can't start, the app falls back to the browser automatically. To *deliberately* use the browser even with pywebview installed, run `python3 app.py --browser`.
+
+---
+
+## Saves silently fail / raw file content appears (native window)
+
+Fixed in **v1.1.1** — all save operations (QXW, PDF, CSV, session, exports) now use a picker chain that works inside pywebview. If you see this, update:
+
+```bash
+cd qlc-plus-swiss-knife-tool-script
+git pull origin main
+```
+
+---
+
 ## Browser doesn't open automatically
 
-The app tries to open `http://localhost:5731` after one second. If it doesn't, open it manually in your browser.
+The app tries to open `http://localhost:5731` after one second. If it doesn't, open the URL manually.
+
+---
+
+## Port 5731 already in use
+
+A previous instance may still be running. Quit it with the sidebar **Quit** button, or find and stop the process (`lsof -i :5731` on macOS/Linux), then relaunch.
 
 ---
 
 ## Can't load a .qxw file
 
-- Make sure the file has a `.qxw` extension — only QLC+ 5.x workspace files are accepted.
-- If you pasted a path, check it is the **full absolute path** (e.g. `/Users/you/show.qxw` on macOS, `C:\Users\you\show.qxw` on Windows).
-- If using Browse, the file picker filters to `.qxw` files automatically.
+- Only QLC+ **5.x** workspace files with a `.qxw` extension are accepted.
+- In path mode, use the **full absolute path** (e.g. `/Users/you/show.qxw`, `C:\Users\you\show.qxw`).
+- Files over 50 MB are rejected by the XML safety guard.
 
 ---
 
 ## Trigger Manager "Save" button does nothing / shows an error
 
-The Save button requires the workspace to have been loaded **by path** (not via Browse/upload). Paste the full file path into the header bar and click Load, then use the Trigger Manager.
+The overwrite **Save** requires the workspace to have been loaded **by path** (Start screen → "Advanced: paste a file path…"), not via Browse/upload/drag-drop. Either reload by path, or use **Save as new file…**, which works in any mode.
+
+---
+
+## Setlist: generated clones show odd names in QLC+
+
+Files generated before v1.0.6 used a `(Setlist)` name suffix; current versions tag clones with an invisible `SwissKnifeClone` attribute instead, so QLC+ shows clean names. Old files are still recognised — just regenerate from your master to get clean naming.
+
+---
+
+## Brightness: "no dimmer channel found" for a fixture
+
+The QXF definition wasn't found in the standard QLC+ install paths. Either upload the `.qxf` manually, fetch it from the QLC+ GitHub repository (button in the group row), or type the dimmer channel offset by hand. The override is remembered in your `.qsk` session.
 
 ---
 
 ## Blueprint PDF orientation looks wrong
 
-Make sure you are on version **1.0.1** or later — earlier versions had the top-view Z axis inverted (downstage and upstage swapped). Update by pulling the latest code:
-
-```bash
-cd qlc-plus-swiss-knife-tool-script
-git pull origin main
-python3 app.py
-```
+Fixed in **v1.0.1** (top-view Z axis was inverted). Update with `git pull origin main`.
 
 ---
 
 ## Merger: source/destination won't load
 
-Use the **Browse…** button in the Merger tab to pick a file directly. Path-only entry requires the exact absolute path.
+Use the **Browse…** buttons in the Merger panels. Path-only entry requires the exact absolute path.
+
+---
+
+## Session (.qsk) restores nothing
+
+`.qsk` files store **paths**, not file contents. If the referenced files were moved or renamed, use the **Change…** button next to each stale path to point at the new location, then re-save the session.
 
 ---
 
 ## Something else is broken
 
 Please [open an issue on GitHub](https://github.com/giopas/qlc-plus-swiss-knife-tool-script/issues) with:
+
 1. Your OS and Python version (`python3 --version`)
-2. Steps to reproduce
-3. Any error message shown in the status bar or browser console (F12 → Console)
+2. App version (shown in the sidebar / status bar) and whether you run browser or native-window mode
+3. Steps to reproduce
+4. Any error message shown in the UI or browser console (F12 → Console)
 
 All bug reports are welcome — this tool is in active development.

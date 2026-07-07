@@ -1,36 +1,49 @@
 # 📋 Setup Checklist
 
-Parse your workspace's fixture patch, 3D stage positions, groups, and universe assignments into a printable checklist — ideal for pre-show setup or handing off to crew.
+Parse your workspace's fixture patch, 3D stage positions, groups, and universe assignments into a printable checklist and a scaled blueprint — ideal for pre-show setup or handing off to crew.
 
 ---
 
 ## Workflow
 
 ### 1. Load your workspace
-Use the header bar to load your `.qxw` file. The Checklist tab populates automatically.
+The Checklist page populates automatically from the loaded `.qxw`.
 
 ### 2. Review the checklist
-The table shows every fixture with its:
-- **Name** and **model**
-- **Universe** and **DMX address**
-- **3D position** (X, Y, Z in mm) if set in the QLC+ 3D monitor
-- **Color** dot (from the fixture's gel/color assignment)
-- **Group** memberships
+Every fixture with its:
 
-### 3. Export PDF — Blueprint
-Click **Blueprint PDF** to generate a two-view technical drawing:
-- **Top view** — width vs. depth (Z axis). Upstage at top, downstage/audience at bottom.
-- **Front view** — width vs. height (Y axis).
+| Field | Source |
+|---|---|
+| Name and model | Fixture definition in the workspace |
+| Universe / DMX address | Patch |
+| 3D position (X, Y, Z in mm) | QLC+ 3D Monitor, if set |
+| Colour dot | The fixture's gel/colour assignment in QLC+ |
+| Groups | Fixture group memberships |
 
-Fixtures are plotted as coloured dots with name and patch labels. A paper/font-size selector appears before export.
+### 3. Blueprint PDF
+A two-view technical drawing, scaled to the chosen paper size:
 
-### 4. Export TXT — Checklist
-Click **Export TXT** to generate a plain-text checklist with one fixture per line — easy to print or share with a crew WhatsApp.
+- **Top view** — width vs. depth. Upstage at the top, downstage/**AUDIENCE** at the bottom (matching the QLC+ 3D monitor convention).
+- **Front view** — width vs. height.
+
+Fixtures are plotted as coloured dots with name and patch labels. Paper/font-size selector before export.
+
+### 4. Export TXT
+A plain-text checklist, one fixture per line — trivially printable, or pasteable straight into the crew WhatsApp group.
+
+---
+
+## Example use cases
+
+**Load-in delegation.** Print the blueprint + TXT and hand them to a local stagehand: what goes where, at which height, on which DMX address — without them ever opening QLC+.
+
+**Patch verification after rigging.** Walk the rig with the TXT list, physically checking each fixture's address switch/menu against the sheet before soundcheck.
+
+**Advance pack for the venue.** Send the blueprint PDF with your tech rider so the house electrician knows the layout before you arrive.
 
 ---
 
 ## Tips
 
-- Fixtures without 3D positions are listed in the table but omitted from the blueprint views.
-- The colour dots match the colour set in QLC+'s fixture editor.
-- The blueprint top view now correctly places downstage (audience side) at the **bottom** of the plot, matching the QLC+ 3D monitor convention.
+- Fixtures without 3D positions appear in the table but are omitted from the blueprint views — set positions in QLC+'s 3D Monitor (or generate the workspace via the [[Fixture Configurator]], which writes them for you).
+- The colour dots match the colours set in QLC+'s fixture properties, so colour-coding your rig there pays off in print.

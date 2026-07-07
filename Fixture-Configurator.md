@@ -1,42 +1,60 @@
 # 🔧 Fixture Configurator
 
-Design a stage rig from scratch, position fixtures on a 2D top-down canvas, auto-assign DMX addresses, and generate a ready-to-use QLC+ workspace from a template.
+Design a stage rig from scratch: position fixtures on a 2D top-down canvas, auto-assign DMX addresses, and generate a ready-to-use QLC+ workspace from a template — 3D Monitor positions included.
 
 ---
 
 ## Workflow
 
 ### 1. Load fixture definitions (.qxf)
-Click **Add Fixture Type** to load one or more `.qxf` fixture definition files. Loaded types appear in the fixture library on the left.
+**Add Fixture Type** loads one or more `.qxf` fixture definition files into the library on the left. You can also **import the fixtures of the currently loaded workspace** straight into the rig.
 
 ### 2. Build the rig
-Click **Add to Rig** to add instances of a fixture type. For each fixture you can set:
+**Add to Rig** creates instances of a fixture type. Per fixture you set:
+
 - **Name**
-- **Height role** (5 tiers: Floor, Low, Mid, High, Truss)
-- **Universe** and **DMX address** (or use Auto-DMX)
+- **Height role** — 5 tiers: Floor, Low, Mid, High, Truss (fixtures are colour-coded by role on the canvas)
+- **Universe** and **DMX address** — or leave it to Auto-DMX
+
+Reorder with the ▲/▼ buttons — rig order determines Auto-DMX sequence.
 
 ### 3. Position fixtures on the canvas
-Drag fixtures on the **2D top-down canvas** to set their X (left/right) and Z (upstage/downstage) positions. The canvas shows:
-- A grid with column labels (A, B, C…) and row numbers
-- SR / SL labels on the sides
-- AUDIENCE band at the bottom (downstage)
+Drag fixtures on the **2D top-down canvas** to set X (left/right) and Z (upstage/downstage). The canvas shows:
+
+- a grid with column letters (A, B, C…) and row numbers — the same cell references used in checklists
+- **SR / SL** labels on the sides
+- an **AUDIENCE** band at the bottom (downstage)
+- optional **front view** and **side view** toggles to check heights
 
 ### 4. Configure stage dimensions
-Set **Width**, **Depth**, and **Height** (in metres) using the toolbar fields. The canvas and grid scale automatically.
+Set **Width**, **Depth**, and **Height** in metres; canvas and grid rescale automatically. The grid column/row count is configurable.
 
 ### 5. Auto-DMX
-Click **Auto-DMX** to assign consecutive universe/address values to all fixtures in rig order.
+Assigns consecutive universe/address values to all fixtures in rig order — no address maths, no overlaps.
 
 ### 6. Load a template workspace
-Click **Load Template** to load a `.qxw` template. The Fixture Configurator will expand the template's Engine/Fixture blocks to match your new rig, and update 3D Monitor positions (`FxItem`) from the canvas layout.
+**Load Template** loads a `.qxw` whose Engine/Fixture blocks are expanded to match your rig, and whose 3D Monitor positions (`FxItem`) are updated from the canvas layout. You can reuse the workspace already loaded in the app as the template.
 
 ### 7. Generate QXW
-Click **Generate QXW**. A native Save dialog opens — choose where to save the new workspace. Your template file is untouched.
+A Save dialog opens for the new workspace — the template file is untouched.
+
+### 8. Export a blueprint PDF
+The rig can be exported directly as a **scaled blueprint PDF** (paper-size selector) for printing — same renderer as the [[Setup Checklist]].
+
+---
+
+## Example use cases
+
+**New venue, same show.** Take your show template, rebuild the physical layout for the new stage (drag the washes wider, move the truss upstage 1 m), Auto-DMX, generate. The functions and VC come from the template; only geometry and patch change.
+
+**Pre-production without the rig.** Design the whole rig at home from `.qxf` files, print the blueprint PDF for the venue tech, and arrive with a workspace whose 3D Monitor already matches reality.
+
+**Patch sheet in minutes.** Even if you don't need the generated workspace, Add-to-Rig + Auto-DMX + Blueprint PDF is the fastest way to produce a clean, scaled patch drawing.
 
 ---
 
 ## Tips
 
-- You can reuse the workspace already loaded in the main header as the template.
-- The canvas is resizable — drag the handle between the canvas and rig table.
-- Fixtures are colour-coded by their height role.
+- The canvas is resizable — drag the handle between canvas and rig table.
+- Fixtures keep their height role colour on the blueprint export, so tiers are readable in print.
+- Definitions for almost any fixture can be downloaded from the [QLC+ fixture repository](https://github.com/mcallegari/qlcplus/tree/master/resources/fixtures).
