@@ -24,6 +24,7 @@ Tools are grouped in the sidebar into three workflow categories:
 
 | Tool | What it does |
 |---|---|
+| [[Quick Start]] *(Alpha)* | Fixtures → stage → ready-to-run workspace with looks, effects, PANIC RESET; naming profiles and VC style cloned from a reference show |
 | [[Fixture Configurator]] | Design your rig on a 2D canvas, auto-assign DMX addresses, generate a ready-to-use workspace |
 | [[Setup Checklist]] | Parse fixture patches and 3D positions; export blueprint PDFs and text checklists for crew |
 | [[Tech Rider]] | Fixture-type summary grouped by manufacturer, model, and mode — export as PDF for venue advance |
