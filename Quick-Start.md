@@ -17,8 +17,8 @@ Generate a ready-to-run QLC+ 5 workspace (`.qxw`) from your fixtures in a few mi
 - **STATIC LOOKS** (solo frame): ALL ON, Warm White, Cold White, colours, BLACKOUT.
 - **DYNAMIC / EFFECTS** (solo frame): Dimmer Sweep, Color Fade, Strobe Slow/Fast, RGB Matrix effects.
 - **FIXTURE GROUPS**: one button per fixture type.
-- **MASTER** and **RED / GREEN / BLUE** sliders.
-- **PANIC / BLACKOUT** (stops every running function) and **PANIC RESET** (puts every fixture back to a safe, neutral state).
+- **MASTER** (a submaster: scales every look) and **RED / GREEN / BLUE** sliders (manual colour on top).
+- **PANIC / BLACKOUT** (stops every running function; everything goes to 0) and **PANIC RESET** (stops every function, then puts every fixture into a safe neutral state: shutter open, no programs, Pan/Tilt centred, dark). Use PANIC RESET when a fixture is stuck in an internal program or a closed shutter.
 
 ### Safe by default
 
