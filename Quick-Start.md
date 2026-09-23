@@ -47,7 +47,16 @@ The style sets **button size, gap, frame header height, fonts and page size**. C
 - **BarShow (built-in)** — measured from `BarShow_v14`: 164×42 buttons, 8 px gaps, Roboto fonts, 1650×884 page.
 - **From a reference .qxw…** — pick any workspace; Swiss Knife measures the most common button size, the median gap between buttons, the fonts and the page size, and uses them. The chip next to the menu shows what was measured.
 
+## PANIC RESET — how it works
+
+PANIC RESET is a small QLC+ **script**: it stops every Quick Start function, starts the *Reset: neutral state* scene (shutter open, no programs, Pan/Tilt centred, everything dark), waits 100 ms and ends. A plain scene is not enough: brightness and colour are "highest value wins" in QLC+, so a scene at 0 can't pull down a look that is still running.
+
+After PANIC RESET or BLACKOUT, the Simple Desk / DMX view may still show values like Pan 127 or shutter 4 while everything is dark. That is normal: QLC+ keeps position/shutter channels at their last value; only brightness and colour go to 0.
+
+**QLC+ 5.2.2:** this release drops a script's start/stop commands if the script ends too quickly (fixed by the QLC+ developers after 5.2.2). Workspaces made before this fix may need regenerating; the 100 ms wait works around it.
+
 ## Tips
 
 - Open the result in QLC+ and check the 3D view and the Virtual Console before the show.
+- Developers: `tools/qlc_check.py` opens a workspace in a real QLC+, presses every button and checks PANIC RESET on the DMX output (see `docs/qlc-live-check.md`).
 - To keep your own naming or style, add a JSON file to the profiles folders (see above).

@@ -110,6 +110,14 @@ Use the **Browse…** buttons in the Merger panels. Path-only entry requires the
 
 ---
 
+## Quick Start: PANIC RESET does nothing
+
+Regenerate the workspace with the current Swiss Knife. QLC+ 5.2.2 loses a script's commands when the script ends too quickly (the button seems dead, but works when QLC+ is started from Terminal); current Quick Start scripts wait 100 ms to avoid this. Values such as Pan 127 or shutter 4 staying in the DMX view after a reset are normal — only brightness and colour go to 0.
+
+## Quick Start: Virtual Console is empty except one slider
+
+A *Submaster* slider made QLC+ 5.2.2 drop every widget after it. Current Quick Start uses a Level **DIMMER** slider that starts at 0. Regenerate the workspace.
+
 ## Something else is broken
 
 Please [open an issue on GitHub](https://github.com/giopas/qlc-plus-swiss-knife-tool-script/issues) with:
