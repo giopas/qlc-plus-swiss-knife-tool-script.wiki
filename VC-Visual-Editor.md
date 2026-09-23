@@ -32,6 +32,10 @@ Editable **X / Y / W / H**, font size, **bold**, background colour, and font col
 | ↕ Sort | Sort-in-place: reorder siblings within the same parent frame (alpha, natural, colour, ID) without moving the frame |
 | ⊞ Snap | Snap-to-grid with a configurable pixel grid |
 
+## Undo
+
+**↶ Undo** in the toolbar, or **⌘Z / Ctrl+Z**, steps back one edit at a time — up to 100 steps: property and colour changes, align / distribute / arrange / sort / snap, copies, moves, new or duplicated pages, and *Fix duplicate IDs*. Undo also works after *Apply & Save QXW…* (the saved file stays as it is; save again to write the undone state). Opening another workspace or ↺ Reload clears the history. Your unsaved edits are kept when you switch to another tool and come back.
+
 ## Copy and move across pages
 
 Select one or more buttons, sliders or **frames** (a frame brings everything inside it), then use **Copy / move to** in the properties panel:
