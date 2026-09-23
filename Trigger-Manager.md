@@ -2,7 +2,7 @@
 
 Audit and edit all Virtual Console **keyboard and MIDI bindings** in a spreadsheet-style table. Find conflicts, fix missing assignments, bulk-move MIDI addresses, and write changes back to the workspace.
 
-> 🟠 This is the **only tool that can overwrite the loaded file** — its footer is orange as a reminder. A "Save as new file…" option is available if you prefer not to.
+> Since v1.3.2 the Trigger Manager **never overwrites** the loaded file: it saves a new version next to it (`Show_v41.qxw` → `Show_v42.qxw`).
 
 ---
 
@@ -31,8 +31,8 @@ Each row shows:
 Click any keyboard or MIDI cell to edit inline, or select a row to edit in the side panel.
 
 ### 5. Save
-- **Save** — writes bindings back to the loaded `.qxw`. ⚠️ Requires **path mode**: the workspace must have been loaded by pasting its file path (Start screen → "Advanced: paste a file path…"), not via Browse/upload.
-- **Save as new file…** — writes to a new `.qxw` via a Save dialog, original untouched. Works in any load mode.
+- **💾 Save new version** — writes `<name>_v<N+1>.qxw` next to the loaded file (skipping names that already exist). The original is untouched. Requires **path mode** (the workspace was loaded from a file path, so the tool knows the folder).
+- **Save as new file…** — choose a name and folder in a Save dialog. Works in any load mode.
 
 ---
 
@@ -51,7 +51,7 @@ Toggles an assignment grid: every assigned widget (rows) against every unique ke
 
 ## Example use cases
 
-**Pre-gig conflict check.** Before every show, load the file, hit 🔍 Duplicates. Two buttons on `F5`? Fix one inline, Save, done — no surprise double-triggers mid-song.
+**Pre-gig conflict check.** Before every show, load the file, hit 🔍 Duplicates. Two buttons on `F5`? Fix one inline, save a new version, done — no surprise double-triggers mid-song.
 
 **New MIDI controller.** Your old controller sent on channel 1; the replacement is fixed on channel 7. One ⇄ MIDI Shift (universe 0 ch 1 → universe 0 ch 7) rebinds the entire show in seconds instead of editing 60 buttons in QLC+.
 

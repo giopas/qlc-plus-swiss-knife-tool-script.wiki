@@ -76,7 +76,7 @@ A previous instance may still be running. Quit it with the sidebar **Quit** butt
 
 ## Trigger Manager "Save" button does nothing / shows an error
 
-The overwrite **Save** requires the workspace to have been loaded **by path** (Start screen → "Advanced: paste a file path…"), not via Browse/upload/drag-drop. Either reload by path, or use **Save as new file…**, which works in any mode.
+**Save new version** requires the workspace to have been loaded **by path** (Start screen → "Advanced: paste a file path…"), not via Browse/upload/drag-drop. Either reload by path, or use **Save as new file…**, which works in any mode.
 
 ---
 

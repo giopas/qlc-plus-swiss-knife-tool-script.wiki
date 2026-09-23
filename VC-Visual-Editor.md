@@ -6,11 +6,14 @@ See your **Virtual Console as a canvas** — every widget rendered at its true p
 
 ---
 
-## Selection
+## Selection and zoom
 
 - **Click** — select one widget
-- **Shift+click** — add/remove from the selection
-- **Drag** on empty canvas — rubber-band multi-select
+- **Shift+click** or **⌘+click** — add/remove from the selection
+- **Drag** from anywhere — box-select (hold Shift/⌘ to add to the selection). A short click on a frame still selects the frame.
+- **⌘A** — select every widget on the page · **Esc** — clear
+- **Pinch** or **⌘/Ctrl + scroll** — zoom around the mouse pointer · plain scroll — move around the page
+- **⌘+ / ⌘− / ⌘0** — zoom in / out / fit (also the − + fit buttons)
 
 ## Properties panel
 
@@ -29,6 +32,35 @@ Editable **X / Y / W / H**, font size, **bold**, background colour, and font col
 | ↕ Sort | Sort-in-place: reorder siblings within the same parent frame (alpha, natural, colour, ID) without moving the frame |
 | ⊞ Snap | Snap-to-grid with a configurable pixel grid |
 
+## Copy and move across pages
+
+Select one or more buttons, sliders or **frames** (a frame brings everything inside it), then use **Copy / move to** in the properties panel:
+
+1. Pick the **target**: a page, any frame on any page, or **➕ New page…** (type a name).
+2. Click **⧉ Copy** or **➜ Move**.
+
+| | Copy | Move |
+|---|---|---|
+| Widget IDs | new (`highest + 1`, in order) | unchanged |
+| Key / MIDI bindings | **dropped** by default, so the copy doesn't fire together with the original — tick *keep key/MIDI on copies* to keep them | unchanged |
+| Position | same X/Y as the original (offset +20 px when copying into the same frame) | same X/Y |
+| Function links, colours, fonts | copied | unchanged |
+
+The editor then jumps to the target page with the new widgets selected, ready to arrange.
+
+## Pages
+
+In the **Pages** section:
+
+- **＋ New page** — adds an empty page with the same size and settings as your first page.
+- **⧉ Duplicate page** — copies the current page with all its frames and widgets (new IDs; key/MIDI bindings dropped unless you tick the box).
+
+Type a name in the box first, or leave it empty for "New page" / "<page> (copy)".
+
+> Everything (copies, moves, new pages, position edits) stays **in memory** until **💾 Apply & Save QXW…**, which writes a new file. Use ↺ Reload to discard, or reload the workspace from the Start screen.
+>
+> A widget ID that is used twice in the workspace can't be copied or moved safely — the editor tells you. Run Workspace Doctor (check D002) to find it.
+
 ## Alignment mask mode
 
 Toggle **Mask** and every widget is colour-coded by how far it deviates from its row/column neighbours (configurable minor/major thresholds). Misaligned buttons light up instantly — switch back to **Normal** once the layout is clean.
@@ -42,6 +74,10 @@ Toggle **Mask** and every widget is colour-coded by how far it deviates from its
 **Same-size song buttons.** Select all song buttons, click the intended reference first, = W and = H — a uniform bank for touch operation.
 
 **Pre-show OCD pass.** Flip on Mask mode: anything orange/red is off-grid. Nudge, snap, re-check, save.
+
+**Pub version of a festival show.** Duplicate the MASTER SHOW page, rename it, delete what the small rig doesn't need in QLC+, and move the looks you use most into one frame.
+
+**Sharing a bank of looks.** Select the *STATIC LOOKS* frame, copy it onto every band page — each band gets the same looks, with no key clashes.
 
 **Touchscreen conversion.** Moving from mouse to a 15″ touchscreen? Bulk-select each frame, scale W/H up in the properties panel, re-distribute, and export as a separate touch layout file — the original mouse layout stays untouched.
 
