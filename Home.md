@@ -26,6 +26,7 @@ Tools are grouped in the sidebar into three workflow categories:
 |---|---|
 | [[Fixture Configurator]] | Design your rig on a 2D canvas, auto-assign DMX addresses, generate a ready-to-use workspace |
 | [[Setup Checklist]] | Parse fixture patches and 3D positions; export blueprint PDFs and text checklists for crew |
+| [[Tech Rider]] | Fixture-type summary grouped by manufacturer, model, and mode — export as PDF for venue advance |
 | [[Brightness]] | Scale the Master Dimmer of any fixture type across every scene in the show file (0–200%) |
 
 **🗂 Workspace tools**
@@ -33,7 +34,7 @@ Tools are grouped in the sidebar into three workflow categories:
 | Tool | What it does |
 |---|---|
 | [[ID Browser]] | Inspect every function and VC widget with live filter, sortable columns, CSV and PDF export |
-| [[VC Visual Editor]] *(Beta)* | See the Virtual Console as a canvas — align, distribute, resize, and sort widgets visually |
+| [[VC Visual Editor]] *(Beta)* | See the Virtual Console as a canvas — align, distribute, resize, sort; copy/move widgets and frames between pages; duplicate pages |
 | [[QXW Merger]] *(Alpha)* | Copy fixtures, groups, and functions from one workspace into another with automatic ID remapping |
 
 **More**
@@ -114,7 +115,7 @@ The **Start screen** is the landing page:
 - **Drag & drop** a `.qxw` workspace or a `.qsk` session file anywhere onto the window
 - **📂 Open Workspace** / **📋 Open Session** buttons
 - **Recent files** — the last 5 opened files, with relative timestamps
-- **Advanced: paste a file path…** — expand this to load by absolute path (required for the Trigger Manager's overwrite-save; see [[Sessions and Files]])
+- **Advanced: paste a file path…** — expand this to load by absolute path (required for the Trigger Manager's *Save new version*; see [[Sessions and Files]])
 
 ---
 
@@ -135,6 +136,6 @@ The **Start screen** is the landing page:
 Every tool page has a colour-coded footer telling you what it writes:
 
 - 🟢 **Green** — the tool saves to a **new file** via a Save dialog. Your original `.qxw` is never touched. This applies to everything: generated QXW workspaces, PDFs, CSVs, TXT exports, merged workspaces, brightness-adjusted files.
-- 🟠 **Orange** — only the **Trigger Manager**: its **Save** button intentionally writes keyboard/MIDI bindings back to the loaded file (path mode only). A **Save as new file…** option is also available there if you prefer not to overwrite.
+- Since v1.3.2 **no tool overwrites the loaded file** — the Trigger Manager saves `<name>_v<N+1>.qxw` next to it.
 
 The app binds to `127.0.0.1` only — it is never reachable from other machines on your network.

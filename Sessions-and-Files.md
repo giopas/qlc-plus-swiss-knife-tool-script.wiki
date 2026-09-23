@@ -15,27 +15,45 @@ The landing page when the app opens:
 - **Session management** — create (**+ New Session**), open, and manage saved sessions
 - **Advanced: paste a file path…** — load by absolute path (**path mode**)
 
-### Path mode vs. Browse mode
+### Show Name & Event Date
 
-| | Browse / drag-drop | Path mode |
+Below the drop zone, two optional fields let you set a **Show Name** and **Event Date**:
+
+- **Show Name** — appears in PDF headers and is used to build export filenames (e.g. `BigShow_v39_Checklist.pdf`). If left blank, the name is derived automatically from the workspace filename.
+- **Event Date** — printed on PDF exports (setlists, checklists, blueprints, tech riders). Defaults to today's date if empty.
+
+Both values are saved in the session file (`.qsk`), so they persist across restarts. They are shared across all tabs — set them once on the Start screen and every export uses them.
+
+### How opening files works (since v1.3.2)
+
+Four rules, the same on every screen:
+
+1. **One open workspace.** Most tools (Setlist, Trigger Manager, Dictionary, Checklist, Tech Rider, Brightness, ID Browser, VC Visual Editor, Show Book) work on the workspace shown in the header strip. Open it from **📂 Open…** in the header (every screen), the **📂 Open workspace…** banner a tool shows when nothing is open, the Start screen, or by dropping a `.qxw` anywhere on the window. **↻ Reload** in the header re-reads it from disk.
+2. **Every file is picked with 📂 Browse…** (the native Mac/Windows dialog); there are no paste-a-path fields. The chosen file's name is shown next to the button and it loads immediately. Only in a plain browser without a native dialog does a paste-path field appear.
+3. **Two-file tools pick their own files.** QXW Merger and Function Porter have their own Source/Target fields; **⤵ Open workspace** fills either one with the file open in the header. Loading a file there does **not** change the open workspace.
+4. **Saving never gets stuck.** If the app doesn't know the folder (the file was dropped or uploaded), *Save new version* opens a Save dialog instead.
+
+| | Opened with 📂 / Browse / pasted path | Dropped or uploaded |
 |---|---|---|
-| How | File picker or drop | Paste absolute path, click Load |
-| Server knows the file's location | No (content upload) | Yes |
-| Trigger Manager "Save" (overwrite) | ❌ | ✅ |
-| ↺ Reload from disk | ❌ | ✅ |
-
-Everything else works identically in both modes.
+| App knows the file's folder | Yes | No |
+| Trigger Manager *Save new version* | next to the file (`_v<N+1>`) | asks where to save |
+| ↻ Reload from disk | ✅ | ❌ (open it with 📂 instead) |
+| ⤵ Open workspace in Merger / Porter | ✅ | ❌ (use Browse…) |
 
 ---
 
 ## Session files (`.qsk`)
 
-A session file stores **all the file paths of your working setup**:
+**What a session remembers (since v1.3.2):** workspace · dictionary · setlist slot files · show name and event date · Brightness forced QXFs **and slider values** · Function Porter source + target · QXW Merger source + destination · Show Book QXF folder and sections · PDF paper sizes. **Not** saved: unsaved edits inside the workspace (VC editor, Trigger Manager, Setlist) — save those as a new `.qxw` first. Opening a session via *Open .qsk*, recents or drag & drop behaves the same.
+
+
+A session file stores **all the file paths and metadata of your working setup**:
 
 - the workspace (`.qxw`)
 - the dictionary (`.txt`)
 - the per-slot setlist file paths
 - per-fixture QXF overrides used by [[Brightness]]
+- show name and event date (see *Show Name & Event Date* above)
 
 Open the `.qsk` (button, drag & drop, or recents) and everything reloads automatically — assignments, timing, descriptions, and dimmer configs are back exactly where you left them.
 
@@ -59,7 +77,7 @@ All exports (QXW, PDF, CSV, TXT) are streamed to a **Save dialog** — nothing i
 2. Native OS dialog via the built-in picker bridge — used automatically in **pywebview native-window mode**
 3. Plain browser download — Firefox/Safari fallback
 
-The one intentional exception is the [[Trigger Manager]]'s overwrite-save (orange footer).
+Since v1.3.2 there are no exceptions: the [[Trigger Manager]] also saves a new version (`_v<N+1>.qxw`).
 
 ---
 

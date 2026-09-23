@@ -49,8 +49,11 @@ Per-song **Fade In**, **Hold**, and **Fade Out** times, written into the generat
 Clones are tagged internally with a `SwissKnifeClone` XML attribute instead of a name suffix, so QLC+'s Show Manager displays **clean song names**. QLC+ ignores the attribute — playback is unaffected. Clone-of-clone chains are prevented: regenerating always traces back to the ultimate original.
 
 ### 7. Export
-- **Export PDF** — a formatted per-slot setlist document (song names, functions, timing) with paper/font-size selector. Print it and tape it to the desk.
+- **Export PDF** — a formatted per-slot setlist document (song names, functions, timing) with paper/font-size selector. Print it and tape it to the desk. Cue names show the **original function name**, not the cloned ID — so your PDFs read "Warm Wash" instead of "Warm Wash (Setlist)".
+- **Multi PDF** — tick the checkboxes next to each slot in the slot list, then click **📄 Multi PDF** to combine multiple setlists into a single PDF document. Useful for printing an entire multi-set show in one go.
 - **Export XML text summary** — the raw chaser block as text, for pasting or inspection.
+
+Export filenames are derived from the workspace name and setlist/cuelist name (e.g. `BigShow_v39_Set1.pdf`). The show name and event date from the Start screen appear in the PDF header (see [[Sessions and Files]]).
 
 ---
 

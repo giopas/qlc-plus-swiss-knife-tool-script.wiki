@@ -20,7 +20,10 @@ Every fixture with its:
 | Colour dot | The fixture's gel/colour assignment in QLC+ |
 | Groups | Fixture group memberships |
 
-### 3. Blueprint PDF
+### 3. Checklist PDF
+A table PDF listing every fixture with all fields from the checklist. The show name and event date from the Start screen appear in the header (see [[Sessions and Files]]). The filename is derived from the workspace name (e.g. `BigShow_v39_Checklist.pdf`).
+
+### 4. Blueprint PDF
 A two-view technical drawing, scaled to the chosen paper size:
 
 - **Top view** — width vs. depth. Upstage at the top, downstage/**AUDIENCE** at the bottom (matching the QLC+ 3D monitor convention).
@@ -28,7 +31,7 @@ A two-view technical drawing, scaled to the chosen paper size:
 
 Fixtures are plotted as coloured dots with name and patch labels. Paper/font-size selector before export.
 
-### 4. Export TXT
+### 5. Export TXT
 A plain-text checklist, one fixture per line — trivially printable, or pasteable straight into the crew WhatsApp group.
 
 ---
