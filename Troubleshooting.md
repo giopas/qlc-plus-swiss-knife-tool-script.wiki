@@ -120,7 +120,7 @@ QLC+ 5.2.2 loses every VC widget after a slider with no channels when the file i
 
 ## Quick Start: colours or RGB effects stay dark / fixtures look like plain dimmers
 
-QLC+ didn't find the fixture definitions. Keep the `.qxf` files Quick Start saved next to the `.qxw` (named `<Manufacturer>-<Model>.qxf`), or install them in QLC+'s user fixtures folder.
+QLC+ didn't find the fixture definitions. Quick Start saves a `<Manufacturer>-<Model>.qxf` next to the `.qxw` for every fixture the installed QLC+ doesn't have — keep them together — or install the `.qxf` in QLC+'s user fixtures folder (macOS: `~/Library/Application Support/QLC+/Fixtures`).
 
 ## Something else is broken
 

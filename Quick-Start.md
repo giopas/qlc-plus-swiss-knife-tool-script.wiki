@@ -36,7 +36,9 @@ Each group becomes a frame with a **group dimmer** (a submaster: it scales that 
 
 ## Fixture definitions
 
-QLC+ needs the definition of every fixture. If a fixture isn't in QLC+'s library (or your user fixtures folder), QLC+ looks for `<Manufacturer>-<Model>.qxf` **next to the workspace** — otherwise it loads the fixture as a plain dimmer: no colours, and RGB effects stay dark. Quick Start writes these files next to the saved `.qxw` automatically (the status bar lists them). Keep them together when you copy the show to another computer.
+QLC+ needs the definition of every fixture. It first uses its own library (the stock definitions that come with QLC+, plus your user fixtures folder); only for a fixture it doesn't have does it look for `<Manufacturer>-<Model>.qxf` **next to the workspace** — otherwise it loads the fixture as a plain dimmer: no colours, and RGB effects stay dark.
+
+On export Quick Start checks the QLC+ installed on this computer and writes a `.qxf` next to the `.qxw` **only for fixtures QLC+ doesn't know** (the status bar lists them). Stock fixtures get no extra file. If QLC+'s own definition lacks the mode you picked, you get a warning instead (QLC+ would ignore a file next to the workspace): pick another mode or copy your `.qxf` into the user fixtures folder (macOS: `~/Library/Application Support/QLC+/Fixtures`). Keep the `.qxf` files with the show when you copy it to another computer.
 
 ### Safe by default
 
