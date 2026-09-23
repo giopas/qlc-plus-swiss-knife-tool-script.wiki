@@ -17,10 +17,10 @@ Generate a ready-to-run QLC+ 5 workspace (`.qxw`) from your fixtures in a few mi
 One Virtual Console page, as wide as the VC style's page (1650 × 884 by default):
 
 - **MASTER** slider (left) — scales the brightness of everything on the page.
-- **SHOW** — one *solo* frame with every look and effect. **Pressing any button switches the previous one off**, so looks, effects and groups never mix:
-  - **LOOKS** (whole rig): ALL ON, Warm White, Cold White, colours, BLACKOUT;
-  - **EFFECTS** (whole rig): Dimmer Sweep, Color Fade, Strobe Slow/Fast, and with two or more RGB fixtures the RGB-matrix effects Chase, Even/Odd, Gradient, Plasma, Waves, Stripes;
-  - **one frame per fixture group** (e.g. *GROUP · Front*): its own dimmer slider, looks (On, Red, Blue, Green, Warm) and effects (Pulse, Color Fade, Chase) that light only that group.
+- **WHOLE RIG** — one *solo* frame (pressing a button switches the previous one off) with:
+  - **LOOKS**: ALL ON, Warm White, Cold White, colours, BLACKOUT;
+  - **EFFECTS**: Dimmer Sweep, Color Fade, Strobe Slow/Fast, **Audio React** (if any fixture has a sound-active mode), and with two or more RGB fixtures the RGB-matrix effects Chase, Even/Odd, Gradient, Plasma, Waves, Stripes.
+- **One solo frame per fixture group** (e.g. *GROUP · Front*): its own dimmer slider, looks (On, Red, Blue, Green, Warm) and effects (Pulse, Color Fade, Chase, Audio React) that light only that group. One button at a time **inside** a group, but **groups combine**: *Front · Red* + *Floor · Blue* together. Use either the whole-rig buttons or the group buttons — mixing them adds up on the shared fixtures.
 - **PANIC / BLACKOUT** (stops every running function; everything goes to 0) and **PANIC RESET** (stops every function, then puts every fixture into a safe neutral state: shutter open, no programs, Pan/Tilt centred, dark). Use PANIC RESET when a fixture is stuck in an internal program or a closed shutter.
 
 ## Fixture groups
@@ -32,7 +32,11 @@ In step 3 each group is a name plus a set of fixtures. By default there is one g
 - **＋ Add group** / ✕ delete a group;
 - **↺ Automatic groups** to go back to the default.
 
-Each group becomes a frame with a **group dimmer** (a submaster: it scales that group's buttons), group **looks** and group **effects**. The groups are also saved as QLC+ fixture groups (*QS · Front* …), ordered left → right on the stage, which the RGB-matrix effects use.
+Each group becomes a solo frame with a **group dimmer** (a submaster: it scales that group's buttons), group **looks** and group **effects**. The groups are also saved as QLC+ fixture groups (*QS · Front* …), ordered left → right on the stage, which the RGB-matrix effects use.
+
+## Audio React
+
+Many fixtures have a built-in **sound-active / music mode** (a microphone in the fixture). Quick Start looks for a capability named *Sound…*, *Audio…* or *Music…* in the selected mode and, if found, adds **Audio React**: those fixtures go to full with their sound mode on; fixtures without one stay dark. The music comes from the fixture's own microphone, not from QLC+. PANIC RESET switches the mode off again.
 
 ## Fixture definitions
 
