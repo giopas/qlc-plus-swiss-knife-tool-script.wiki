@@ -59,7 +59,7 @@ Type a name in the box first, or leave it empty for "New page" / "<page> (copy)"
 
 > Everything (copies, moves, new pages, position edits) stays **in memory** until **💾 Apply & Save QXW…**, which writes a new file. Use ↺ Reload to discard, or reload the workspace from the Start screen.
 >
-> A widget ID that is used twice in the workspace can't be copied or moved safely — the editor tells you. Run Workspace Doctor (check D002) to find it.
+> A widget ID that is used twice in the workspace can't be copied or moved safely. The **Pages** section then lists the duplicates with a **🩹 Fix duplicate IDs** button: the first widget (in file order) keeps its ID, the others get new ones. Widget IDs are not referenced anywhere else in the file, so this is safe.
 
 ## Alignment mask mode
 
