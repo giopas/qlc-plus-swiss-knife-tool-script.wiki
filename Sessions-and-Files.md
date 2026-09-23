@@ -19,7 +19,7 @@ The landing page when the app opens:
 
 Below the drop zone, two optional fields let you set a **Show Name** and **Event Date**:
 
-- **Show Name** — appears in PDF headers and is used to build export filenames (e.g. `BigShow_v39_Checklist.pdf`). If left blank, the name is derived automatically from the workspace filename.
+- **Show Name** — appears in PDF headers and is used to build export filenames (e.g. `Festival_14fix_v39_Checklist.pdf`). If left blank, the name is derived automatically from the workspace filename.
 - **Event Date** — printed on PDF exports (setlists, checklists, blueprints, tech riders). Defaults to today's date if empty.
 
 Both values are saved in the session file (`.qsk`), so they persist across restarts. They are shared across all tabs — set them once on the Start screen and every export uses them.

@@ -116,7 +116,11 @@ Regenerate the workspace with the current Swiss Knife. QLC+ 5.2.2 loses a script
 
 ## Quick Start: Virtual Console is empty except one slider
 
-A *Submaster* slider made QLC+ 5.2.2 drop every widget after it. Current Quick Start uses a Level **DIMMER** slider that starts at 0. Regenerate the workspace.
+QLC+ 5.2.2 loses every VC widget after a slider with no channels when the file is written on one line (a loader bug with the empty `<Level/>` tag). Quick Start now writes indented files like QLC+ itself. Regenerate the workspace.
+
+## Quick Start: colours or RGB effects stay dark / fixtures look like plain dimmers
+
+QLC+ didn't find the fixture definitions. Keep the `.qxf` files Quick Start saved next to the `.qxw` (named `<Manufacturer>-<Model>.qxf`), or install them in QLC+'s user fixtures folder.
 
 ## Something else is broken
 

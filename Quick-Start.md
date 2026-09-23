@@ -6,19 +6,37 @@ Generate a ready-to-run QLC+ 5 workspace (`.qxw`) from your fixtures in a few mi
 
 1. **Fixtures** — load `.qxf` definitions (from disk or the QLC+ library on GitHub), pick the **mode** and quantity, add them to the rig. DMX addresses are assigned automatically; a new universe starts when one is full.
 2. **Placement** — drag fixtures on the 2D stage. Height decides the default tilt (truss 45°, mid-height horizontal, floor 45° uplight, all aimed at the stage centre).
-3. **Analysis** — what the rig can do: RGB, dimmer, strobe, pan/tilt, colour wheel; fixtures grouped by type.
+3. **Analysis & groups** — what the rig can do (RGB, dimmer, strobe, pan/tilt, colour wheel) and your **fixture groups** (see below).
 4. **VC Preview** — the Virtual Console that will be generated, with two options:
    - **Names** — the naming profile (see below).
-   - **VC style** — *Default*, *BarShow (built-in)*, or **From a reference .qxw…** (see below).
-5. **Export** — name the project and save. Workspace Doctor checks the file first: errors stop the export and are listed; warnings don't.
+   - **VC style** — *Default*, *Compact (built-in)*, or **From a reference .qxw…** (see below).
+5. **Export** — name the project and save. Workspace Doctor checks the file first: errors stop the export and are listed; warnings don't. The **fixture definitions (.qxf) are saved next to the workspace** (see *Fixture definitions* below).
 
 ## What gets generated
 
-- **STATIC LOOKS** (solo frame): ALL ON, Warm White, Cold White, colours, BLACKOUT.
-- **DYNAMIC / EFFECTS** (solo frame): Dimmer Sweep, Color Fade, Strobe Slow/Fast, RGB Matrix effects.
-- **FIXTURE GROUPS**: one button per fixture type.
-- **DIMMER**, **RED**, **GREEN**, **BLUE** sliders — manual intensity and colour on top of the looks. They start at 0; anything you raise stays up until you lower it again (QLC+ takes the highest value), so bring them back to 0 before BLACKOUT or PANIC RESET.
+One Virtual Console page, as wide as the VC style's page (1650 × 884 by default):
+
+- **MASTER** slider (left) — scales the brightness of everything on the page.
+- **SHOW** — one *solo* frame with every look and effect. **Pressing any button switches the previous one off**, so looks, effects and groups never mix:
+  - **LOOKS** (whole rig): ALL ON, Warm White, Cold White, colours, BLACKOUT;
+  - **EFFECTS** (whole rig): Dimmer Sweep, Color Fade, Strobe Slow/Fast, and with two or more RGB fixtures the RGB-matrix effects Chase, Even/Odd, Gradient, Plasma, Waves, Stripes;
+  - **one frame per fixture group** (e.g. *GROUP · Front*): its own dimmer slider, looks (On, Red, Blue, Green, Warm) and effects (Pulse, Color Fade, Chase) that light only that group.
 - **PANIC / BLACKOUT** (stops every running function; everything goes to 0) and **PANIC RESET** (stops every function, then puts every fixture into a safe neutral state: shutter open, no programs, Pan/Tilt centred, dark). Use PANIC RESET when a fixture is stuck in an internal program or a closed shutter.
+
+## Fixture groups
+
+In step 3 each group is a name plus a set of fixtures. By default there is one group per fixture name (fixtures added as "Spot" → group *Spot*). You can:
+
+- rename a group (the name appears on the VC frame and in function names);
+- tick / untick fixtures (a fixture can be in several groups);
+- **＋ Add group** / ✕ delete a group;
+- **↺ Automatic groups** to go back to the default.
+
+Each group becomes a frame with a **group dimmer** (a submaster: it scales that group's buttons), group **looks** and group **effects**. The groups are also saved as QLC+ fixture groups (*QS · Front* …), ordered left → right on the stage, which the RGB-matrix effects use.
+
+## Fixture definitions
+
+QLC+ needs the definition of every fixture. If a fixture isn't in QLC+'s library (or your user fixtures folder), QLC+ looks for `<Manufacturer>-<Model>.qxf` **next to the workspace** — otherwise it loads the fixture as a plain dimmer: no colours, and RGB effects stay dark. Quick Start writes these files next to the saved `.qxw` automatically (the status bar lists them). Keep them together when you copy the show to another computer.
 
 ### Safe by default
 
@@ -31,11 +49,11 @@ Generate a ready-to-run QLC+ 5 workspace (`.qxw`) from your fixtures in a few mi
 | Profile | Example | Notes |
 |---|---|---|
 | **Plain names** (default) | `Red`, `Color Fade` | |
-| **TheBand** | `AS · Red`, `AD · Color Fade`, `AP · Dimmer Sweep`, `A* · Strobe Fast`, `AM · Plasma` | Two-letter prefix used in the TheBand / BarShow shows. Buttons show the prefix too. |
+| **TheBand** | `AS · Red`, `AD · Color Fade`, `AP · Dimmer Sweep`, `A* · Strobe Fast`, `AM · Plasma` | Two-letter prefix used in the TheBand shows. Buttons show the prefix too. |
 
 TheBand legend — **1st letter, fixture group:** A all · F front four · S singer pair · B band pair · R rear two · D drums floor · L logo · X split/spatial. **2nd letter, effect:** S static colour · D dynamic colour (chaser) · P pulse/breathe · M movement · \* special FX (strobe, flash).
 
-Quick Start only knows "all fixtures", so its looks use **A**. Functions without a matching letter (BLACKOUT, PANIC RESET, the per-type group scenes) get no prefix rather than a wrong one.
+Whole-rig looks and effects use **A**. Your groups use the first letter of their name (*Front* → **F**: `FS · Front Red`) unless the profile maps them in `category_group`. Utility functions (BLACKOUT, PANIC RESET) get no prefix rather than a wrong one.
 
 Profiles are JSON files in `core/quick_start/profiles/nomenclature/` — copy `prefix.json`, change the letters, and it appears in the list.
 
@@ -43,8 +61,8 @@ Profiles are JSON files in `core/quick_start/profiles/nomenclature/` — copy `p
 
 The style sets **button size, gap, frame header height, fonts and page size**. Colours are not copied: a red button is always a red look.
 
-- **Default** — 130×55 buttons, 5 px gaps, page sized to the content.
-- **BarShow (built-in)** — measured from `BarShow_v14`: 164×42 buttons, 8 px gaps, Roboto fonts, 1650×884 page.
+- **Default** — 130×55 buttons, 5 px gaps, 1650×884 page.
+- **Compact (built-in)** — measured from `Pub_6fix`: 164×42 buttons, 8 px gaps, Roboto fonts, 1650×884 page.
 - **From a reference .qxw…** — pick any workspace; Swiss Knife measures the most common button size, the median gap between buttons, the fonts and the page size, and uses them. The chip next to the menu shows what was measured.
 
 ## PANIC RESET — how it works
@@ -58,5 +76,5 @@ After PANIC RESET or BLACKOUT, the Simple Desk / DMX view may still show values 
 ## Tips
 
 - Open the result in QLC+ and check the 3D view and the Virtual Console before the show.
-- Developers: `tools/qlc_check.py` opens a workspace in a real QLC+, presses every button and checks PANIC RESET on the DMX output (see `docs/qlc-live-check.md`).
+- Developers: `tools/qlc_check.py` opens a workspace in a real QLC+, presses every button, checks that it lights something and that PANIC RESET works, on the DMX output (see `docs/qlc-live-check.md`).
 - To keep your own naming or style, add a JSON file to the profiles folders (see above).

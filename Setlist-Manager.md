@@ -53,7 +53,7 @@ Clones are tagged internally with a `SwissKnifeClone` XML attribute instead of a
 - **Multi PDF** — tick the checkboxes next to each slot in the slot list, then click **📄 Multi PDF** to combine multiple setlists into a single PDF document. Useful for printing an entire multi-set show in one go.
 - **Export XML text summary** — the raw chaser block as text, for pasting or inspection.
 
-Export filenames are derived from the workspace name and setlist/cuelist name (e.g. `BigShow_v39_Set1.pdf`). The show name and event date from the Start screen appear in the PDF header (see [[Sessions and Files]]).
+Export filenames are derived from the workspace name and setlist/cuelist name (e.g. `Festival_14fix_v39_Set1.pdf`). The show name and event date from the Start screen appear in the PDF header (see [[Sessions and Files]]).
 
 ---
 

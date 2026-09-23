@@ -27,7 +27,7 @@ Below the table, a summary line shows the number of fixture types, total fixture
 
 1. **Load a workspace** from the Start screen.
 2. **Open the Tech Rider tab** — the table populates automatically.
-3. **Export PDF** — choose a paper size and click **📄 Tech Rider PDF**. The filename is derived from the workspace name (e.g. `BigShow_v39_TechRider.pdf`).
+3. **Export PDF** — choose a paper size and click **📄 Tech Rider PDF**. The filename is derived from the workspace name (e.g. `Festival_14fix_v39_TechRider.pdf`).
 
 The show name and event date from the Start screen are printed in the PDF header (see [[Sessions and Files]]).
 

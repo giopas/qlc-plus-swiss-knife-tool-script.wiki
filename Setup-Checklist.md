@@ -21,7 +21,7 @@ Every fixture with its:
 | Groups | Fixture group memberships |
 
 ### 3. Checklist PDF
-A table PDF listing every fixture with all fields from the checklist. The show name and event date from the Start screen appear in the header (see [[Sessions and Files]]). The filename is derived from the workspace name (e.g. `BigShow_v39_Checklist.pdf`).
+A table PDF listing every fixture with all fields from the checklist. The show name and event date from the Start screen appear in the header (see [[Sessions and Files]]). The filename is derived from the workspace name (e.g. `Festival_14fix_v39_Checklist.pdf`).
 
 ### 4. Blueprint PDF
 A two-view technical drawing, scaled to the chosen paper size:
