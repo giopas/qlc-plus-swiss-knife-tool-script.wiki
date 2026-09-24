@@ -11,6 +11,8 @@ The source and target files are never changed: the result is a new file `<target
 ### 1. Load
 Pick the **source** (where the functions are) and the **target** (the rig you want them in). *⤵ Open workspace* uses the file open in the header.
 
+Once loaded, each file's rig is drawn from above (same view as the Fixtures tab, audience at the bottom), from the positions saved in QLC+'s 3D view. A file with no 3D positions shows a note instead.
+
 ### 2. Select
 Tick what you want in the new show — two lists, which can be combined:
 
@@ -20,7 +22,7 @@ Tick what you want in the new show — two lists, which can be combined:
 Everything the selection needs (chaser steps, collection members, scripts' targets, bound scenes, the fixture group of an RGB matrix) is **added automatically**; the box under the lists shows the total. **Next** goes straight to the mapping.
 
 ### 3. Map fixtures
-Each source fixture is sent to one or more target fixtures. **Auto-Map** has three strategies:
+Each source fixture is sent to one or more target fixtures. The two stage plans at the top are coloured by the mapping: every target fixture has its own colour and the source fixtures sent to it share that colour (grey = no target), so you see at once whether left goes to left. **Auto-Map** has three strategies:
 
 | Strategy | Use it when | What it does |
 |---|---|---|
