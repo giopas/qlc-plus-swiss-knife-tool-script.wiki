@@ -2,7 +2,7 @@
 
 Copy looks, chasers and effects — **with their Virtual Console buttons and frames** — from one show file into another, even when the rigs differ (e.g. a 14-fixture festival show into a 6-fixture pub rig).
 
-The source and target files are never changed: the result is a new file `<target>_v<N+1>.qxw`, with an import report next to it.
+The source and target files are never changed: the result is a new file `<target>_v<N+1>.qxw`, with an port report next to it.
 
 ---
 
@@ -40,7 +40,7 @@ Options:
 - **Mirror Pan** per source fixture (16-bit aware).
 
 ### 4. Validate
-Shows errors (block the export), warnings and a summary — including, in fan-in mode, which sources feed each target.
+Shows errors (they block the export), warnings and a summary — including, in fan-in mode, which sources feed each target. **Next: Export** is enabled when the plan is valid.
 
 **Virtual Console options:**
 - **Bring the Virtual Console widgets of the ported functions** (on by default). With a selection from step 2 those widgets come; otherwise every page item that uses a ported function.
@@ -52,7 +52,7 @@ Shows errors (block the export), warnings and a summary — including, in fan-in
 Rules: every ported widget gets a new ID; a button whose function isn't ported is left out; label-only buttons stay inside kept frames; Level sliders keep only channels of ported fixtures and start at 0 (a Level slider left up would hold its channels through every blackout).
 
 ### 5. Export
-The finish screen tells you where the new workspace **and its import report** (`<name>_port_report.txt`, same folder) were saved.
+Shows what will be written (how many functions, where the widgets go, what is removed). **💾 Export new QXW…** asks where to save `<target>_v<N+1>.qxw` and writes the **port report** (`<name>_port_report.txt`) next to it; the finish screen shows both file names and the folder.
 
 **Doctor** checks the result first. If the port adds an error the target didn't already have, nothing is written and the errors are listed. Then you choose where to save; the report `<name>_port_report.txt` is written next to the file (or use **📋 Copy Report**).
 
