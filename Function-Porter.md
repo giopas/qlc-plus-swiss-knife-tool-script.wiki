@@ -47,9 +47,13 @@ Shows errors (block the export), warnings and a summary — including, in fan-in
 - **Place on**: a new page (default, named *Ported from <source>*) or an existing target page. Widgets keep their size and inner layout and go to the first free spot, top-left first, never overlapping what is there; a continuation page is added when the page is full.
 - **Key / MIDI bindings**: *keep unless already used in the target* (default), keep all, or drop all.
 
+- **Remove existing items from the target's Virtual Console** (optional, collapsed): tick pages, frames or widgets of the target you no longer want — they are left out of the new file (the target file itself is never changed) and their space is reused. Their functions stay; Doctor lists any that are no longer used (D016 warnings).
+
 Rules: every ported widget gets a new ID; a button whose function isn't ported is left out; label-only buttons stay inside kept frames; Level sliders keep only channels of ported fixtures and start at 0 (a Level slider left up would hold its channels through every blackout).
 
 ### 5. Export
+The finish screen tells you where the new workspace **and its import report** (`<name>_port_report.txt`, same folder) were saved.
+
 **Doctor** checks the result first. If the port adds an error the target didn't already have, nothing is written and the errors are listed. Then you choose where to save; the report `<name>_port_report.txt` is written next to the file (or use **📋 Copy Report**).
 
 If the target has a Quick Start **PANIC RESET** script, it is extended to stop the ported functions too.
