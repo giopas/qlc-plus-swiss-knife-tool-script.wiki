@@ -12,12 +12,12 @@ The source and target files are never changed: the result is a new file `<target
 Pick the **source** (where the functions are) and the **target** (the rig you want them in). *⤵ Open workspace* uses the file open in the header.
 
 ### 2. Select
-Two ways, which can be combined:
+Tick what you want in the new show — two lists, which can be combined:
 
-- **From the source Virtual Console** (top panel): tick pages, frames or buttons and click **☑ Select their functions**. Every function those widgets use is selected, and those widgets are what step 4 brings into the target.
-- **From the function list**: tick functions by name/type.
+- **From the source Virtual Console**: pages, frames and buttons. Ticking a page or frame ticks everything inside it (a frame shows a dash when only part of it is ticked). Their functions are selected, and those widgets are what step 4 brings into the target. ✓ All / ✗ None apply to this list.
+- **Functions**: tick functions by name/type. ✓ All / ✗ None apply to the functions currently shown (after search and type filter). Unticking a function that came from a ticked widget leaves it out.
 
-**Resolve Dependencies** adds everything the selection needs (chaser steps, collection members, scripts' targets, bound scenes, the fixture group of an RGB matrix).
+Everything the selection needs (chaser steps, collection members, scripts' targets, bound scenes, the fixture group of an RGB matrix) is **added automatically**; the box under the lists shows the total. **Next** goes straight to the mapping.
 
 ### 3. Map fixtures
 Each source fixture is sent to one or more target fixtures. **Auto-Map** has three strategies:
