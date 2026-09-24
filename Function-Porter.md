@@ -32,6 +32,8 @@ Each source fixture is sent to one or more target fixtures. The two stage plans 
 
 **Fan-in** (fan-out mode *Fan-in*): several sources feed one target. For each scene the target takes the values of the **first source in its block that is lit** in that scene (else the first one the scene uses). So a chase across 8 PARs still lights one of the 4 targets on every step, and colours are never mixed.
 
+Each row has **Port this fixture**: untick it when you realise, looking at the plans, that a fixture isn't needed. It gets no target, its values are left out, and functions (and VC widgets) that only light skipped fixtures are unticked in step 2 — go back and you'll see them unticked; tick the fixture again to bring them back. Hover a row to ring that fixture on the source plan and its target(s) on the target plan; click to keep the highlight.
+
 Options:
 - **Leave out source fixtures with no target** — e.g. the ceiling spots when porting into a floor-only rig. Scenes, matrices and EFX left with no fixture are removed from the port, with the chaser steps and buttons that used them (listed in the report). Without this option an unmapped fixture is an error.
 - **Declare every channel** (on by default) — ported scenes set every channel of each target fixture; channels the source didn't set get their neutral value (shutter open, no program, Pan/Tilt centred). This prevents LTP bleed between looks.
