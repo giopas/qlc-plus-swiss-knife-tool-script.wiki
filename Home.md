@@ -37,6 +37,7 @@ Tools are grouped in the sidebar into three workflow categories:
 | [[ID Browser]] | Inspect every function and VC widget with live filter, sortable columns, CSV and PDF export |
 | [[VC Visual Editor]] *(Beta)* | See the Virtual Console as a canvas — align, distribute, resize, sort; copy/move widgets and frames between pages; duplicate pages |
 | [[Function Porter]] *(Alpha)* | Port looks, chasers and effects with their VC buttons into another rig — fan-in (14 → 6 fixtures), Doctor-checked, with an import report |
+| [[Show Book]] *(Alpha)* | Show paperwork from the open workspace — patch, scenes with decoded values, chasers, the VC page by page with key/MIDI bindings, Doctor summary — as PDF or CSV |
 | [[QXW Merger]] *(Alpha)* | Copy fixtures, groups, and functions from one workspace into another with automatic ID remapping |
 
 **More**
