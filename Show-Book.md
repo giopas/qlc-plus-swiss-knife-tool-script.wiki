@@ -1,4 +1,4 @@
-# Show Book *(Alpha)*
+# Show Book
 
 Turns the open workspace into **show paperwork**: a PDF to print or keep on the tablet, or a ZIP of CSV files for a spreadsheet. Read-only — your workspace is never changed.
 

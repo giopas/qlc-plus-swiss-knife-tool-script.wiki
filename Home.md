@@ -24,7 +24,7 @@ Tools are grouped in the sidebar into three workflow categories:
 
 | Tool | What it does |
 |---|---|
-| [[Quick Start]] *(Alpha)* | Fixtures → stage → ready-to-run workspace with looks, effects, PANIC RESET; naming profiles and VC style cloned from a reference show |
+| [[Quick Start]] | Fixtures → stage → ready-to-run workspace with looks, effects, PANIC RESET; naming profiles and VC style cloned from a reference show |
 | [[Fixture Configurator]] | Design your rig on a 2D canvas, auto-assign DMX addresses, generate a ready-to-use workspace |
 | [[Setup Checklist]] | Parse fixture patches and 3D positions; export blueprint PDFs and text checklists for crew |
 | [[Tech Rider]] | Fixture-type summary grouped by manufacturer, model, and mode — export as PDF for venue advance |
@@ -36,8 +36,9 @@ Tools are grouped in the sidebar into three workflow categories:
 |---|---|
 | [[ID Browser]] | Inspect every function and VC widget with live filter, sortable columns, CSV and PDF export |
 | [[VC Visual Editor]] *(Beta)* | See the Virtual Console as a canvas — align, distribute, resize, sort; copy/move widgets and frames between pages; duplicate pages |
-| [[Function Porter]] *(Alpha)* | Port looks, chasers and effects with their VC buttons into another rig — fan-in (14 → 6 fixtures), Doctor-checked, with an import report |
-| [[Show Book]] *(Alpha)* | Show paperwork from the open workspace — patch, scenes with decoded values, chasers, the VC page by page with key/MIDI bindings, Doctor summary — as PDF or CSV |
+| [[Function Porter]] | Port looks, chasers and effects with their VC buttons and MIDI/key bindings into another rig — fan-in (14 → 6 fixtures), other fixture types translated by capability, Doctor-checked, with a port report |
+| [[Show Book]] | Show paperwork from the open workspace — patch, scenes with decoded values, chasers, the VC page by page with key/MIDI bindings, Doctor summary — as PDF or CSV |
+| [[Workspace Doctor]] | Read-only health check of any workspace (duplicate IDs, broken references, LTP bleed, strobe left on, missing PANIC RESET, dead MIDI inputs…) — gates every Quick Start and Porter export |
 | [[QXW Merger]] *(Alpha)* | Copy fixtures, groups, and functions from one workspace into another with automatic ID remapping |
 
 **More**

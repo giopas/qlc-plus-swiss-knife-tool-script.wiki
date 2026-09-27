@@ -1,4 +1,4 @@
-# Function Porter *(Alpha)*
+# Function Porter
 
 Copy looks, chasers and effects — **with their Virtual Console buttons and frames** — from one show file into another, even when the rigs differ (e.g. a 14-fixture festival show into a 6-fixture pub rig).
 

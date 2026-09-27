@@ -1,4 +1,4 @@
-# Quick Start *(Alpha)*
+# Quick Start
 
 Generate a ready-to-run QLC+ 5 workspace (`.qxw`) from your fixtures in a few minutes: load fixture definitions, place fixtures on the stage, let the tool analyse what they can do, preview the Virtual Console, export.
 
