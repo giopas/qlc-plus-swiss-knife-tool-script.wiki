@@ -28,7 +28,9 @@ Each source fixture is sent to one or more target fixtures. The two stage plans 
 |---|---|---|
 | Every exact match (fan-out) | the target has *more* fixtures of the same type | every source fixture → every target of the same model + mode; then pick a fan-out mode (tile, clone, block) |
 | Same fixture ID | the target is a **reduced copy** of the source (same fixtures, some removed) | fixture 7 → fixture 7 when model and mode match; the rest has no target |
-| Fan-in by stage position | the target has **fewer** fixtures (14 → 6) | per fixture type, sources and targets are sorted left → right on the 3D stage and split into equal neighbouring blocks (6 spots → 2: three each) |
+| Fan-in by stage position | the target has **fewer** fixtures (14 → 6), or **other fixture types** | per fixture type, sources and targets are sorted left → right on the 3D stage and split into equal neighbouring blocks (6 spots → 2: three each). A source type with no target of the same type is paired with a target type no source uses — same family first (moving head / colour / dimmer), bigger groups choose first |
+
+When the target has none of the source's fixture types (e.g. a new Quick Start rig), step 3 starts with *Fan-in by stage position*.
 
 **Fan-in** (fan-out mode *Fan-in*): several sources feed one target. For each scene the target takes the values of the **first source in its block that is lit** in that scene (else the first one the scene uses). So a chase across 8 PARs still lights one of the 4 targets on every step, and colours are never mixed.
 
@@ -39,8 +41,14 @@ Options:
 - **Declare every channel** (on by default) — ported scenes set every channel of each target fixture; channels the source didn't set get their neutral value (shutter open, no program, Pan/Tilt centred). This prevents LTP bleed between looks.
 - **Mirror Pan** per source fixture (16-bit aware).
 
+**Different fixture types.** A badge under each row says how the values get there:
+- *↔ Different type — values translated by capability*: both fixture definitions are known, so the look is translated instead of copied by channel number — intensity (dimmer, or baked into RGB when the target has no dimmer), colour (RGB/W/A/UV mixing ↔ colour wheel, nearest slot), pan/tilt (same angle from centre, using the fixtures' pan/tilt ranges), shutter (open / closed / strobe at the same relative speed) and gobo (same slot number). Everything else gets the target's neutral value.
+- *⚠ Different type, definition missing — values copied channel by channel*: put the fixture's `.qxf` next to the workspace or install it in QLC+.
+
+Sequence steps are remapped and translated like scenes. An EFX keeps only the targets that can run it: a movement EFX leaves out PARs (listed in step 4 and in the report).
+
 ### 4. Validate
-Shows errors (they block the export), warnings and a summary — including, in fan-in mode, which sources feed each target. **Next: Export** is enabled when the plan is valid.
+Shows errors (they block the export), warnings and a summary — including, in fan-in mode, which sources feed each target, and for different fixture types what the translation will do (e.g. *target has no pan; position dropped (4×)*, *strobe dropped*) and which EFX targets are left out. **Next: Export** is enabled when the plan is valid.
 
 **Virtual Console options:**
 - **Bring the Virtual Console widgets of the ported functions** (on by default). With a selection from step 2 those widgets come; otherwise every page item that uses a ported function.
@@ -74,8 +82,12 @@ If the target has a Quick Start **PANIC RESET** script, it is extended to stop t
 
 For a different 6-fixture rig (2 spots + 4 PARs) use **Fan-in by stage position** instead.
 
+## Example: festival show → a rig of other fixtures
+
+Start in **Quick Start**: build the new rig (e.g. 2 × Chauvet Intimidator Spot 110 + 4 × SlimPAR 56), **💾 Generate QXW**, then **➜ Port from an existing show**. The Porter opens with the new rig as the target. Load *Festival_14fix* as the source, tick *FLOOR* and *CEILING* in step 2; step 3 maps the 6 ceiling spots to the 2 moving heads and the 8 floor PARs to the 4 SlimPARs, all *translated by capability* (e.g. *Dark Red* on the spots = red colour-wheel slot + low dimmer). Export: Doctor 0 errors / 0 warnings; the Quick Start PANIC RESET also stops the ported looks.
+
 ## Limits
 
-- Values are copied channel by channel: mapping to a *different* fixture type is allowed but warned about.
-- Sequences keep their step values as they are.
+- Different fixture types need both fixture definitions for the translation; without one, values are copied channel by channel (warned).
+- Translation covers intensity, colour, pan/tilt, shutter and gobo; prism, zoom, macros and programs go to neutral.
 - Shows (timeline) are copied but not re-timed.

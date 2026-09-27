@@ -79,6 +79,10 @@ After PANIC RESET or BLACKOUT, the Simple Desk / DMX view may still show values 
 
 **QLC+ 5.2.2:** this release drops a script's start/stop commands if the script ends too quickly (fixed by the QLC+ developers after 5.2.2). Workspaces made before this fix may need regenerating; the 100 ms wait works around it.
 
+## Port from an existing show
+
+After **💾 Generate QXW** has saved the rig, **➜ Port from an existing show** opens the Function Porter with the new file as the target: load an existing show as the source and bring its looks, effects and VC buttons into the new rig. Different fixture types are translated by capability (see [Function Porter](Function-Porter)). The result is saved as a new `<name>_v2.qxw`.
+
 ## Tips
 
 - Open the result in QLC+ and check the 3D view and the Virtual Console before the show.
