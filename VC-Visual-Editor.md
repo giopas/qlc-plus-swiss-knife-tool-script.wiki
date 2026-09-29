@@ -21,22 +21,29 @@ See your **Virtual Console as a canvas** — every widget rendered at its true p
 
 Editable **X / Y / W / H**, font size, **bold**, background colour, and font colour for the selected widget(s).
 
-## Layout tools
+## Layout tools (✥ Selection tab)
 
 | Tool | What it does |
 |---|---|
-| ← left / — H ctr / → right | Horizontal alignment of the selection |
-| ↑ top / \| V ctr / ↓ bottom | Vertical alignment |
-| ↔ distr H / ↕ distr V | Equal spacing between selected widgets |
-| = W / = H | Match width/height to the first selected widget |
-| fit text | Resize each widget to fit its caption |
-| ▦ Arrange | Grid arrange: configurable columns, X/Y gaps, and sort order (position, A–Z, natural `#` numbering, colour hue, widget ID) |
-| ↕ Sort | Sort-in-place: reorder siblings within the same parent frame (alpha, natural, colour, ID) without moving the frame |
-| ⊞ Snap | Snap-to-grid with a configurable pixel grid |
+| Line up: ⇤ left / ↔ centre / ⇥ right / ⤒ top / ↕ middle / ⤓ bottom | Align the selection (2 or more widgets) |
+| ⇹ / ⇳ space evenly | Equal spacing between the selected widgets |
+| same width / same height | Match the first selected widget |
+| fit to text | Resize each widget to fit its caption |
+| ▦ Arrange in grid | Columns, X/Y gaps and order (position, A–Z, natural `#`, colour hue, widget ID) |
+| ↕ Sort | Swap places among siblings, keeping the slots (A–Z, natural, colour, ID) |
+| ⊞ Snap selection | Snap to a pixel grid; *while dragging* snaps moves too |
+
+## The right panel: three tabs
+
+| Tab | What you do there |
+|---|---|
+| **✥ Selection** | Change what you clicked on the canvas: its **function**, duplicate / delete, position and size, look (font, colours), copy / move to another page; with several widgets: line up, same size, grid, snap. With nothing selected it shows the mouse and keyboard shortcuts. |
+| **＋ Add & wire** | ① add a new widget, ② wire widgets to functions (function list, drag onto the canvas), ③ ready-made blocks: label panel, setlist CueList. |
+| **▤ Pages** | This page (rename, move, make first, delete), new or copied page, screen size, templates. |
 
 ## Build (VC Builder)
 
-At the top of the right panel.
+In the **＋ Add & wire** and **▤ Pages** tabs.
 
 **Build** — pick a widget type (Button, Frame, SoloFrame, Slider, Label, CueList), type a caption, **＋ Add**. It goes into the selected frame, or onto the page, at the first free spot (if the frame is full: its top-left corner — move it).
 
@@ -46,11 +53,11 @@ At the top of the right panel.
 
 A CueList only runs chasers; a slider wired to a function becomes a *playback* slider (unwired: a submaster).
 
-**Duplicate / Delete** — buttons in the properties (or ⌘D / Delete). Duplicates go next to the originals (+20 px), without key/MIDI bindings. **⇶ Arrange by name group** (on a selected frame) puts the frame's buttons in one row per naming group (the name prefix), in the profile's group and effect order; buttons without a prefix go last, by function type.
+**Duplicate / Delete** — in the ✥ Selection tab (or ⌘D / Delete). Duplicates go next to the originals (+20 px), without key/MIDI bindings. **⇶ Arrange by name group** (on a selected frame) puts the frame's buttons in one row per naming group (the name prefix), in the profile's group and effect order; buttons without a prefix go last, by function type.
 
-**Page** — rename the current page, move it ◀ ▶, **★ First** (QLC+ opens on the first page), 🗑 delete.
+**Page** (▤ Pages tab) — rename the current page, move it ◀ ▶, **★ First** (QLC+ opens on the first page), 🗑 delete.
 
-Under **Label panel · screen · templates · setlist**:
+Label panel and setlist CueList are under *③ Ready-made blocks* in ＋ Add & wire; screen size and templates in ▤ Pages:
 
 | Tool | What it does |
 |---|---|
@@ -83,10 +90,10 @@ The editor then jumps to the target page with the new widgets selected, ready to
 
 ## Pages
 
-In the **Pages** section:
+In the **▤ Pages** tab:
 
-- **＋ New page** — adds an empty page with the same size and settings as your first page.
-- **⧉ Duplicate page** — copies the current page with all its frames and widgets (new IDs; key/MIDI bindings dropped unless you tick the box).
+- **＋ Empty page** — adds an empty page with the same size and settings as your first page.
+- **⧉ Copy of this page** — copies the current page with all its frames and widgets (new IDs; key/MIDI bindings dropped unless you tick the box).
 
 Type a name in the box first, or leave it empty for "New page" / "<page> (copy)".
 
