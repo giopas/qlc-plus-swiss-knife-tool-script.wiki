@@ -4,7 +4,7 @@ Place the **3D meshes** of a show — band members, risers, drum kit, truss — 
 
 ## Use it
 
-1. Open the show (📂 Open…) → **Stage & Meshes** (sidebar → Build the rig).
+1. Open the show (📂 Open…) → **Stage & Meshes** (side menu → 3 · Create).
 2. The **plan** (seen from above: back at the top, audience at the bottom) and the **front** view (seen from the audience) show the stage, the fixtures (yellow dots) and the meshes.
 3. The **Meshes** list says, for each model, whether it stands *on the floor*, *floats* or *sinks* (and by how many mm). **⤓ Put all on the floor** fixes them all.
 4. Click a mesh (in a view or in the list) to edit it:

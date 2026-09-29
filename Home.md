@@ -1,6 +1,6 @@
 # ⚡ QLC+ Swiss Knife — Wiki
 
-Welcome to the documentation wiki for **QLC+ Swiss Knife** (v1.1.1), a toolkit for managing QLC+ 5.x workspace files (`.qxw`) — load your show file once and handle everything from one place, in your browser or in a **native app window**.
+Welcome to the documentation wiki for **QLC+ Swiss Knife** (v1.8.1), a toolkit for managing QLC+ 5.x workspace files (`.qxw`) — load your show file once and handle everything from one place, in your browser or in a **native app window**.
 
 > ⚠️ **Early release** — some features may be incomplete or buggy. [Report issues here](https://github.com/giopas/qlc-plus-swiss-knife-tool-script/issues), every report helps.
 
@@ -10,9 +10,33 @@ Welcome to the documentation wiki for **QLC+ Swiss Knife** (v1.1.1), a toolkit f
 
 ## Pages
 
-Tools are grouped in the sidebar into three workflow categories:
+Tools are grouped by job, numbered **1–6**. The side menu and the six cards on the Start screen use the same numbers and names: each card lists its tools as buttons, and hovering a card lights up the same tools in the menu (in the collapsed menu only the numbers show).
 
-**🎤 Run the show**
+**1 · New show**
+
+| Tool | What it does |
+|---|---|
+| [[Quick Start]] | Fixtures → stage → ready-to-run workspace with looks, effects, PANIC RESET; naming profiles and VC style cloned from a reference show |
+| [[Fixture Configurator]] | Design your rig on a 2D canvas, auto-assign DMX addresses, generate a ready-to-use workspace |
+
+**2 · Adapt a show**
+
+| Tool | What it does |
+|---|---|
+| [[Rig Reducer]] | Keep the fixtures of a smaller rig — values, groups, empty functions and their buttons are cleaned up — and re-patch them, into a new file |
+| [[Function Porter]] | Port looks, chasers and effects with their VC buttons and MIDI/key bindings into another rig — fan-in (14 → 6 fixtures), other fixture types translated by capability, Doctor-checked, with a port report |
+| [[QXW Merger]] *(Alpha)* | Copy fixtures, groups, and functions from one workspace into another with automatic ID remapping |
+| [[Brightness]] | Scale the Master Dimmer of any fixture type across every scene in the show file (0–200%) |
+
+**3 · Create**
+
+| Tool | What it does |
+|---|---|
+| [[Look Builder]] | Looks for your fixture groups from a palette and chasers from a pattern (chase, ping-pong, build-up, seeded random…) with BPM timing, song presets and a DMX preview, into a new file |
+| [[VC Visual Editor]] *(Beta)* | Build and tidy the Virtual Console on a canvas — add and wire widgets (drag a function onto it), pages, label panels, screen profiles, page templates, setlist CueList; drag, align, distribute, sort; copy/move between pages |
+| [[Stage and Meshes]] | Place the 3D meshes (band members, risers, truss) by what you see — put them on the floor in one click; push one or several to a stage edge, the centre, the floor or the ceiling, line them up, space them evenly, nudge with the arrow keys; rotate, scale, add models from your folders; plan and front views; into a new file |
+
+**4 · Run the show**
 
 | Tool | What it does |
 |---|---|
@@ -20,29 +44,20 @@ Tools are grouped in the sidebar into three workflow categories:
 | [[Trigger Manager]] | Audit and edit all Virtual Console keyboard and MIDI bindings; find conflicts, bulk-shift MIDI addresses |
 | [[Dictionary Manager]] | Create and edit `ID → description` annotation files for your function pool |
 
-**🔧 Build the rig**
+**5 · Check & fix**
 
 | Tool | What it does |
 |---|---|
-| [[Quick Start]] | Fixtures → stage → ready-to-run workspace with looks, effects, PANIC RESET; naming profiles and VC style cloned from a reference show |
-| [[Fixture Configurator]] | Design your rig on a 2D canvas, auto-assign DMX addresses, generate a ready-to-use workspace |
+| [[Workspace Doctor]] | Health check of the open workspace (duplicate IDs, broken references, LTP bleed, strobe left on, a PANIC RESET that can't reset, dead MIDI inputs…) and fixes what you tick into a new file — also gates every Quick Start and Porter export |
+| [[ID Browser]] | Inspect every function and VC widget with live filter, sortable columns, CSV and PDF export |
+
+**6 · Document**
+
+| Tool | What it does |
+|---|---|
+| [[Show Book]] | Show paperwork from the open workspace — patch, scenes with decoded values, chasers, the VC page by page with key/MIDI bindings, Doctor summary — as PDF or CSV |
 | [[Setup Checklist]] | Parse fixture patches and 3D positions; export blueprint PDFs and text checklists for crew |
 | [[Tech Rider]] | Fixture-type summary grouped by manufacturer, model, and mode — export as PDF for venue advance |
-| [[Rig Reducer]] | Keep the fixtures of a smaller rig — values, groups, empty functions and their buttons are cleaned up — and re-patch them, into a new file |
-| [[Look Builder]] | Looks for your fixture groups from a palette and chasers from a pattern (chase, ping-pong, build-up, seeded random…) with BPM timing, song presets and a DMX preview, into a new file |
-| [[Stage and Meshes]] | Place the 3D meshes (band members, risers, truss) by what you see — put them on the floor in one click; push one or several to a stage edge, the centre, the floor or the ceiling, line them up, space them evenly, nudge with the arrow keys; rotate, scale, add models from your folders; plan and front views; into a new file |
-| [[Brightness]] | Scale the Master Dimmer of any fixture type across every scene in the show file (0–200%) |
-
-**🗂 Workspace tools**
-
-| Tool | What it does |
-|---|---|
-| [[ID Browser]] | Inspect every function and VC widget with live filter, sortable columns, CSV and PDF export |
-| [[VC Visual Editor]] *(Beta)* | Build and tidy the Virtual Console on a canvas — add and wire widgets (drag a function onto it), pages, label panels, screen profiles, page templates, setlist CueList; drag, align, distribute, sort; copy/move between pages |
-| [[Function Porter]] | Port looks, chasers and effects with their VC buttons and MIDI/key bindings into another rig — fan-in (14 → 6 fixtures), other fixture types translated by capability, Doctor-checked, with a port report |
-| [[Show Book]] | Show paperwork from the open workspace — patch, scenes with decoded values, chasers, the VC page by page with key/MIDI bindings, Doctor summary — as PDF or CSV |
-| [[Workspace Doctor]] | Health check of the open workspace (duplicate IDs, broken references, LTP bleed, strobe left on, a PANIC RESET that can't reset, dead MIDI inputs…) and fixes what you tick into a new file — also gates every Quick Start and Porter export |
-| [[QXW Merger]] *(Alpha)* | Copy fixtures, groups, and functions from one workspace into another with automatic ID remapping |
 
 **More**
 

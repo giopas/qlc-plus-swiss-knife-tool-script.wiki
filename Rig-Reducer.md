@@ -4,7 +4,7 @@ Build a show for a **smaller rig** from the big one: keep the fixtures you'll ha
 
 ## Use it
 
-1. Open the big show (📂 Open…) → **Rig Reducer** (sidebar → Build the rig).
+1. Open the big show (📂 Open…) → **Rig Reducer** (side menu → 2 · Adapt a show).
 2. Untick the fixtures you won't have (✓ Keep all / ✗ Keep none to start from either end).
 3. Optionally edit **name**, **universe** and **address** of the kept fixtures (as QLC+ shows them, 1-based) — e.g. re-patch the pub rig to FLS/FRS/FLB/FRB/DR/LG from address 1.
 4. **🔍 Preview**: what will be removed, and what the Workspace Doctor says about the result (only *new* findings are listed — renaming a fixture doesn't count as new).

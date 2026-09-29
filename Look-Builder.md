@@ -4,7 +4,7 @@ Build **looks** (fixture group × palette colour) and **chasers** (a pattern acr
 
 ## Looks
 
-1. Open the show (📂 Open…) → **Look Builder** (sidebar → Build the rig).
+1. Open the show (📂 Open…) → **Look Builder** (side menu → 3 · Create).
 2. Tick one or more **fixture groups** (*All fixtures* is always there; groups whose fixtures have no `.qxf` definition next to the show or in the QLC+ library are greyed out).
 3. Tick **colours**: palettes *Warm* (Warm White, Amber, Orange, Red, Pink), *Cold* (Cold White, Light Blue, Cyan, Blue, Lavender), *Scenic* (Congo, Magenta, Purple, Green, Teal, Yellow) — *all* ticks a whole palette — or add your own with the colour picker.
 4. Set the **level** and check the preview (the colour each fixture will make), then **+ Add looks**.

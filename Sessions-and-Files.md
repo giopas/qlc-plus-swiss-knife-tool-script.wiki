@@ -14,6 +14,7 @@ The landing page when the app opens:
 - **Recent files** — the last 5 opened files with relative timestamps, persisted locally
 - **Session management** — create (**+ New Session**), open, and manage saved sessions
 - **Advanced: paste a file path…** — load by absolute path (**path mode**)
+- **What the app is for** and **six cards, numbered 1–6** — *New show, Adapt a show, Create, Run the show, Check & fix, Document* — the same numbered groups as the side menu. Each card lists its tools as buttons (click one to open it); hovering a card lights up those tools in the menu.
 
 ### Show Name & Event Date
 
