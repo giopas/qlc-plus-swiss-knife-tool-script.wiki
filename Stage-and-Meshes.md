@@ -30,6 +30,19 @@ Select meshes: click one (in the list or in a view); **Shift/⌘-click** adds or
 | | ⟷ across the stage width · across the depth | Equal gaps across the whole stage (edges included, inside the gap to the edge) — e.g. a band line-up. |
 | Nudge | ← → ↑ back ↓ front ▲ up ▼ down, *step* | Move by the step (default 100 mm). **Arrow keys** do the same (← → left/right, ↑ ↓ back/front, PgUp/PgDn up/down; with **Shift**: a tenth of the step). |
 
+### Meshes and fixtures together
+
+Fixtures are drawn with their body size (from their `.qxf` dimensions; 300 mm when the file doesn't say) and can be selected — in the views or in the *Fixtures* list under the meshes — dragged, nudged and placed with every tool above. Click one fixture to move it by its centre and height (tilt and pan stay as they are).
+
+With **meshes and fixtures in the same selection**, *Move* chooses who moves: **only the meshes**, **only the fixtures** or **everything**. The ones that don't move are the **reference**: lining up and spacing are measured on them.
+
+| You want | Select | Move | Click |
+|---|---|---|---|
+| A mesh exactly between two fixtures | the mesh + the two fixtures | only the meshes | centres ↔ (and *backs* to put it on their line) |
+| A mesh at equal gaps between two fixtures | the same | only the meshes | ⇹ between the outer two |
+| A fixture right above a musician | the fixture + the mesh | only the fixtures | centres ↔, centres ↕ |
+| A row of floor PARs lined up with the risers | the PARs + the risers | only the fixtures | fronts |
+
 Everything uses what you see (the model's box as placed, after rotation and scale). Meshes whose model file isn't found are skipped and listed; the status bar warns when a mesh now reaches past the stage edge. Every step can be undone.
 
 **Example — a band line-up**: select the four musicians → ▁ On the floor → backs (same distance from the back) → ⟷ across the stage width with a 500 mm gap to the edge → nudge the drummer ↑ back 1 m.
