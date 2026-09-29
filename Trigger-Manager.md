@@ -31,8 +31,8 @@ Each row shows:
 Click any keyboard or MIDI cell to edit inline, or select a row to edit in the side panel.
 
 ### 5. Save
-- **💾 Save new version** — writes `<name>_v<N+1>.qxw` next to the loaded file (skipping names that already exist). The original is untouched. Requires **path mode** (the workspace was loaded from a file path, so the tool knows the folder).
-- **Save as new file…** — choose a name and folder in a Save dialog. Works in any load mode.
+- Every edit goes straight into the [[Show in Progress]] — **💾 Save as new file…** in the header keeps it.
+- **Export a copy…** — save the show with these bindings as a separate file.
 
 ---
 

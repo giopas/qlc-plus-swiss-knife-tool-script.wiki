@@ -56,4 +56,4 @@ A preset is a chaser recipe — pattern, steps, timing, fade, colours, seed, bac
 - **Buttons on a new VC page**: one solo frame of coloured toggle buttons per group of looks, one for the chasers. Without it the new functions are only in the function list (the Doctor then lists them as *D016 not used*).
 - An existing **PANIC RESET** script also stops the new looks and chasers.
 - **🔍 Check** shows what will be created and what the Workspace Doctor says (only *new* findings). New Doctor errors block the export.
-- **💾 Build → new file…** saves `<name>_v<N+1>.qxw` and `<name>_v<N+1>_looks_report.txt` next to it.
+- **✓ Add to the show** puts the looks and chasers in the [[Show in Progress]] (a step you can undo). *Export a copy…* saves `<name>_v<N+1>.qxw` and `<name>_v<N+1>_looks_report.txt` next to it.

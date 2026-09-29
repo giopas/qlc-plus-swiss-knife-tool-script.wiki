@@ -15,7 +15,7 @@ Every fixture in the workspace is grouped by **model and mode**. For each group 
 | 150% | Values × 1.5 (clamped to 255) |
 | 200% | Maximum boost (clamped to 255) |
 
-The output is always a **new file** — the original workspace is never modified.
+**✓ Apply to the show** scales the scenes of the [[Show in Progress]]; **Export a copy…** saves a separate file. The original workspace is never modified.
 
 ---
 

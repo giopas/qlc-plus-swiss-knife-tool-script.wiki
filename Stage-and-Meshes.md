@@ -15,7 +15,7 @@ Place the **3D meshes** of a show — band members, risers, drum kit, truss — 
 6. **Place** one or several meshes with one click (see below).
 7. **Add a mesh**: list your folders of `.obj` models once (e.g. `~/Documents/QLC+/Meshes`), search, **＋ Add** — it goes to the centre of the stage, standing on the floor. Or paste the full path of an `.obj` file.
 8. **Stage**: type (Simple ground, Simple box, Rock stage, Theatre stage) and size — the meshes keep their place.
-9. ↶ Undo / ↺ Discard changes, then **💾 Save → new file…** (`<name>_v<N+1>.qxw` + `<name>_v<N+1>_stage_report.txt`).
+9. Every edit goes straight into the [[Show in Progress]] (one step while you keep editing the stage). ↶ Undo / ↺ Discard changes work here; **Export a copy…** saves a separate file with `<name>_v<N+1>_stage_report.txt`.
 
 ## Place one or several meshes
 

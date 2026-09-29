@@ -8,7 +8,7 @@ Build a show for a **smaller rig** from the big one: keep the fixtures you'll ha
 2. Untick the fixtures you won't have (✓ Keep all / ✗ Keep none to start from either end).
 3. Optionally edit **name**, **universe** and **address** of the kept fixtures (as QLC+ shows them, 1-based) — e.g. re-patch the pub rig to FLS/FRS/FLB/FRB/DR/LG from address 1.
 4. **🔍 Preview**: what will be removed, and what the Workspace Doctor says about the result (only *new* findings are listed — renaming a fixture doesn't count as new).
-5. **💾 Reduce → new file…**: choose where to save (default `<name>_v<N+1>.qxw`); the report `<name>_v<N+1>_reduce_report.txt` is saved next to it.
+5. **✓ Apply to the show** — the reduced rig becomes a step of the [[Show in Progress]]; the next tools work on it. *Export a copy…* saves only a copy: choose where to save (default `<name>_v<N+1>.qxw`); the report `<name>_v<N+1>_reduce_report.txt` is saved next to it.
 
 ## What is cleaned up
 

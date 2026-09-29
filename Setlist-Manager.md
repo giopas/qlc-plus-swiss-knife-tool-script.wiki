@@ -44,7 +44,7 @@ Per-song **Fade In**, **Hold**, and **Fade Out** times, written into the generat
 💾 **Save Songs** stores assignments and timing on the server — required before generating. Switching slots **auto-saves silently**, so nothing is lost when you navigate.
 
 ### 6. Generate QXW
-**Generate QXW** processes **every slot that has at least one assignment** and produces a single new workspace with cloned Chaser sequences — one click for the whole show. Slots with songs but no assignments are skipped, never wiped. A Save dialog opens; your original file is untouched.
+**✓ Apply to the show** (was *Generate QXW*) builds the chasers in the [[Show in Progress]]; *Export a copy…* saves a separate file. It processes **every slot that has at least one assignment** and produces a single new workspace with cloned Chaser sequences — one click for the whole show. Slots with songs but no assignments are skipped, never wiped. A Save dialog opens; your original file is untouched.
 
 Clones are tagged internally with a `SwissKnifeClone` XML attribute instead of a name suffix, so QLC+'s Show Manager displays **clean song names**. QLC+ ignores the attribute — playback is unaffected. Clone-of-clone chains are prevented: regenerating always traces back to the ultimate original.
 

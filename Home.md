@@ -61,6 +61,7 @@ Tools are grouped by job, numbered **1–6**. The side menu and the six cards on
 
 **More**
 
+- [[Show in Progress]] — one show for every tool: apply, History, undo any step, one Save as new file with one report
 - [[Sessions and Files]] — session files (`.qsk`), the Start screen, recent files, and how file loading/saving works
 - [[Troubleshooting]] — common issues and how to fix them
 

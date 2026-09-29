@@ -2,7 +2,7 @@
 
 See your **Virtual Console as a canvas** — every widget rendered at its true position, size, and colour — **build** it — add and wire widgets, pages, label panels, screen sizes, templates — and clean up the layout visually: drag, align, distribute, resize, and sort widgets without dragging pixels inside QLC+.
 
-> Output is always a **new file**: *💾 Apply & Save QXW…* patches the in-memory XML and opens a Save dialog. The source file is never overwritten.
+> Pages, new widgets and wiring go straight into the [[Show in Progress]]; moves / resizes / colours go in with **✓ Apply to the show** (or when you switch tool). **💾 Save as new file…** in the header writes it; *Export a copy…* saves a separate file. The source file is never overwritten.
 
 ---
 
@@ -66,7 +66,7 @@ Label panel and setlist CueList are under *③ Ready-made blocks* in ＋ Add & w
 | Templates | **💾 Save page** stores the page's layout, colours and the *names* of its functions (no key/MIDI) in `~/.qlc_swiss_knife/vc_templates/`. **＋ Page** adds a template to the open show as a new page: each button finds its function by name and type; the ones this show doesn't have are listed and left unwired |
 | Setlist CueList | Pick the setlist chaser: **▶ CueList** wires the selected CueList to it, or adds a new CueList on the page. The Workspace Doctor (D014) warns if that chaser has no steps |
 
-Every build step is undoable (↶ Undo / ⌘Z) and, like everything here, saved only with **💾 Apply & Save QXW…** (a new file).
+Every build step is undoable (↶ Undo / ⌘Z) and, like everything here, part of the [[Show in Progress]] — saved with **💾 Save as new file…**.
 
 ## Undo
 
@@ -97,7 +97,7 @@ In the **▤ Pages** tab:
 
 Type a name in the box first, or leave it empty for "New page" / "<page> (copy)".
 
-> Everything (copies, moves, new pages, position edits) stays **in memory** until **💾 Apply & Save QXW…**, which writes a new file. Use ↺ Reload to discard, or reload the workspace from the Start screen.
+> Everything (copies, moves, new pages, position edits) is part of the [[Show in Progress]] until **💾 Save as new file…** writes it. Use ↺ Reload to discard, or reload the workspace from the Start screen.
 >
 > A widget ID that is used twice in the workspace can't be copied or moved safely. A yellow warning at the **top of the right panel** then lists the duplicates with a **🩹 Fix duplicate IDs** button: the first widget (in file order) keeps its ID, the others get new ones. Widget IDs are not referenced anywhere else in the file, so this is safe.
 
