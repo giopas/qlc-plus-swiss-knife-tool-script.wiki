@@ -30,7 +30,7 @@ Tools are grouped in the sidebar into three workflow categories:
 | [[Tech Rider]] | Fixture-type summary grouped by manufacturer, model, and mode — export as PDF for venue advance |
 | [[Rig Reducer]] | Keep the fixtures of a smaller rig — values, groups, empty functions and their buttons are cleaned up — and re-patch them, into a new file |
 | [[Look Builder]] | Looks for your fixture groups from a palette and chasers from a pattern (chase, ping-pong, build-up, seeded random…) with BPM timing, song presets and a DMX preview, into a new file |
-| [[Stage and Meshes]] | Place the 3D meshes (band members, risers, truss) by what you see — put them on the floor in one click, move, rotate, scale, add models from your folders; plan and front views; into a new file |
+| [[Stage and Meshes]] | Place the 3D meshes (band members, risers, truss) by what you see — put them on the floor in one click; push one or several to a stage edge, the centre, the floor or the ceiling, line them up, space them evenly, nudge with the arrow keys; rotate, scale, add models from your folders; plan and front views; into a new file |
 | [[Brightness]] | Scale the Master Dimmer of any fixture type across every scene in the show file (0–200%) |
 
 **🗂 Workspace tools**

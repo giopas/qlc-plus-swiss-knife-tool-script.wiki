@@ -11,10 +11,28 @@ Place the **3D meshes** of a show — band members, risers, drum kit, truss — 
    - **Centre X** (from the left edge, as seen from the audience), **Centre Z** (from the back edge), **Bottom** (above the floor, 0 = standing on it) → **Move**, or **⤓ On the floor**;
    - **Rotation** (°) and **Scale** (%, the same on X/Y/Z unless you untick it) → **Apply** — with *keep it on its spot and height* the model stays where it was and on the floor;
    - under *Model file, duplicate, remove*: relink the `.obj` file, ⧉ duplicate (0.5 m to the right), 🗑 remove, and the raw QLC+ values.
-5. **Drag** a mesh in the plan (moves X/Z) or in the front view (moves X and height) — 10 mm steps.
-6. **Add a mesh**: list your folders of `.obj` models once (e.g. `~/Documents/QLC+/Meshes`), search, **＋ Add** — it goes to the centre of the stage, standing on the floor. Or paste the full path of an `.obj` file.
-7. **Stage**: type (Simple ground, Simple box, Rock stage, Theatre stage) and size — the meshes keep their place.
-8. ↶ Undo / ↺ Discard changes, then **💾 Save → new file…** (`<name>_v<N+1>.qxw` + `<name>_v<N+1>_stage_report.txt`).
+5. **Drag** a mesh in the plan (moves X/Z) or in the front view (moves X and height) — 10 mm steps. With several meshes selected, dragging one moves them all.
+6. **Place** one or several meshes with one click (see below).
+7. **Add a mesh**: list your folders of `.obj` models once (e.g. `~/Documents/QLC+/Meshes`), search, **＋ Add** — it goes to the centre of the stage, standing on the floor. Or paste the full path of an `.obj` file.
+8. **Stage**: type (Simple ground, Simple box, Rock stage, Theatre stage) and size — the meshes keep their place.
+9. ↶ Undo / ↺ Discard changes, then **💾 Save → new file…** (`<name>_v<N+1>.qxw` + `<name>_v<N+1>_stage_report.txt`).
+
+## Place one or several meshes
+
+Select meshes: click one (in the list or in a view); **Shift/⌘-click** adds or removes; **Select all** / **None** under the list. The **Place** card then offers:
+
+| Group | Buttons | What happens |
+|---|---|---|
+| To the stage | ⇤ Left · ↔ Centre · Right ⇥ · ⤒ Back · ↕ Middle · Front ⤓ · ⊕ Centre of the stage | The selection moves **as a group** (the meshes keep their spacing) until it touches that edge — or sits in the middle. *Gap to the edge* keeps it that many mm inside. |
+| | ▁ On the floor · ▔ To the ceiling | **Each** mesh stands on the floor / hangs with its top at the stage height (minus the gap). |
+| Line up (2+) | left edges · centres ↔ · right edges · backs · centres ↕ · fronts · bottoms · tops | Lined up on the outermost one of the selection (centres: on the selection's centre; bottoms: the lowest; tops: the highest). |
+| Space evenly | ⇹ between the outer two, left–right · ⇳ back–front (3+) | Equal gaps between the meshes; the two outer ones stay where they are. |
+| | ⟷ across the stage width · across the depth | Equal gaps across the whole stage (edges included, inside the gap to the edge) — e.g. a band line-up. |
+| Nudge | ← → ↑ back ↓ front ▲ up ▼ down, *step* | Move by the step (default 100 mm). **Arrow keys** do the same (← → left/right, ↑ ↓ back/front, PgUp/PgDn up/down; with **Shift**: a tenth of the step). |
+
+Everything uses what you see (the model's box as placed, after rotation and scale). Meshes whose model file isn't found are skipped and listed; the status bar warns when a mesh now reaches past the stage edge. Every step can be undone.
+
+**Example — a band line-up**: select the four musicians → ▁ On the floor → backs (same distance from the back) → ⟷ across the stage width with a 500 mm gap to the edge → nudge the drummer ↑ back 1 m.
 
 ## How QLC+ 5 stores and places a mesh
 
