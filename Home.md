@@ -28,6 +28,7 @@ Tools are grouped in the sidebar into three workflow categories:
 | [[Fixture Configurator]] | Design your rig on a 2D canvas, auto-assign DMX addresses, generate a ready-to-use workspace |
 | [[Setup Checklist]] | Parse fixture patches and 3D positions; export blueprint PDFs and text checklists for crew |
 | [[Tech Rider]] | Fixture-type summary grouped by manufacturer, model, and mode — export as PDF for venue advance |
+| [[Rig Reducer]] | Keep the fixtures of a smaller rig — values, groups, empty functions and their buttons are cleaned up — and re-patch them, into a new file |
 | [[Brightness]] | Scale the Master Dimmer of any fixture type across every scene in the show file (0–200%) |
 
 **🗂 Workspace tools**
