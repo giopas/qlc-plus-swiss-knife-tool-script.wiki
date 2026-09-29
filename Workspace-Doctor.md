@@ -1,6 +1,13 @@
 # Workspace Doctor
 
-A read-only health check for QLC+ workspaces (`.qxw`). It never changes your file.
+A health check for QLC+ workspaces (`.qxw`). It never changes your file: fixes go into a **new file**.
+
+## The Workspace Doctor tab *(v1.5)*
+
+1. Open your show (📂 Open…), go to **Workspace Doctor** (sidebar → Workspace tools), press **🔍 Check**.
+2. Findings are grouped by check (errors red, warnings orange; tick **Show info** for the info ones). Each group says what its fix does — or *no automatic fix*.
+3. Tick what to fix, per finding or per group. **✓ Recommended** ticks every fix that doesn't delete functions (the default); **✓ All** adds removals of empty, unnamed-unused and unused functions (D004, D015, D016).
+4. **💾 Fix selected → new file…** — choose where to save (default `<name>_v<N+1>.qxw`); the **fix report** `<name>_v<N+1>_fix_report.txt` is saved next to it: every change, what could not be fixed, what is still open. The open workspace is unchanged — open the new file to continue.
 
 **Where it runs**
 - **Before every export** of [[Quick Start]] and [[Function Porter]]: errors stop the export (nothing is written), warnings are listed in the result and the port report. The Porter only blocks on errors the target didn't already have.
@@ -13,6 +20,8 @@ python -m core.doctor Show_v41.qxw --all           # every finding, not only the
 python -m core.doctor Show_v41.qxw --qxf ~/fixtures
 python -m core.doctor Show_v41.qxw --json          # machine-readable
 python -m core.doctor Show_v41.qxw --allow-fx 401,602 --min-severity warning
+python -m core.doctor Show_v41.qxw --fix           # recommended fixes → Show_v42.qxw + fix report
+python -m core.doctor Show_v41.qxw --fix --remove  # … plus removals (D004, D015, D016)
 ```
 
 Fixture definitions (`.qxf`) next to the workspace are always loaded; add more with `--qxf`. Without a definition the channel-aware check D006 is skipped for that fixture (info I003).
@@ -30,9 +39,14 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D007 | warning | Same scene on a VC button and in a chaser step (latch conflict) |
 | D008 | warning | No PANIC RESET function, or it is not on a VC button |
 | D009 | warning | DMX address overlap |
+| D010 | info | The only page with a CueList (the setlist) is not page 1 — QLC+ opens on page 1 |
+| D011 | warning | Widget sticks out of its page or frame by more than 8 px (partly hidden) |
 | D012 | warning | VC input bindings on a universe whose input device is not patched (saved as None) |
+| D013 | warning | Chaser steps that last 0 ms (Common duration 0 and no fade-in, or per-step hold and fade-in 0) |
+| D014 | warning | CueList runs a chaser with no steps |
 | D015 | info | Unnamed function (`[NNN] Scene - Unassigned`) |
-| D016 | warning | Function not used by any function or VC widget |
+| D016 | warning | Function not used by any function or VC widget (a script that only *stops* it doesn't count) |
+| D017 | warning | PANIC RESET is a plain Scene: a scene at 0 can't darken looks that are still running (dimmer/colour are HTP) |
 | I001 | info | Button with no function (label use) — StopAll/Blackout buttons excluded |
 | I002 | info | VC pages in order |
 | I003 | info | No fixture definition loaded — channel checks skipped |
@@ -42,6 +56,21 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 Findings are deterministic: checks run in ID order, items in document order.
 
 
-## Coming next
+## Fixes (v1.5)
 
-Auto-fixes (renumber duplicates, complete scenes, create a PANIC RESET, …) arrive in v1.5. They will always write a new file (`<name>_doctor.qxw`) with a fix report — never overwrite yours.
+| ID | Fix | Ticked by default |
+|---|---|---|
+| D002 | Duplicate function IDs: later copies get `max + 1` (references keep pointing at the first). Duplicate VC widget IDs: renumbered. Duplicate fixture/group IDs: not fixed. | yes |
+| D003 | Remove the broken reference: chaser/collection steps, show items, script commands → missing function; scene values, EFX entries, slider channels for missing fixtures; a button → missing function becomes caption-only. Not fixed: CueList without chaser, RGB matrix → missing group, missing bound scene. | yes |
+| D004 | Remove empty scenes/collections with every step, script command and button that used them. Degenerate chasers: not fixed. | no (removes) |
+| D005 | Add the missing channels at the fixture's neutral value (0 without a definition). | yes |
+| D006 | Set the strobe/program channel to its neutral value. | yes |
+| D007 | Give the chaser its own copy of the scene (`<name> (chaser)`); the button keeps the original. | yes |
+| D008 | No PANIC RESET: create *Reset: neutral state* (every fixture neutral, intensity 0) + a *PANIC RESET* script (stop every function, start the reset scene, stop itself) + a button on page 1. Not on a button: add the button. | yes |
+| D010 | Move the setlist page to page 1. | no (info) |
+| D011 | Move the widget back inside its page/frame (not when it is larger than it). | yes |
+| D015 | Remove the unnamed function if nothing uses it. | no (removes) |
+| D016 | Remove the unused function. | no (removes) |
+| D017 | Wrap the scene in a *PANIC RESET* script with the scene's name: stop every function, start the scene (renamed `… (state)`), stop itself; the scene's buttons now run the script. | yes |
+
+Fixes run in code order, items in document order; new IDs are `max + 1` — the same input and selection give the same file. The report lists every change, what was selected but could not be fixed, and what is still open after the fix. Removals can make other functions unused: run the Doctor again on the result.
