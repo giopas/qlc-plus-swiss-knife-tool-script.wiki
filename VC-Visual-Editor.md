@@ -1,6 +1,6 @@
 # 🖥 VC Visual Editor *(Beta)*
 
-See your **Virtual Console as a canvas** — every widget rendered at its true position, size, and colour — and clean up the layout visually: select, align, distribute, resize, and sort widgets without dragging pixels inside QLC+.
+See your **Virtual Console as a canvas** — every widget rendered at its true position, size, and colour — **build** it — add and wire widgets, pages, label panels, screen sizes, templates — and clean up the layout visually: drag, align, distribute, resize, and sort widgets without dragging pixels inside QLC+.
 
 > Output is always a **new file**: *💾 Apply & Save QXW…* patches the in-memory XML and opens a Save dialog. The source file is never overwritten.
 
@@ -11,6 +11,8 @@ See your **Virtual Console as a canvas** — every widget rendered at its true p
 - **Click** — select one widget
 - **Shift+click** or **⌘+click** — add/remove from the selection
 - **Drag** from anywhere — box-select (hold Shift/⌘ to add to the selection). A short click on a frame still selects the frame.
+- **Drag a selected widget** — moves the selection; positions snap to the grid set under *Snap to grid* (untick *while dragging* for 1 px moves)
+- **Delete** / **Backspace** — delete the selection · **⌘D** — duplicate it
 - **⌘A** — select every widget on the page · **Esc** — clear
 - **Pinch** or **⌘/Ctrl + scroll** — zoom around the mouse pointer · plain scroll — move around the page
 - **⌘+ / ⌘− / ⌘0** — zoom in / out / fit (also the − + fit buttons)
@@ -31,6 +33,33 @@ Editable **X / Y / W / H**, font size, **bold**, background colour, and font col
 | ▦ Arrange | Grid arrange: configurable columns, X/Y gaps, and sort order (position, A–Z, natural `#` numbering, colour hue, widget ID) |
 | ↕ Sort | Sort-in-place: reorder siblings within the same parent frame (alpha, natural, colour, ID) without moving the frame |
 | ⊞ Snap | Snap-to-grid with a configurable pixel grid |
+
+## Build (VC Builder)
+
+At the top of the right panel.
+
+**Build** — pick a widget type (Button, Frame, SoloFrame, Slider, Label, CueList), type a caption, **＋ Add**. It goes into the selected frame, or onto the page, at the first free spot (if the frame is full: its top-left corner — move it).
+
+**Functions** — every function of the show, searchable, filtered by type and — with a naming profile such as *TheBand* — by **group letter** and **effect letter** (`AS · Red` is group A, effect S). To wire:
+- select a button / CueList / slider and pick its function under **Function** in the properties (✕ unwires), or double-click a function in the list;
+- or **drag a function onto the canvas**: onto a button, CueList or slider → it's wired; onto a frame or an empty part of the page → a new button for it appears there (hold ⌥ Alt to get a CueList for a chaser).
+
+A CueList only runs chasers; a slider wired to a function becomes a *playback* slider (unwired: a submaster).
+
+**Duplicate / Delete** — buttons in the properties (or ⌘D / Delete). Duplicates go next to the originals (+20 px), without key/MIDI bindings. **⇶ Arrange by name group** (on a selected frame) puts the frame's buttons in one row per naming group (the name prefix), in the profile's group and effect order; buttons without a prefix go last, by function type.
+
+**Page** — rename the current page, move it ◀ ▶, **★ First** (QLC+ opens on the first page), 🗑 delete.
+
+Under **Label panel · screen · templates · setlist**:
+
+| Tool | What it does |
+|---|---|
+| Label panel | A frame of labels in columns — the naming profile's legend (`A — all fixtures`, `·S — static colour` …) or your own lines |
+| Screen | Page size for MacBook 1650 × 884, Full HD 1920 × 1080, tablet 1280 × 800 or iPad 1024 × 768 — this page or all. **scale** moves and resizes every widget in proportion; without it, the status bar tells you how many widgets now sit outside the page |
+| Templates | **💾 Save page** stores the page's layout, colours and the *names* of its functions (no key/MIDI) in `~/.qlc_swiss_knife/vc_templates/`. **＋ Page** adds a template to the open show as a new page: each button finds its function by name and type; the ones this show doesn't have are listed and left unwired |
+| Setlist CueList | Pick the setlist chaser: **▶ CueList** wires the selected CueList to it, or adds a new CueList on the page. The Workspace Doctor (D014) warns if that chaser has no steps |
+
+Every build step is undoable (↶ Undo / ⌘Z) and, like everything here, saved only with **💾 Apply & Save QXW…** (a new file).
 
 ## Undo
 

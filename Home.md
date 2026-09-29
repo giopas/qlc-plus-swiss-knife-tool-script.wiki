@@ -37,7 +37,7 @@ Tools are grouped in the sidebar into three workflow categories:
 | Tool | What it does |
 |---|---|
 | [[ID Browser]] | Inspect every function and VC widget with live filter, sortable columns, CSV and PDF export |
-| [[VC Visual Editor]] *(Beta)* | See the Virtual Console as a canvas — align, distribute, resize, sort; copy/move widgets and frames between pages; duplicate pages |
+| [[VC Visual Editor]] *(Beta)* | Build and tidy the Virtual Console on a canvas — add and wire widgets (drag a function onto it), pages, label panels, screen profiles, page templates, setlist CueList; drag, align, distribute, sort; copy/move between pages |
 | [[Function Porter]] | Port looks, chasers and effects with their VC buttons and MIDI/key bindings into another rig — fan-in (14 → 6 fixtures), other fixture types translated by capability, Doctor-checked, with a port report |
 | [[Show Book]] | Show paperwork from the open workspace — patch, scenes with decoded values, chasers, the VC page by page with key/MIDI bindings, Doctor summary — as PDF or CSV |
 | [[Workspace Doctor]] | Health check of the open workspace (duplicate IDs, broken references, LTP bleed, strobe left on, a PANIC RESET that can't reset, dead MIDI inputs…) and fixes what you tick into a new file — also gates every Quick Start and Porter export |
