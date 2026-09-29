@@ -38,7 +38,7 @@ Tools are grouped in the sidebar into three workflow categories:
 | [[VC Visual Editor]] *(Beta)* | See the Virtual Console as a canvas — align, distribute, resize, sort; copy/move widgets and frames between pages; duplicate pages |
 | [[Function Porter]] | Port looks, chasers and effects with their VC buttons and MIDI/key bindings into another rig — fan-in (14 → 6 fixtures), other fixture types translated by capability, Doctor-checked, with a port report |
 | [[Show Book]] | Show paperwork from the open workspace — patch, scenes with decoded values, chasers, the VC page by page with key/MIDI bindings, Doctor summary — as PDF or CSV |
-| [[Workspace Doctor]] | Read-only health check of any workspace (duplicate IDs, broken references, LTP bleed, strobe left on, missing PANIC RESET, dead MIDI inputs…) — gates every Quick Start and Porter export |
+| [[Workspace Doctor]] | Health check of the open workspace (duplicate IDs, broken references, LTP bleed, strobe left on, a PANIC RESET that can't reset, dead MIDI inputs…) and fixes what you tick into a new file — also gates every Quick Start and Porter export |
 | [[QXW Merger]] *(Alpha)* | Copy fixtures, groups, and functions from one workspace into another with automatic ID remapping |
 
 **More**
