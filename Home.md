@@ -54,9 +54,7 @@ Tools are grouped by job, numbered **1–6**. The side menu and the six cards on
 
 | Tool | What it does |
 |---|---|
-| [[Show Book]] | Show paperwork from the open workspace — patch, scenes with decoded values, chasers, the VC page by page with key/MIDI bindings, Doctor summary — as PDF or CSV |
-| [[Setup Checklist]] | Parse fixture patches and 3D positions; export blueprint PDFs and text checklists for crew |
-| [[Tech Rider]] | Fixture-type summary grouped by manufacturer, model, and mode — export as PDF for venue advance |
+| [[Show Paperwork]] | The paper for each reader from the show in progress — **tech rider** for the venue (never carries function names, key/MIDI, VC or Doctor), **crew checklist** for load-in with the stage plot, **show book** for you (decoded scenes, VC with bindings, Doctor) — combined in one PDF or CSV. Replaces [[Show Book]], [[Setup Checklist]] and [[Tech Rider]] |
 
 **More**
 
