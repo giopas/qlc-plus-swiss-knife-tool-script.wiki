@@ -24,8 +24,7 @@ Tools are grouped by job, numbered **1–6**. The side menu and the six cards on
 | Tool | What it does |
 |---|---|
 | [[Rig Reducer]] | Keep the fixtures of a smaller rig — values, groups, empty functions and their buttons are cleaned up — and re-patch them, into a new file |
-| [[Function Porter]] | Port looks, chasers and effects with their VC buttons and MIDI/key bindings into another rig — fan-in (14 → 6 fixtures), other fixture types translated by capability, Doctor-checked, with a port report |
-| [[QXW Merger]] *(Alpha)* | Copy fixtures, groups, and functions from one workspace into another with automatic ID remapping |
+| [[Function Porter]] | Bring looks, chasers and effects with their VC buttons and MIDI/key bindings — and fixtures and groups (the old [[QXW Merger]]) — from another show into the show in progress — fan-in (14 → 6 fixtures), other fixture types translated by capability, Doctor-checked, with a port report |
 | [[Brightness]] | Scale the Master Dimmer of any fixture type across every scene in the show file (0–200%) |
 
 **3 · Create**

@@ -2,14 +2,14 @@
 
 Copy looks, chasers and effects — **with their Virtual Console buttons and frames** — from one show file into another, even when the rigs differ (e.g. a 14-fixture festival show into a 6-fixture pub rig).
 
-The source and target files are never changed: the result is a new file `<target>_v<N+1>.qxw`, with an port report next to it.
+Since 1.9 the Porter brings them **into the [[Show in Progress]]** (one step you can undo), and it also does what the QXW Merger did: **copy fixtures and fixture groups** from the other show. The source file is never changed; with another file as the target the result is a new file `<target>_v<N+1>.qxw`, with a port report next to it.
 
 ---
 
 ## The five steps
 
 ### 1. Load
-Pick the **source** (where the functions are) and the **target** (the rig you want them in). *⤵ Open workspace* uses the file open in the header.
+Pick the **source** (where the functions are) and the **target**. With a show open, the target is **🎛 The show in progress** (chosen for you); **📂 Another file…** ports into a file instead (export only). *⤵ Opened file* uses the file the show was opened from as the source.
 
 Once loaded, each file's rig is drawn from above (same view as the Fixtures tab, audience at the bottom), from the positions saved in QLC+'s 3D view. A file with no 3D positions shows a note instead.
 
@@ -18,6 +18,8 @@ Tick what you want in the new show — two lists, which can be combined:
 
 - **From the source Virtual Console**: pages, frames and buttons. Ticking a page or frame ticks everything inside it (a frame shows a dash when only part of it is ticked). Their functions are selected, and those widgets are what step 4 brings into the target. ✓ All / ✗ None apply to this list.
 - **Functions**: tick functions by name/type. ✓ All / ✗ None apply to the functions currently shown (after search and type filter). Unticking a function that came from a ticked widget leaves it out.
+
+- **Fixtures and groups to copy into the target** (what the QXW Merger did): ticked source fixtures are **added** to the target with the next free fixture ID — universe and address kept when those channels are free, otherwise the first free block of that universe (the report says so); a name already in the target gets *(2)*. Ported functions that use them play on the copies. A ticked **group** is rebuilt on the copied (or mapped) fixtures — ticking a group ticks its fixtures; an identical group already in the target is reused. You can copy fixtures and groups without any function.
 
 Everything the selection needs (chaser steps, collection members, scripts' targets, bound scenes, the fixture group of an RGB matrix) is **added automatically**; the box under the lists shows the total. **Next** goes straight to the mapping.
 
@@ -61,8 +63,8 @@ Shows errors (they block the export), warnings and a summary — including, in f
 
 Rules: every ported widget gets a new ID; a button whose function isn't ported is left out; label-only buttons stay inside kept frames; Level sliders keep only channels of ported fixtures and start at 0 (a Level slider left up would hold its channels through every blackout).
 
-### 5. Export
-Shows what will be written (how many functions, where the widgets go, what is removed). **💾 Export new QXW…** asks where to save `<target>_v<N+1>.qxw` and writes the **port report** (`<name>_port_report.txt`) next to it; the finish screen shows both file names and the folder.
+### 5. Apply
+Shows what will happen (how many functions, fixtures and groups, where the widgets go, what is removed). **✓ Apply to the show** adds it all to the show in progress as one step (undo it from the History or the Changes list on the left); the port report becomes part of the show's report when you save. The target is read again from the show first, so a change made meanwhile in another tool is kept. **Export a copy…** asks where to save `<target>_v<N+1>.qxw` and writes the **port report** (`<name>_port_report.txt`) next to it; the finish screen shows both file names and the folder.
 
 **Doctor** checks the result first. If the port adds an error the target didn't already have, nothing is written and the errors are listed. Then you choose where to save; the report `<name>_port_report.txt` is written next to the file (or use **📋 Copy Report**).
 
