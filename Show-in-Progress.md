@@ -10,8 +10,9 @@
    - tools you edit in directly put every edit straight into the show (Trigger Manager, Stage & Meshes, VC Editor pages / new widgets / wiring).
    The next tool starts from the result: reduce the rig, then build looks for the fixtures you kept, then place them on the stage — no saving and re-opening in between.
 3. **The header** shows it all the time: the file name, **N changes, not saved**, the **Doctor** on the show as it is now (click it to open the Doctor), **↶ Undo**, **🕘 History**, **💾 Save as new file…**.
-4. **Orange dots** in the side menu mark the tools that changed the show since it was opened or last saved (hover for how many changes). They go when those changes are undone or saved.
-5. **💾 Save as new file…** writes the show to a new `.qxw` (default `<name>_v<N+1>.qxw`) and **one report** next to it, `<name>_v<N+1>_report.txt`, with every step and each tool's own report. You can keep working after saving; the next save suggests the next version.
+4. **Changes** on the left, under the menu: the last steps, each with **↶** to undo it (see *History* below).
+5. **Orange dots** in the side menu mark the tools that changed the show since it was opened or last saved (hover for how many changes). They go when those changes are undone or saved.
+6. **💾 Save as new file…** writes the show to a new `.qxw` (default `<name>_v<N+1>.qxw`) and **one report** next to it, `<name>_v<N+1>_report.txt`, with every step and each tool's own report. You can keep working after saving; the next save suggests the next version.
 
 ## History
 
@@ -20,6 +21,9 @@
 - **Open tool** goes back to that tool.
 - **↶ Undo from here** puts the show back as it was before that step. That step and every later one are undone.
 - **↶ Undo** in the header undoes the last step.
+- **↷ Redo** puts back what the last undo took away — until the show changes again (a new step or a save ends it).
+
+**On the left**, under the menu, **Changes** lists the last steps of the show all the time: click a line to open that tool, **↶** on a line undoes that step (and the ones after it — the app asks first when it is more than the last one), **↷ Redo** appears after an undo, **All ›** opens the full History with Save.
 
 Edits in the same tool, one after the other, are one step ("Trigger Manager — key / MIDI bindings, 5 edits") until another tool changes the show. Undo inside a tool (VC Editor ⌘Z, Stage ↶) takes back its last edit as before. The History keeps the last 60 steps.
 

@@ -4,7 +4,7 @@ A health check for QLC+ workspaces (`.qxw`). It never changes your file: fixes g
 
 ## The Workspace Doctor tab *(v1.5)*
 
-1. Open your show (📂 Open…), go to **Workspace Doctor** (side menu → 5 · Check & fix), press **🔍 Check**.
+1. Open your show (📂 Open…), go to **Workspace Doctor** (side menu → 5 · Check & fix, or click the Doctor pill in the header). It checks the show in progress at once; **🔍 Check** runs it again.
 2. Findings are grouped by check (errors red, warnings orange; tick **Show info** for the info ones). Each group says what its fix does — or *no automatic fix*.
 3. Tick what to fix, per finding or per group. **✓ Recommended** ticks every fix that doesn't delete functions (the default); **✓ All** adds removals of empty, unnamed-unused and unused functions (D004, D015, D016).
 4. **✓ Fix selected in the show** — the fixes become a step of the [[Show in Progress]]; the Doctor in the header follows. *Export a fixed copy…* saves only a copy instead: choose where to save (default `<name>_v<N+1>.qxw`); the **fix report** `<name>_v<N+1>_fix_report.txt` is saved next to it: every change, what could not be fixed, what is still open. The open workspace is unchanged — open the new file to continue.
