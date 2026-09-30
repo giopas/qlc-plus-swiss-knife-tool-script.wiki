@@ -19,7 +19,7 @@ Three-column, FileBot-style view:
 ## Workflow
 
 ### 1. Load your workspace
-Open a `.qxw` from the Start screen (drag & drop, Open Workspace, or path mode). Every CueList found gets its own slot tab, auto-linked by position, with the VC CueList caption shown for orientation.
+Open a `.qxw` (📂 Open… in the header, the Start screen, or drag & drop). Every CueList found gets its own slot tab, auto-linked by position, with the VC CueList caption shown for orientation.
 
 ### 2. Build your setlist
 - Type song names directly into the song table, or
@@ -43,8 +43,8 @@ Per-song **Fade In**, **Hold**, and **Fade Out** times, written into the generat
 ### 5. Save Songs
 💾 **Save Songs** stores assignments and timing on the server — required before generating. Switching slots **auto-saves silently**, so nothing is lost when you navigate.
 
-### 6. Generate QXW
-**✓ Apply to the show** (was *Generate QXW*) builds the chasers in the [[Show in Progress]]; *Export a copy…* saves a separate file. It processes **every slot that has at least one assignment** and produces a single new workspace with cloned Chaser sequences — one click for the whole show. Slots with songs but no assignments are skipped, never wiped. A Save dialog opens; your original file is untouched.
+### 6. ✓ Apply to the show
+**✓ Apply to the show** (was *Generate QXW*) builds the chasers in the [[Show in Progress]]; *Export a copy…* saves a separate file. It processes **every slot that has at least one assignment** and builds the cloned Chaser sequences — one click for the whole show. Slots with songs but no assignments are skipped, never wiped. **💾 Save as new file…** in the header then writes the show; your original file is untouched.
 
 Clones are tagged internally with a `SwissKnifeClone` XML attribute instead of a name suffix, so QLC+'s Show Manager displays **clean song names**. QLC+ ignores the attribute — playback is unaffected. Clone-of-clone chains are prevented: regenerating always traces back to the ultimate original.
 
@@ -53,7 +53,7 @@ Clones are tagged internally with a `SwissKnifeClone` XML attribute instead of a
 - **Multi PDF** — tick the checkboxes next to each slot in the slot list, then click **📄 Multi PDF** to combine multiple setlists into a single PDF document. Useful for printing an entire multi-set show in one go.
 - **Export XML text summary** — the raw chaser block as text, for pasting or inspection.
 
-Export filenames are derived from the workspace name and setlist/cuelist name (e.g. `Festival_14fix_v39_Set1.pdf`). The show name and event date from the Start screen appear in the PDF header (see [[Sessions and Files]]).
+Export filenames are derived from the workspace name and setlist/cuelist name (e.g. `Festival_14fix_v39_Set1.pdf`). The show name and event date (set in Show Paperwork) appear in the PDF header (see [[Sessions and Files]]).
 
 ---
 
@@ -85,7 +85,7 @@ Two buttons deal with generated clones — they differ in **scope** and in **wha
 - 🧹 **Purge Clones** — unassigns the songs in the active slot that are linked to a generated clone, clearing the slate for fresh matching. Nothing is deleted from the workspace.
 - 🗑 **Delete Clones from WS** — removes every generated clone function from the in-memory workspace: clones marked with the `SwissKnifeClone` attribute, legacy `(Setlist)`-suffixed ones, and unmarked structural duplicates left by older versions. Songs assigned to a removed clone are automatically re-pointed to their original function, so assignments (and their VC button display) survive the cleanup.
 
-**To get a clean showfile:** click 🗑 **Delete Clones from WS**, then **Generate QXW**. Generation additionally runs an integrity pass that strips empty or dangling chaser steps and empty leftover `(Auto)` chasers, so the saved file contains no residue from previous iterations.
+**To get a clean showfile:** click 🗑 **Delete Clones from WS**, then **✓ Apply to the show** and **💾 Save as new file…**. Applying additionally runs an integrity pass that strips empty or dangling chaser steps and empty leftover `(Auto)` chasers, so the saved file contains no residue from previous iterations.
 
 - ✎ **Rename to CueList** — renames the underlying Chaser in the XML to match its CueList caption, keeping the show file tidy.
 - **Unassign All** — clears every assignment in the active slot (with confirmation).
@@ -106,9 +106,9 @@ Song title|qxw_id|qxw_name|fade_in|hold|fade_out
 
 ## Example use cases
 
-**Weekly cover-band gig.** Your master workspace has one polished function per song. Each week: paste the new setlist, hit Auto-match (most titles match instantly), fix the two or three odd ones by hand, Generate QXW, and load the output file on the gig laptop. Ten minutes, no XML.
+**Weekly cover-band gig.** Your master workspace has one polished function per song. Each week: paste the new setlist, hit Auto-match (most titles match instantly), fix the two or three odd ones by hand, ✓ Apply to the show, 💾 Save as new file…, and load the output file on the gig laptop. Ten minutes, no XML.
 
-**Three-set wedding show.** The workspace has three CueLists (Set 1 / Set 2 / Dance). Each gets its own slot tab. Paste each set's songs into its slot, assign, then a single Generate QXW writes all three cue lists into one output file.
+**Three-set wedding show.** The workspace has three CueLists (Set 1 / Set 2 / Dance). Each gets its own slot tab. Paste each set's songs into its slot, assign, then a single ✓ Apply to the show writes all three cue lists into the show.
 
 **Re-matching an updated setlist.** The band swaps two songs the day before. Load your saved `.qsk` session, edit the two rows, re-run Auto-match (it finds the existing clones and shows their `↑ parent` origin), regenerate. Because the generator traces clones to their originals, repeated regeneration never stacks clones.
 

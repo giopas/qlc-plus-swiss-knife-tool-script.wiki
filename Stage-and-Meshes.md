@@ -1,25 +1,34 @@
 # Stage & Meshes
 
-Place the **3D meshes** of a show — band members, risers, drum kit, truss — on the QLC+ 3D stage by **what you see**: the centre of the model on the stage and the height of its lowest point above the floor. One click puts a model (or all of them) exactly **on the floor**. The result is a **new file**; the open workspace is never changed.
+Place the **3D meshes** of a show — band members, risers, drum kit, truss — on the QLC+ 3D stage by **what you see**: the centre of the model on the stage and the height of its lowest point above the floor. One click puts a model (or all of them) exactly **on the floor**. Every edit goes into the [[Show in Progress]].
+
+The views are on the left; the right side has four tabs:
+
+| Tab | What is in it |
+|---|---|
+| **Selection** | the Meshes list (on the floor / floats / sinks), the fixtures, and the editor of the selected item; its label shows how many are selected |
+| **Place** | push to an edge, centre, floor or ceiling; line up; space evenly; nudge — for what is selected |
+| **Add** | add a mesh from your mesh folders |
+| **Stage** | the stage type and size |
 
 ## Use it
 
 1. Open the show (📂 Open…) → **Stage & Meshes** (side menu → 3 · Create).
 2. The **plan** (seen from above: back at the top, audience at the bottom) and the **front** view (seen from the audience) show the stage, the fixtures (yellow dots) and the meshes.
-3. The **Meshes** list says, for each model, whether it stands *on the floor*, *floats* or *sinks* (and by how many mm). **⤓ Put all on the floor** fixes them all.
+3. The **Meshes** list (tab *Selection*) says, for each model, whether it stands *on the floor*, *floats* or *sinks* (and by how many mm). **⤓ Put all on the floor** fixes them all.
 4. Click a mesh (in a view or in the list) to edit it:
    - **Centre X** (from the left edge, as seen from the audience), **Centre Z** (from the back edge), **Bottom** (above the floor, 0 = standing on it) → **Move**, or **⤓ On the floor**;
    - **Rotation** (°) and **Scale** (%, the same on X/Y/Z unless you untick it) → **Apply** — with *keep it on its spot and height* the model stays where it was and on the floor;
    - under *Model file, duplicate, remove*: relink the `.obj` file, ⧉ duplicate (0.5 m to the right), 🗑 remove, and the raw QLC+ values.
 5. **Drag** a mesh in the plan (moves X/Z) or in the front view (moves X and height) — 10 mm steps. With several meshes selected, dragging one moves them all.
-6. **Place** one or several meshes with one click (see below).
-7. **Add a mesh**: list your folders of `.obj` models once (e.g. `~/Documents/QLC+/Meshes`), search, **＋ Add** — it goes to the centre of the stage, standing on the floor. Or paste the full path of an `.obj` file.
-8. **Stage**: type (Simple ground, Simple box, Rock stage, Theatre stage) and size — the meshes keep their place.
+6. **Place** one or several meshes with one click (tab *Place*, see below).
+7. **Add a mesh** (tab *Add*): list your folders of `.obj` models once (e.g. `~/Documents/QLC+/Meshes`), search, **＋ Add** — it goes to the centre of the stage, standing on the floor. Or paste the full path of an `.obj` file.
+8. **Stage** (tab *Stage*): type (Simple ground, Simple box, Rock stage, Theatre stage) and size — the meshes keep their place.
 9. Every edit goes straight into the [[Show in Progress]] (one step while you keep editing the stage). ↶ Undo / ↺ Discard changes work here; **Export a copy…** saves a separate file with `<name>_v<N+1>_stage_report.txt`.
 
 ## Place one or several meshes
 
-Select meshes: click one (in the list or in a view); **Shift/⌘-click** adds or removes; **Select all** / **None** under the list. The **Place** card then offers:
+Select meshes: click one (in the list or in a view); **Shift/⌘-click** adds or removes; **Select all** / **None** under the list. The **Place** tab then offers:
 
 | Group | Buttons | What happens |
 |---|---|---|

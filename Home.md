@@ -1,6 +1,6 @@
 # ⚡ QLC+ Swiss Knife — Wiki
 
-Welcome to the documentation wiki for **QLC+ Swiss Knife** (v1.8.1), a toolkit for managing QLC+ 5.x workspace files (`.qxw`) — load your show file once and handle everything from one place, in your browser or in a **native app window**.
+Welcome to the documentation wiki for **QLC+ Swiss Knife** (v1.9.0), a toolkit for managing QLC+ 5.x workspace files (`.qxw`) — load your show file once and handle everything from one place, in your browser or in a **native app window**.
 
 > ⚠️ **Early release** — some features may be incomplete or buggy. [Report issues here](https://github.com/giopas/qlc-plus-swiss-knife-tool-script/issues), every report helps.
 
@@ -10,7 +10,11 @@ Welcome to the documentation wiki for **QLC+ Swiss Knife** (v1.8.1), a toolkit f
 
 ## Pages
 
-Tools are grouped by job, numbered **1–6**. The side menu and the six cards on the Start screen use the same numbers and names: each card lists its tools as buttons, and hovering a card lights up the same tools in the menu (in the collapsed menu only the numbers show).
+Tools are grouped by job, numbered **1–6**. The side menu and the six cards on the Start screen (*What do you want to do?*) use the same numbers and names: each card lists its tools as buttons, and hovering a card lights up the same tools in the menu (in the collapsed menu only the numbers show).
+
+Every tool works on the **[[Show in Progress]]** — the show you opened — and every screen is laid out the same way: what the tool does at the top, with a **?** that opens its page of this wiki; the work area; the main action bottom right (usually **✓ Apply to the show**), with a note on what it changes.
+
+**Guided routes** — for jobs that take several tools, the Start cards offer a route: *▶ Guided route: adapt a show to a new venue* (card 2) and *▶ Guided route: get ready for the gig* (card 4). See [[Show in Progress#guided-routes]].
 
 **1 · New show**
 
@@ -23,7 +27,7 @@ Tools are grouped by job, numbered **1–6**. The side menu and the six cards on
 
 | Tool | What it does |
 |---|---|
-| [[Rig Reducer]] | Keep the fixtures of a smaller rig — values, groups, empty functions and their buttons are cleaned up — and re-patch them, into a new file |
+| [[Rig Reducer]] | Keep the fixtures of a smaller rig — values, groups, empty functions and their buttons are cleaned up — and re-patch them, in the show in progress |
 | [[Function Porter]] | Bring looks, chasers and effects with their VC buttons and MIDI/key bindings — and fixtures and groups (the old [[QXW Merger]]) — from another show into the show in progress — fan-in (14 → 6 fixtures), other fixture types translated by capability, Doctor-checked, with a port report |
 | [[Brightness]] | Scale the Master Dimmer of any fixture type across every scene in the show file (0–200%) |
 
@@ -31,15 +35,15 @@ Tools are grouped by job, numbered **1–6**. The side menu and the six cards on
 
 | Tool | What it does |
 |---|---|
-| [[Look Builder]] | Looks for your fixture groups from a palette and chasers from a pattern (chase, ping-pong, build-up, seeded random…) with BPM timing, song presets and a DMX preview, into a new file |
-| [[VC Visual Editor]] *(Beta)* | Build and tidy the Virtual Console on a canvas — add and wire widgets (drag a function onto it), pages, label panels, screen profiles, page templates, setlist CueList; drag, align, distribute, sort; copy/move between pages |
-| [[Stage and Meshes]] | Place the 3D meshes (band members, risers, truss) by what you see — put them on the floor in one click; push one or several to a stage edge, the centre, the floor or the ceiling, line them up, space them evenly, nudge with the arrow keys; rotate, scale, add models from your folders; plan and front views; into a new file |
+| [[Look Builder]] | Looks for your fixture groups from a palette and chasers from a pattern (chase, ping-pong, build-up, seeded random…) with BPM timing, song presets and a DMX preview (tabs *Looks · Chasers*), added to the show in progress |
+| [[VC Visual Editor]] | Build and tidy the Virtual Console on a canvas — add and wire widgets (drag a function onto it), pages, label panels, screen profiles, page templates, setlist CueList; drag, align, distribute, sort; copy/move between pages |
+| [[Stage and Meshes]] | Place the 3D meshes (band members, risers, truss) by what you see — put them on the floor in one click; push one or several to a stage edge, the centre, the floor or the ceiling, line them up, space them evenly, nudge with the arrow keys; rotate, scale, add models from your folders; plan and front views; tabs *Selection · Place · Add · Stage*; every edit goes into the show in progress |
 
 **4 · Run the show**
 
 | Tool | What it does |
 |---|---|
-| [[Setlist Manager]] | Build show cue lists from a plain-text setlist, map songs to QLC+ functions with fuzzy auto-match, generate a cloned QXW |
+| [[Setlist Manager]] | Build show cue lists from a plain-text setlist, map songs to QLC+ functions with fuzzy auto-match, build the setlist chasers in the show in progress |
 | [[Trigger Manager]] | Audit and edit all Virtual Console keyboard and MIDI bindings; find conflicts, bulk-shift MIDI addresses |
 | [[Dictionary Manager]] | Create and edit `ID → description` annotation files for your function pool |
 
@@ -47,7 +51,7 @@ Tools are grouped by job, numbered **1–6**. The side menu and the six cards on
 
 | Tool | What it does |
 |---|---|
-| [[Workspace Doctor]] | Health check of the open workspace (duplicate IDs, broken references, LTP bleed, strobe left on, a PANIC RESET that can't reset, dead MIDI inputs…) and fixes what you tick into a new file — also gates every Quick Start and Porter export |
+| [[Workspace Doctor]] | Health check of the open workspace (duplicate IDs, broken references, LTP bleed, strobe left on, a PANIC RESET that can't reset, dead MIDI inputs…) and fixes what you tick in the show in progress — also gates every Quick Start and Porter export |
 | [[ID Browser]] | Inspect every function and VC widget with live filter, sortable columns, CSV and PDF export |
 
 **6 · Document**
@@ -135,7 +139,8 @@ The **Start screen** is the landing page:
 - **Drag & drop** a `.qxw` workspace or a `.qsk` session file anywhere onto the window
 - **📂 Open Workspace** / **📋 Open Session** buttons
 - **Recent files** — the last 5 opened files, with relative timestamps
-- **Advanced: paste a file path…** — expand this to load by absolute path (required for the Trigger Manager's *Save new version*; see [[Sessions and Files]])
+- **📂 Open…** in the header works from every tool
+- In a plain browser without a native file dialog, a path field on the Start screen loads a `.qxw` by its full path
 
 ---
 
@@ -155,7 +160,8 @@ The **Start screen** is the landing page:
 
 Every tool page has a colour-coded footer telling you what it writes:
 
-- 🟢 **Green** — the tool saves to a **new file** via a Save dialog. Your original `.qxw` is never touched. This applies to everything: generated QXW workspaces, PDFs, CSVs, TXT exports, merged workspaces, brightness-adjusted files.
-- Since v1.3.2 **no tool overwrites the loaded file** — the Trigger Manager saves `<name>_v<N+1>.qxw` next to it.
+- 🟢 **Changes the show in progress** — the tool changes the working copy of the open show; **💾 Save as new file…** in the header writes it as a new file (`<name>_v<N+1>.qxw` + a report). Your original `.qxw` is never touched.
+- **Writes a new file / Read-only** — Quick Start and Fixtures create a new `.qxw`; Show Paperwork, the ID Browser and the Dictionary only read the show.
+- **No tool overwrites the file you opened.**
 
 The app binds to `127.0.0.1` only — it is never reachable from other machines on your network.

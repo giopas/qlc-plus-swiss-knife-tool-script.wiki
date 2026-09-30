@@ -1,6 +1,8 @@
 # Look & Chaser Builder
 
-Build **looks** (fixture group × palette colour) and **chasers** (a pattern across a fixture group) straight into the open show. The result is a **new file**; the open workspace is never changed.
+Build **looks** (fixture group × palette colour) and **chasers** (a pattern across a fixture group) straight into the [[Show in Progress]].
+
+The left side has two tabs, **🎨 Looks** and **🔁 Chasers**; what you add from either goes into **To build** on the right, which stays visible. **✓ Add to the show** (bottom right) creates them all.
 
 ## Looks
 

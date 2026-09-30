@@ -35,4 +35,18 @@ Each tool keeps its old button as **Export a copy…**: it saves the tool's resu
 
 - Opening another file, ↻ Reload or Quit with unsaved changes asks first.
 - The show in progress lives in the app's memory. A session file (`.qsk`) remembers which file you opened, not the unsaved changes, so save before closing the app.
-- Not yet on the show in progress: Function Porter and QXW Merger (they still pick their files; next in 1.9), Quick Start and Fixtures (they create a new show).
+- The [[Function Porter]] ports into the show in progress (its target); the other show is its source. Quick Start and Fixtures create a new show — Quick Start's **🎛 Open it as the show** makes it the show in progress.
+
+## Guided routes
+
+Some jobs take several tools in a row. On the Start screen, *▶ Guided route* (cards 2 and 4) puts a strip of numbered steps above the tools:
+
+| Route | Steps |
+|---|---|
+| **Adapt a show to a new venue** | Keep the rig (Rig Reducer) → Clean up (Doctor) → Bring functions (Function Porter, skip if not needed) → Looks (Look Builder) → Console (VC Editor) → Stage (Stage & Meshes) → Setlist → Final check (Doctor) |
+| **Get ready for the gig** | Setlist → Keys & MIDI (Trigger Manager) → Check (Doctor) → Paperwork (Show Paperwork) |
+
+- Click a step to open its tool; the step on screen is highlighted.
+- A step is **ticked** when its tool changes the show; click its number to tick or untick it by hand (e.g. a step you skip).
+- **Done, next ›** ticks the step on screen and opens the next one not done; **✕** closes the route (the show is not affected).
+- Any step, any order — the route only guides; every tool keeps working on the show in progress. The route is remembered in this browser until you close it.

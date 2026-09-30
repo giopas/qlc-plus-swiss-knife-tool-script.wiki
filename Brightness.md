@@ -40,7 +40,7 @@ Each group shows a coloured **⟂ X%** pill: the actual peak dimmer value curren
 Drag per-group sliders (0–200%). **Linked-group mode** (default) moves all fixtures of the same model/mode together; untick "Link group" for per-fixture control.
 
 ### 5. Preview and export
-A live counter shows **how many scenes and channel values will change** before you commit. Export writes the adjusted QXW to a new file via a Save dialog.
+A live counter shows **how many scenes and channel values will change** before you commit. **✓ Apply to the show** scales the scenes of the show in progress; *Export a copy…* writes a separate file via a Save dialog. The *How it works* line under the toolbar opens the short help.
 
 ---
 

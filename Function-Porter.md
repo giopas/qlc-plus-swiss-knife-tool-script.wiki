@@ -52,7 +52,7 @@ Options:
 Sequence steps are remapped and translated like scenes. An EFX keeps only the targets that can run it: a movement EFX leaves out PARs (listed in step 4 and in the report).
 
 ### 4. Validate
-Shows errors (they block the export), warnings and a summary — including, in fan-in mode, which sources feed each target, and for different fixture types what the translation will do (e.g. *target has no pan; position dropped (4×)*, *strobe dropped*) and which EFX targets are left out. **Next: Export** is enabled when the plan is valid.
+Shows errors (they block the export), warnings and a summary — including, in fan-in mode, which sources feed each target, and for different fixture types what the translation will do (e.g. *target has no pan; position dropped (4×)*, *strobe dropped*) and which EFX targets are left out. **Next: Apply** is enabled when the plan is valid.
 
 **Virtual Console options:**
 - **Bring the Virtual Console widgets of the ported functions** (on by default). With a selection from step 2 those widgets come; otherwise every page item that uses a ported function.
@@ -90,7 +90,7 @@ For a different 6-fixture rig (2 spots + 4 PARs) use **Fan-in by stage position*
 
 ## Example: festival show → a rig of other fixtures
 
-Start in **Quick Start**: build the new rig (e.g. 2 × Chauvet Intimidator Spot 110 + 4 × SlimPAR 56), **💾 Generate QXW**, then **➜ Port from an existing show**. The Porter opens with the new rig as the target. Load *Festival_14fix* as the source, tick *FLOOR* and *CEILING* in step 2; step 3 maps the 6 ceiling spots to the 2 moving heads and the 8 floor PARs to the 4 SlimPARs, all *translated by capability* (e.g. *Dark Red* on the spots = red colour-wheel slot + low dimmer). Export: Doctor 0 errors / 0 warnings; the Quick Start PANIC RESET also stops the ported looks.
+Start in **Quick Start**: build the new rig (e.g. 2 × Chauvet Intimidator Spot 110 + 4 × SlimPAR 56), **💾 Save as new file…**, then **➜ Port from an existing show**. The Porter opens with the new rig as the target. Load *Festival_14fix* as the source, tick *FLOOR* and *CEILING* in step 2; step 3 maps the 6 ceiling spots to the 2 moving heads and the 8 floor PARs to the 4 SlimPARs, all *translated by capability* (e.g. *Dark Red* on the spots = red colour-wheel slot + low dimmer). Export: Doctor 0 errors / 0 warnings; the Quick Start PANIC RESET also stops the ported looks.
 
 ## Limits
 

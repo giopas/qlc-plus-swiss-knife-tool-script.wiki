@@ -1,6 +1,8 @@
 # 🔍 ID Browser
 
-Inspect every function and Virtual Console widget in your workspace at a glance — sortable, filterable Grid.js tables with CSV and PDF export.
+Inspect every function and Virtual Console widget in your workspace at a glance — sortable, filterable tables with CSV and PDF export.
+
+The tables use the Grid.js library from the internet; **offline** (e.g. at the venue) they are plain tables — still sortable (click a header) and filterable. Before a show is open, the page says so.
 
 ---
 

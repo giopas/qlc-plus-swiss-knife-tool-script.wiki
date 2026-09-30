@@ -13,17 +13,19 @@ The landing page when the app opens:
 - **📂 Open Workspace / 📋 Open Session** buttons
 - **Recent files** — the last 5 opened files with relative timestamps, persisted locally
 - **Session management** — create (**+ New Session**), open, and manage saved sessions
-- **Advanced: paste a file path…** — load by absolute path (**path mode**)
-- **What the app is for** and **six cards, numbered 1–6** — *New show, Adapt a show, Create, Run the show, Check & fix, Document* — the same numbered groups as the side menu. Each card lists its tools as buttons (click one to open it); hovering a card lights up those tools in the menu.
+- **Path field** (plain browser without a native file dialog only) — load by absolute path (**path mode**)
+- **What the app is for**, **New in this version**, and a **?** to this wiki
+- **What do you want to do?** — **six cards, numbered 1–6** — *New show, Adapt a show, Create, Run the show, Check & fix, Document* — the same numbered groups as the side menu. Each card lists its tools as buttons (click one to open it); hovering a card lights up those tools in the menu. Cards 2 and 4 start a **guided route** (see [[Show in Progress#guided-routes]]).
+- **Sessions** below the cards.
 
 ### Show Name & Event Date
 
-Below the drop zone, two optional fields let you set a **Show Name** and **Event Date**:
+Since 1.9 these two fields are in **[[Show Paperwork]]** (*For the header*), where they are used — they used to be on the Start screen:
 
 - **Show Name** — appears in PDF headers and is used to build export filenames (e.g. `Festival_14fix_v39_Checklist.pdf`). If left blank, the name is derived automatically from the workspace filename.
 - **Event Date** — printed on PDF exports (setlists, checklists, blueprints, tech riders). Defaults to today's date if empty.
 
-Both values are saved in the session file (`.qsk`), so they persist across restarts. They are shared across all tabs — set them once on the Start screen and every export uses them.
+Both values are saved in the session file (`.qsk`), so they persist across restarts. They are shared across all tools — the Setlist PDFs use them too.
 
 ### How opening files works (since v1.3.2)
 

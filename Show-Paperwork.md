@@ -23,11 +23,11 @@ The preview draws the **stage plot** from above and from the audience, like the 
 
 ## Output
 
-- **🔍 Generate Preview**, then **📄 Export PDF** or **📊 Export CSV (ZIP)**.
+- **🔍 Preview** (optional) shows the paper in the app; **📄 Export PDF…** or **📊 Export CSV (ZIP)…** bottom right, next to the paper size.
 - The file is named after the show and the presets: `<show>_TechRider.pdf`, `<show>_CrewChecklist.pdf`, `<show>_TechRider_CrewChecklist.pdf`, `<show>_ShowBook.pdf`.
-- **Show name and date** come from the Start screen fields (otherwise the file name and today).
+- **Show name and date** for the page header and the file name: the *For the header* line above the preview (blank = the workspace file name and today). They are kept in the session. *(Until 1.9 they were on the Start screen.)*
 - The **stage plot** has a page of its own (top and front view, from the 3D positions). Fixtures without a position are left out — place them in [[Stage and Meshes]] or QLC+'s 3D view.
-- **Paper** (next to *Export PDF*): A4, A3 or US Letter, landscape or portrait — remembered in the session. CSV: `rider.csv`, `checklist.csv` (with an empty *Done* column), `stage_plan.csv`, and the show book files as before.
+- **Paper** (bottom right, next to *Export PDF…*): A4, A3 or US Letter, landscape or portrait — remembered in the session. CSV: `rider.csv`, `checklist.csv` (with an empty *Done* column), `stage_plan.csv`, and the show book files as before.
 - Optional **QXF folder** for decoding DMX values in the show book (definitions next to the show and the QLC+ library are used anyway).
 
 ## Where did the old tools go?

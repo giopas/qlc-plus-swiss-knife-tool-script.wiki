@@ -76,7 +76,7 @@ A previous instance may still be running. Quit it with the sidebar **Quit** butt
 
 ## Trigger Manager "Save" button does nothing / shows an error
 
-**Save new version** requires the workspace to have been loaded **by path** (Start screen → "Advanced: paste a file path…"), not via Browse/upload/drag-drop. Either reload by path, or use **Save as new file…**, which works in any mode.
+*(Up to 1.8)* **Save new version** in the Trigger Manager required the workspace to be loaded by path. Since 1.9 every tool changes the [[Show in Progress]] and **💾 Save as new file…** in the header works in any mode.
 
 ---
 

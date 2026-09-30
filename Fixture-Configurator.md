@@ -35,11 +35,11 @@ Assigns consecutive universe/address values to all fixtures in rig order — no 
 ### 6. Load a template workspace
 **Load Template** loads a `.qxw` whose Engine/Fixture blocks are expanded to match your rig, and whose 3D Monitor positions (`FxItem`) are updated from the canvas layout. You can reuse the workspace already loaded in the app as the template.
 
-### 7. Generate QXW
-A Save dialog opens for the new workspace — the template file is untouched.
+### 7. 💾 Save as new file…
+A Save dialog opens for the new workspace (the rig only: fixtures, patch, 3D positions) — the template file is untouched. Open it (📂 Open…) to make it the [[Show in Progress]].
 
 ### 8. Export a blueprint PDF
-The rig can be exported directly as a **scaled blueprint PDF** (paper-size selector) for printing — same renderer as the [[Setup Checklist]].
+The rig can be exported directly as a **scaled blueprint PDF** (paper-size selector) for printing — same renderer as the stage plot of [[Show Paperwork]].
 
 ---
 

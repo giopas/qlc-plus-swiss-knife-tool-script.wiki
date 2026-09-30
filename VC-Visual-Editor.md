@@ -1,4 +1,4 @@
-# 🖥 VC Visual Editor *(Beta)*
+# 🖥 VC Visual Editor
 
 See your **Virtual Console as a canvas** — every widget rendered at its true position, size, and colour — **build** it — add and wire widgets, pages, label panels, screen sizes, templates — and clean up the layout visually: drag, align, distribute, resize, and sort widgets without dragging pixels inside QLC+.
 
@@ -125,5 +125,5 @@ Toggle **Mask** and every widget is colour-coded by how far it deviates from its
 
 ## Notes
 
-- Beta: widget rendering covers all standard VC widget types (buttons, sliders, frames, labels, cue lists, …); exotic layouts may render approximately.
+- Widget rendering covers all standard VC widget types (buttons, sliders, frames, labels, cue lists, …); exotic layouts may render approximately.
 - Edits happen in memory until *Apply & Save QXW…* — use ↺ Reload to discard and re-read the loaded workspace.

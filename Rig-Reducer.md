@@ -1,6 +1,6 @@
 # Rig Reducer
 
-Build a show for a **smaller rig** from the big one: keep the fixtures you'll have, remove the others — and everything that used them is cleaned up. Optionally re-patch the kept fixtures. The result is a **new file**; the open workspace is never changed.
+Build a show for a **smaller rig** from the big one: keep the fixtures you'll have, remove the others — and everything that used them is cleaned up. Optionally re-patch the kept fixtures. The result goes into the [[Show in Progress]]; the file you opened is never changed.
 
 ## Use it
 

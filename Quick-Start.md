@@ -81,7 +81,7 @@ After PANIC RESET or BLACKOUT, the Simple Desk / DMX view may still show values 
 
 ## Port from an existing show
 
-After **💾 Generate QXW** has saved the rig, **➜ Port from an existing show** opens the Function Porter with the new file as the target: load an existing show as the source and bring its looks, effects and VC buttons into the new rig. Different fixture types are translated by capability (see [Function Porter](Function-Porter)). The result is saved as a new `<name>_v2.qxw`.
+After **💾 Save as new file…** has saved the new show, **🎛 Open it as the show** makes it the [[Show in Progress]] — every tool (Look Builder, VC Editor, Stage & Meshes, Setlist…) then works on it (the app asks first if the open show has unsaved changes). **➜ Port from an existing show** opens the Function Porter with the new file as the target: load an existing show as the source and bring its looks, effects and VC buttons into the new rig. Different fixture types are translated by capability (see [Function Porter](Function-Porter)). The result is saved as a new `<name>_v2.qxw`.
 
 ## Tips
 
