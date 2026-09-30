@@ -13,6 +13,10 @@ It reads the [[Show in Progress]] — the rig as it is now, with every change yo
 | 📖 **Show book** | you at the desk | summary, patch, function index, scenes with decoded values, chasers, collections, EFX, shows, scripts, the Virtual Console page by page with key/MIDI, Doctor |
 | ⚙ **Custom** | anyone | tick the sections you want |
 
+The sections are in three groups — **The rig** (tech rider, patch list, load-in checklist, stage plot: what the venue and the crew need), **The show** (summary, function index, scenes, chasers, collections, EFX, shows, scripts) and **Console & checks** (VC layout, Doctor) — the last two stay with you.
+
+The preview draws the **stage plot** from above and from the audience, like the PDF page.
+
 **⇧-click** a second preset to combine them in **one PDF** (e.g. *Tech rider + Crew checklist* for a festival advance). The ticks follow the presets; you can change them.
 
 **The rider leaves your hands.** When only *Tech rider* and/or *Crew checklist* are chosen, the paper never carries function names, key/MIDI maps, the Virtual Console or the Doctor — those boxes are locked, and the server enforces the same rule. Only the rig, its patch and the stage plot go out.
