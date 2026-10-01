@@ -16,6 +16,8 @@ Every tool works on the **[[Show in Progress]]** — the show you opened — and
 
 **Guided routes** — for jobs that take several tools, the Start cards offer a route: *▶ Guided route: adapt a show to a new venue* (card 2) and *▶ Guided route: get ready for the gig* (card 4). See [[Show in Progress#guided-routes]].
 
+**🎓 Tutorial** — [[Tutorial Big Venue to Pub|From a big-venue show to a pub show in 30 minutes]]: the *adapt* route step by step on a real show, with screenshots.
+
 **1 · New show**
 
 | Tool | What it does |

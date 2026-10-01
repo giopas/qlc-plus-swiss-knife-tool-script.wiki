@@ -66,7 +66,7 @@ The tab **Groups** makes and edits the show's **fixture groups**: RGB matrices r
   1. Select fixtures in the plan or front view (click, Shift/⌘-click for more), then **⬚ From the selection** — or tick them in the list.
   2. Give it a name.
   3. **＋ Create group**.
-  The heads go in one row, **left → right as seen from the audience** (or *as listed*).
+  The heads go in one row, **left → right as seen from the audience** (or *as listed*). The new group is highlighted in the list.
 - **Edit**: rename it or change its fixtures, then **✓ Save group**. It keeps its ID, so matrices and VC widgets that use it keep working.
 - **🗑 Delete** is refused while an RGB matrix runs on the group; the matrices are named.
 - Names must be unique (case does not matter); spaces, quotes and a trailing `:` `;` `,` `.` are trimmed.

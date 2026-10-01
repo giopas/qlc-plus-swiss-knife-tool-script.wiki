@@ -37,6 +37,8 @@ For each song, pick the matching QLC+ function from the pool:
 
 Each assigned song shows a dedicated **origin line** with the function ID, its **VC button caption** (blue monospace), and its dictionary description (italic grey), so you always know exactly what will fire. Songs assigned to a generated clone additionally show `↑ [ID] Parent Name` — the base function the clone came from.
 
+A song whose function **lights nothing** — an empty scene, or a chaser / collection with no steps — gets an **orange dot** and a warning: the stage would go dark on that song. Assign another function, or give it a look in the [[Look Builder]]. The [[Workspace Doctor]] reports the same as **D018** on the cue list.
+
 ### 4. Set timing (optional)
 Per-song **Fade In**, **Hold**, and **Fade Out** times, written into the generated Chaser steps. `Hold = 0` is treated as QLC+'s "infinite / defer to Common speed" sentinel, so cues wait for your Go. When multiple songs are selected, the timing panel shows "— N songs selected —" and disables.
 

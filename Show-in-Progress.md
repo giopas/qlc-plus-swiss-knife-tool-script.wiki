@@ -43,10 +43,11 @@ Some jobs take several tools in a row. On the Start screen, *▶ Guided route* (
 
 | Route | Steps |
 |---|---|
-| **Adapt a show to a new venue** | Keep the rig (Rig Reducer) → Clean up (Doctor) → Bring functions (Function Porter, skip if not needed) → Looks (Look Builder) → Console (VC Editor) → Stage (Stage & Meshes) → Setlist → Final check (Doctor) |
+| **Adapt a show to a new venue** | Keep the rig (Rig Reducer) → Clean up (Doctor) → Bring functions (Function Porter, skip if not needed) → Groups (Stage & Meshes › Groups) → Looks (Look Builder) → Console (VC Editor) → Stage (Stage & Meshes) → Setlist → Final check (Doctor) |
 | **Get ready for the gig** | Setlist → Keys & MIDI (Trigger Manager) → Check (Doctor) → Paperwork (Show Paperwork) |
 
 - Click a step to open its tool; the step on screen is highlighted.
 - A step is **ticked** when its tool changes the show; click its number to tick or untick it by hand (e.g. a step you skip).
 - **Done, next ›** ticks the step on screen and opens the next one not done; **✕** closes the route (the show is not affected).
+- A worked example, step by step with screenshots: [[Tutorial Big Venue to Pub]].
 - Any step, any order — the route only guides; every tool keeps working on the show in progress. The route is remembered in this browser until you close it.
