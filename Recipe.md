@@ -1,6 +1,6 @@
 # 🧾 Recipe — replay a show's changes
 
-*New after 2.0.* When you **💾 Save as new file…**, Swiss Knife writes three files side by side:
+*New in 2.0.* When you **💾 Save as new file…**, Swiss Knife writes three files side by side:
 
 | File | What it is |
 |---|---|
