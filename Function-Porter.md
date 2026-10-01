@@ -51,6 +51,32 @@ Options:
 
 Sequence steps are remapped and translated like scenes. An EFX keeps only the targets that can run it: a movement EFX leaves out PARs (listed in step 4 and in the report).
 
+#### The copies in the show's own looks *(1.10)*
+A fixture copied in step 2 plays the functions ported with it. The looks the show **already has** (its scenes, chasers, cue lists, buttons) don't know it: without more, it stays dark when you press them. The card **The copies in the show's own looks** fixes that. For each copy, pick the existing fixture it **plays like**:
+
+- Every scene and sequence step of the show that sets that fixture now sets the copy too, in the same colour and level. When the types differ (e.g. an RGB PAR → an RGBW spot), the values are translated by capability (dimmer, colour mixing, colour wheel, strobe), and every channel is declared.
+- EFX that use that fixture get the copy too.
+- Chasers, collections, cue lists, shows and VC buttons play those scenes, so they follow without any change.
+- The functions ported in the same step keep their own values.
+- **Suggested**: the nearest existing fixture **at the same level** (hanging above 1.5 m, or on the floor), on the **same side** of the stage. So ceiling lights follow ceiling lights. Each choice shows how many looks it joins. *None* leaves every copy dark in the show's looks; *Suggested* goes back to the suggestions.
+
+**Not wired** — listed in step 4 and in the report, with what to do:
+
+- **RGB matrices** stay on their fixture group, because their pattern would change with more heads. To include the copies, add them to the group in QLC+ (or to a copy of the group).
+- **Scripts** that set channels directly.
+- **Sliders in *Channels* mode**.
+- A **missing fixture definition** (`.qxf`): values can't be translated without it. Put the `.qxf` next to the show or in QLC+'s own fixtures folder.
+
+**How-to — add ceiling lights to a floor show**:
+1. Open the floor show.
+2. Function Porter: the source is the show that has the ceiling lights.
+3. Step 2: tick its *Ceiling* group under *Fixtures and groups to copy* (functions are optional).
+4. Step 3: check the *plays like* choices (e.g. Ceiling 1–3 → the left ceiling PAR, 4–6 → the right one).
+5. Step 4: read the summary.
+6. **✓ Apply to the show**, then **💾 Save as new file…**.
+
+In QLC+, press a few looks: the new lights follow in the same colour.
+
 ### 4. Validate
 Shows errors (they block the export), warnings and a summary — including, in fan-in mode, which sources feed each target, and for different fixture types what the translation will do (e.g. *target has no pan; position dropped (4×)*, *strobe dropped*) and which EFX targets are left out. **Next: Apply** is enabled when the plan is valid.
 
