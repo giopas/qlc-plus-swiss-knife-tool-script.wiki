@@ -66,6 +66,7 @@ Every tool works on the **[[Show in Progress]]** — the show you opened — and
 **More**
 
 - [[Show in Progress]] — one show for every tool: apply, History, undo any step, one Save as new file with one report
+- [[Recipe]] — every change since you opened the show, saved next to it; the command line replays it to the same file
 - [[Sessions and Files]] — session files (`.qsk`), the Start screen, recent files, and how file loading/saving works
 - [[Troubleshooting]] — common issues and how to fix them
 
