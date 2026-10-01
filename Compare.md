@@ -23,16 +23,18 @@ IDs differ between files, so things are matched by meaning.
 |---|---|---|
 | Fixtures and patch | universe + address, then name | name, model, mode, universe, address |
 | Fixture groups | name | heads (through the fixture match) and their order |
-| Scenes (looks) | type + name (`[imported]` and two-letter prefixes like `AS · ` ignored) | per fixture: level and colour decoded with the fixture definitions (±6 %) — else the channel values |
+| Scenes (looks) | type + name (`[imported]` and two-letter prefixes like `AS · ` ignored); a Scene here and a Collection there with the same name are paired too | per fixture: level and colour decoded with the fixture definitions (±6 %) — else the channel values |
 | Chasers and sequences | type + name | steps (the function of each step by name, fade in / hold / fade out), direction, run order |
 | Collections | type + name | members |
 | EFX | type + name | algorithm, fixtures |
 | RGB matrices | type + name | algorithm, fixture group (by name) |
 | Scripts and shows | type + name | present or not |
 | Virtual Console | page caption | buttons, sliders and cue lists by caption and the function they run |
-| Setlist cue lists | caption (or the only one) | the songs (step names) of the chaser they run |
+| Setlist cue lists | caption, then the songs (most in common, at least half), then the only one left on each side | the songs (step names) of the chaser they run |
 
 Each section lists **≠ different**, **+ only in this show**, **− only in the other file**, and how many are the same.
+
+**Unused functions** — nothing plays them: no button, slider or cue list, and not a step or member of another function (the Doctor's D016) — are listed per section as *· unused* and **not counted** in the result. A big show often carries many (*[1000] Collection - Unassigned* …); the Doctor can remove them.
 
 ## Notes
 - A look is "the same" when every fixture gives the same light: a different channel layout (e.g. after the Porter translated it) can still be the same look.

@@ -12,7 +12,7 @@
 3. **The header** shows it all the time: the file name, **N changes, not saved**, the **Doctor** on the show as it is now (click it to open the Doctor), **↶ Undo**, **🕘 History**, **💾 Save as new file…**.
 4. **Changes** on the left, under the menu: the last steps, each with **↶** to undo it (see *History* below).
 5. **Orange dots** in the side menu mark the tools that changed the show since it was opened or last saved (hover for how many changes). They go when those changes are undone or saved.
-6. **💾 Save as new file…** writes the show to a new `.qxw` (default `<name>_v<N+1>.qxw`) and **one report** next to it, `<name>_v<N+1>_report.txt`, with every step and each tool's own report. You can keep working after saving; the next save suggests the next version.
+6. **💾 Save as new file…** writes the show to a new `.qxw` (default `<name>_v<N+1>.qxw`) and **one report** next to it, `<name>_v<N+1>_report.txt`, with every step and each tool's own report. Tools that edit the show in place (Stage groups and stage edits, VC Editor, Setlist, Trigger Manager) get a short list of what they changed: fixtures, moved on the stage, groups, functions, VC pages and widgets — added, removed, renamed or changed. You can keep working after saving; the next save suggests the next version.
 
 ## History
 

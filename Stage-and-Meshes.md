@@ -69,6 +69,7 @@ The tab **Groups** makes and edits the show's **fixture groups**: RGB matrices r
   The heads go in one row, **left → right as seen from the audience** (or *as listed*).
 - **Edit**: rename it or change its fixtures, then **✓ Save group**. It keeps its ID, so matrices and VC widgets that use it keep working.
 - **🗑 Delete** is refused while an RGB matrix runs on the group; the matrices are named.
+- Names must be unique (case does not matter); spaces, quotes and a trailing `:` `;` `,` `.` are trimmed.
 - Every change goes into the [[Show in Progress]] at once (History: *Stage & Meshes — fixture groups*; ↶ Undo works), and the stage report lists the groups added, changed or removed.
 
 ## How QLC+ 5 stores and places a mesh
