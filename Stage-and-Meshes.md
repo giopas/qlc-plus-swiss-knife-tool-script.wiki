@@ -10,6 +10,7 @@ The views are on the left; the right side has four tabs:
 | **Place** | push to an edge, centre, floor or ceiling; line up; space evenly; nudge — for what is selected |
 | **Add** | add a mesh from your mesh folders |
 | **Stage** | the stage type and size |
+| **Groups** | the show's fixture groups: make one from the selected fixtures, rename, change, delete (see *Fixture groups* below) |
 
 ## Use it
 
@@ -55,6 +56,20 @@ With **meshes and fixtures in the same selection**, *Move* chooses who moves: **
 Everything uses what you see (the model's box as placed, after rotation and scale). Meshes whose model file isn't found are skipped and listed; the status bar warns when a mesh now reaches past the stage edge. Every step can be undone.
 
 **Example — a band line-up**: select the four musicians → ▁ On the floor → backs (same distance from the back) → ⟷ across the stage width with a 500 mm gap to the edge → nudge the drummer ↑ back 1 m.
+
+## Fixture groups *(2.0)*
+
+The tab **Groups** makes and edits the show's **fixture groups**: RGB matrices run on a group, the Look Builder makes looks per group, and the VC can select groups.
+
+- The list shows each group with its fixtures and how many RGB matrices use it. **Show** selects its fixtures in the views; **Edit** opens it in the form below.
+- **New group**:
+  1. Select fixtures in the plan or front view (click, Shift/⌘-click for more), then **⬚ From the selection** — or tick them in the list.
+  2. Give it a name.
+  3. **＋ Create group**.
+  The heads go in one row, **left → right as seen from the audience** (or *as listed*).
+- **Edit**: rename it or change its fixtures, then **✓ Save group**. It keeps its ID, so matrices and VC widgets that use it keep working.
+- **🗑 Delete** is refused while an RGB matrix runs on the group; the matrices are named.
+- Every change goes into the [[Show in Progress]] at once (History: *Stage & Meshes — fixture groups*; ↶ Undo works), and the stage report lists the groups added, changed or removed.
 
 ## How QLC+ 5 stores and places a mesh
 
