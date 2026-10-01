@@ -47,6 +47,7 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D015 | info | Unnamed function (`[NNN] Scene - Unassigned`) |
 | D016 | warning | Function not used by any function or VC widget (a script that only *stops* it doesn't count) |
 | D017 | warning | PANIC RESET is a plain Scene: a scene at 0 can't darken looks that are still running (dimmer/colour are HTP) |
+| D018 | warning | A song in the setlist lights nothing (an empty scene, or a chaser / collection with no steps): the stage goes dark on that cue. Not fixed automatically — give the song a look in the Look Builder or the Setlist |
 | I001 | info | Button with no function (label use) — StopAll/Blackout buttons excluded |
 | I002 | info | VC pages in order |
 | I003 | info | No fixture definition loaded — channel checks skipped |
