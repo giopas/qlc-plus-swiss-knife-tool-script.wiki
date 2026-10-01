@@ -41,7 +41,7 @@ The group's order is the order of its heads in QLC+'s fixture group grid (row by
 - **Background**: the fixtures that are off show a colour at a level (e.g. 30 % blue) instead of going dark.
 - **Timing**: ms per step, or **BPM + note length** — a quarter note is one beat: 120 BPM → 1/4 = 500 ms, 1/8 = 250 ms, 1/16 = 125 ms.
 - **Fade**: *cut*, or *fade* with a percentage of the step (used for fade-in and fade-out, so steps cross-fade).
-- **Type** gives the second letter with the *TheBand* naming profile (dynamic D, pulse P, movement M, FX *).
+- **Type** gives the second letter with the *two-letter prefix* naming profile (dynamic D, pulse P, movement M, FX *).
 
 The **preview** shows the colour of each fixture on each step, decoded from the DMX values that will be written; **▶ Play** runs it at the step time. **+ Add chaser** puts it in the list on the right.
 
@@ -53,7 +53,7 @@ A preset is a chaser recipe — pattern, steps, timing, fade, colours, seed, bac
 
 ## Build
 
-- **Names**: *Plain names* → `Ceiling · Amber` (no group name for *All fixtures*); *TheBand* → `AS · Amber`, `CD · Drive` (group letter + type letter). A name already used in the show gets ` (2)`.
+- **Names**: *Plain names* → `Ceiling · Amber` (no group name for *All fixtures*); *two-letter prefix* → `AS · Amber`, `CD · Drive` (group letter + type letter). A name already used in the show gets ` (2)`.
 - **Function folder**: looks go to *<folder>/Looks*, chasers and their steps to *<folder>/Chasers/<name>*.
 - **Buttons on a new VC page**: one solo frame of coloured toggle buttons per group of looks, one for the chasers. Without it the new functions are only in the function list (the Doctor then lists them as *D016 not used*).
 - An existing **PANIC RESET** script also stops the new looks and chasers.

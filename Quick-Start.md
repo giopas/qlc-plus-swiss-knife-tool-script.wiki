@@ -55,9 +55,9 @@ On export Quick Start checks the QLC+ installed on this computer and writes a `.
 | Profile | Example | Notes |
 |---|---|---|
 | **Plain names** (default) | `Red`, `Color Fade` | |
-| **TheBand** | `AS · Red`, `AD · Color Fade`, `AP · Dimmer Sweep`, `A* · Strobe Fast`, `AM · Plasma` | Two-letter prefix used in the TheBand shows. Buttons show the prefix too. |
+| **Two-letter prefix** | `AS · Red`, `AD · Color Fade`, `AP · Dimmer Sweep`, `A* · Strobe Fast`, `AM · Plasma` | Group letter + effect letter. Buttons show the prefix too. |
 
-TheBand legend — **1st letter, fixture group:** A all · F front four · S singer pair · B band pair · R rear two · D drums floor · L logo · X split/spatial. **2nd letter, effect:** S static colour · D dynamic colour (chaser) · P pulse/breathe · M movement · \* special FX (strobe, flash).
+Two-letter prefix legend — **1st letter, fixture group:** A all · F front four · S singer pair · B band pair · R rear two · D drums floor · L logo · X split/spatial. **2nd letter, effect:** S static colour · D dynamic colour (chaser) · P pulse/breathe · M movement · \* special FX (strobe, flash).
 
 Whole-rig looks and effects use **A**. Your groups use the first letter of their name (*Front* → **F**: `FS · Front Red`) unless the profile maps them in `category_group`. Utility functions (BLACKOUT, PANIC RESET) get no prefix rather than a wrong one.
 

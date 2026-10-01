@@ -47,7 +47,7 @@ In the **＋ Add & wire** and **▤ Pages** tabs.
 
 **Build** — pick a widget type (Button, Frame, SoloFrame, Slider, Label, CueList), type a caption, **＋ Add**. It goes into the selected frame, or onto the page, at the first free spot (if the frame is full: its top-left corner — move it).
 
-**Functions** — every function of the show, searchable, filtered by type and — with a naming profile such as *TheBand* — by **group letter** and **effect letter** (`AS · Red` is group A, effect S). To wire:
+**Functions** — every function of the show, searchable, filtered by type and — with a naming profile such as *two-letter prefix* — by **group letter** and **effect letter** (`AS · Red` is group A, effect S). To wire:
 - select a button / CueList / slider and pick its function under **Function** in the properties (✕ unwires), or double-click a function in the list;
 - or **drag a function onto the canvas**: onto a button, CueList or slider → it's wired; onto a frame or an empty part of the page → a new button for it appears there (hold ⌥ Alt to get a CueList for a chaser).
 
