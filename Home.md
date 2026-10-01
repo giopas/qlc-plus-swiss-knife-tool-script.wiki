@@ -1,8 +1,8 @@
 # ⚡ QLC+ Swiss Knife — Wiki
 
-Welcome to the documentation wiki for **QLC+ Swiss Knife** (v1.9.0), a toolkit for managing QLC+ 5.x workspace files (`.qxw`) — load your show file once and handle everything from one place, in your browser or in a **native app window**.
+Welcome to the documentation wiki for **QLC+ Swiss Knife** (v2.0.0), a toolkit for managing QLC+ 5.x workspace files (`.qxw`) — load your show file once and handle everything from one place, in your browser or in a **native app window**.
 
-> ⚠️ **Early release** — some features may be incomplete or buggy. [Report issues here](https://github.com/giopas/qlc-plus-swiss-knife-tool-script/issues), every report helps.
+> ⚠️ Some features may still be incomplete or buggy. [Report issues here](https://github.com/giopas/qlc-plus-swiss-knife-tool-script/issues), every report helps.
 
 > ℹ️ This is an independent community utility, **not affiliated with the QLC+ project**. All credit for QLC+ itself goes to the [QLC+ team](https://www.qlcplus.org/).
 
