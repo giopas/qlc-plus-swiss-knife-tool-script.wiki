@@ -14,7 +14,11 @@ Tools are grouped by job, numbered **1–6**. The side menu and the six cards on
 
 Every tool works on the **[[Show in Progress]]** — the show you opened — and every screen is laid out the same way: what the tool does at the top, with a **?** that opens its page of this wiki; the work area; the main action bottom right (usually **✓ Apply to the show**), with a note on what it changes.
 
-**Guided routes** — for jobs that take several tools, the Start cards offer a route: *▶ Guided route: adapt a show to a new venue* (card 2) and *▶ Guided route: get ready for the gig* (card 4). See [[Show in Progress#guided-routes]].
+**Guided routes** — for jobs that take several tools, the Start screen opens with them: *Adapt a show to a new venue* (9 steps), *Get ready for the gig* (4 steps) and *Do it again with a profile* ([[Show Profiles]]), each with its steps listed. See [[Show in Progress#guided-routes]].
+
+**What Apply will do** — the tools that change the show say it in the footer, next to the button (*Apply will −6 fixtures · −11 functions · ✓ no new Doctor errors*).
+
+**⌘K / Ctrl+K — Go to…** — type a few letters to open any tool or run an action: undo, History, save, a guided route, a saved profile, the Doctor's check, the theme, this tool's help. Also the *Go to…* button in the header.
 
 **🎓 Tutorial** — [[Tutorial Big Venue to Pub|From a big-venue show to a pub show in 30 minutes]]: the *adapt* route step by step on a real show, with screenshots.
 
