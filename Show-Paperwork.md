@@ -10,6 +10,7 @@ It reads the [[Show in Progress]] — the rig as it is now, with every change yo
 |---|---|---|
 | 🎟 **Tech rider** | the venue, before the gig | fixture types (make, model, mode, quantity, channels, patch range, universes, totals) + stage plot |
 | ✅ **Crew checklist** | the crew at load-in | every fixture with a box to tick, patch, groups, 3D position + stage plot |
+| 🔌 **Patch sheet** | the crew at the rig | every fixture by universe and address, with its **DIP switches** — also as a ticket for a thermal printer (see below) |
 | 📖 **Show book** | you at the desk | summary, patch, function index, scenes with decoded values, chasers, collections, EFX, shows, scripts, the Virtual Console page by page with key/MIDI, Doctor |
 | ⚙ **Custom** | anyone | tick the sections you want |
 
@@ -19,7 +20,7 @@ The preview draws the **stage plot** from above and from the audience, like the 
 
 **⇧-click** a second preset to combine them in **one PDF** (e.g. *Tech rider + Crew checklist* for a festival advance). The ticks follow the presets; you can change them.
 
-**The rider leaves your hands.** When only *Tech rider* and/or *Crew checklist* are chosen, the paper never carries function names, key/MIDI maps, the Virtual Console or the Doctor — those boxes are locked, and the server enforces the same rule. Only the rig, its patch and the stage plot go out.
+**The rider leaves your hands.** When only *Tech rider*, *Crew checklist* and/or *Patch sheet* are chosen, the paper never carries function names, key/MIDI maps, the Virtual Console or the Doctor — those boxes are locked, and the server enforces the same rule. Only the rig, its patch and the stage plot go out.
 
 ## Output
 
@@ -29,6 +30,17 @@ The preview draws the **stage plot** from above and from the audience, like the 
 - The **stage plot** has a page of its own (top and front view, from the 3D positions). Fixtures without a position are left out — place them in [[Stage and Meshes]] or QLC+'s 3D view.
 - **Paper** (bottom right, next to *Export PDF…*): A4, A3 or US Letter, landscape or portrait — remembered in the session. CSV: `rider.csv`, `checklist.csv` (with an empty *Done* column), `stage_plan.csv`, and the show book files as before.
 - Optional **QXF folder** for decoding DMX values in the show book (definitions next to the show and the QLC+ library are used anyway).
+
+## Patch sheet
+
+*New after 2.0.* For setting the fixtures on the rig: one table per **universe**, sorted by address. Each fixture shows its address range (`015-021`), channels, name, fixture, mode, a **DIP-switch diagram** and the switches to turn ON.
+
+- **DIP switches**: switch *n* is worth 2^(n−1) — switch 1 = 1, switch 2 = 2, switch 3 = 4 … switch 9 = 256, switch 10 = 512. A switch is ON (lever up, red) when its value is part of the start address: 15 = 1 + 2 + 4 + 8 → switches 1, 2, 3, 4. Choose **10** or **9** switches to match your fixtures (on some fixtures the 10th switch is a function switch, not part of the address). An address that doesn't fit on the switches is marked.
+- **Event / venue** and a **🖼 Logo…** (PNG or JPEG) are printed at the top; the logo is remembered in this browser (**✕** removes it).
+- **Thermal printer ticket**: **🧾 80 mm PDF…** / **🧾 58 mm PDF…** make one long page that width, one block per fixture with big address numbers and the DIP diagram in black; **TXT 58… / TXT 80…** make plain text (32 / 48 characters a line, `DIP [##..#.....] ON 1,2,5`) for printer apps that print text. Swiss Knife doesn't talk to the printer itself: print the file from your computer or phone.
+- **CSV**: `patch_sheet.csv` in the ZIP, with the columns proposed for QLC+'s own patch export (issue #2086): universe, address, manufacturer, model, mode, name — then channels, last address, DIP switches ON.
+
+Inspired by OH Show's QLC+ patch tools (DMX patch PDF with DIP switches, receipt-printer patch list).
 
 ## Where did the old tools go?
 

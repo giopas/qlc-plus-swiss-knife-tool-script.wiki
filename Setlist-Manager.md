@@ -37,6 +37,8 @@ For each song, pick the matching QLC+ function from the pool:
 
 Each assigned song shows a dedicated **origin line** with the function ID, its **VC button caption** (blue monospace), and its dictionary description (italic grey), so you always know exactly what will fire. Songs assigned to a generated clone additionally show `↑ [ID] Parent Name` — the base function the clone came from.
 
+**Notes in the cue list.** When the setlist is built, each cue gets a note naming the **original** function — not the copy the cue plays — and its button, e.g. `↪ [2328] Song 22 — buttons: CS · Soft Yellow, FD · Candle Loop`. QLC+ keeps step notes in the show and shows them in the cue list, so they survive a relaunch. A note you typed yourself in QLC+ is kept (Swiss Knife's notes start with `↪`). When QLC+ re-saves a show it forgets Swiss Knife's own copy marker; the Setlist reads the reference back from the note.
+
 A song whose function **lights nothing** — an empty scene, or a chaser / collection with no steps — gets an **orange dot** and a warning: the stage would go dark on that song. Assign another function, or give it a look in the [[Look Builder]]. The [[Workspace Doctor]] reports the same as **D018** on the cue list.
 
 ### 4. Set timing (optional)
