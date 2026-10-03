@@ -33,7 +33,7 @@ Set **Width**, **Depth**, and **Height** in metres; canvas and grid rescale auto
 Assigns consecutive universe/address values to all fixtures in rig order — no address maths, no overlaps.
 
 ### 6. Load a template workspace
-**Load Template** loads a `.qxw` whose Engine/Fixture blocks are expanded to match your rig, and whose 3D Monitor positions (`FxItem`) are updated from the canvas layout. You can reuse the workspace already loaded in the app as the template.
+**Load Template** loads a `.qxw` whose Engine/Fixture blocks are expanded to match your rig, and whose 3D Monitor positions (`FxItem`) are updated from the canvas layout. Each fixture keeps the **tilt** it has in the template; a new one gets the default from its height and depth, as in [[Quick Start]] (truss down, floor up, toward the stage centre) — before 2.1 every fixture got 65°. You can reuse the workspace already loaded in the app as the template.
 
 ### 7. 💾 Save as new file…
 A Save dialog opens for the new workspace (the rig only: fixtures, patch, 3D positions) — the template file is untouched. Open it (📂 Open…) to make it the [[Show in Progress]].

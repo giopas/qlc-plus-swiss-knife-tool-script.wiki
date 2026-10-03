@@ -25,6 +25,8 @@
 
 **On the left**, under the menu, **Changes** lists the last steps of the show all the time: click a line to open that tool, **↶** on a line undoes that step (and the ones after it — the app asks first when it is more than the last one), **↷ Redo** appears after an undo, **All ›** opens the full History with Save.
 
+**↻ Do it again** (at the bottom of the History): save the [[Recipe]] without saving the show, save the changes as a **profile**, or apply a profile to this show — see [[Show Profiles]].
+
 Edits in the same tool, one after the other, are one step ("Trigger Manager — key / MIDI bindings, 5 edits") until another tool changes the show. Undo inside a tool (VC Editor ⌘Z, Stage ↶) takes back its last edit as before. The History keeps the last 60 steps.
 
 ## Export a copy

@@ -5,12 +5,12 @@ Generate a ready-to-run QLC+ 5 workspace (`.qxw`) from your fixtures in a few mi
 ## The five steps
 
 1. **Fixtures** — load `.qxf` definitions (from disk or the QLC+ library on GitHub), pick the **mode** and quantity, add them to the rig. DMX addresses are assigned automatically; a new universe starts when one is full.
-2. **Placement** — drag fixtures on the 2D stage. Height decides the default tilt (truss 45°, mid-height horizontal, floor 45° uplight, all aimed at the stage centre).
+2. **Placement** — drag fixtures on the 2D stage. Height decides the default tilt (truss 45°, mid-height horizontal, floor 45° uplight, all aimed at the stage centre). **Beam (tilt)** under *Quick Position* sets it for the selected fixtures (or all): **↓ Down**, **↔ Across**, **↑ Up**, or **Auto** (from the height again).
 3. **Analysis & groups** — what the rig can do (RGB, dimmer, strobe, pan/tilt, colour wheel) and your **fixture groups** (see below).
 4. **VC Preview** — the Virtual Console that will be generated, with two options:
    - **Names** — the naming profile (see below).
    - **VC style** — *Default*, *Compact (built-in)*, or **From a reference .qxw…** (see below).
-5. **Export** — name the project and save. Workspace Doctor checks the file first: errors stop the export and are listed; warnings don't. The **fixture definitions (.qxf) are saved next to the workspace** (see *Fixture definitions* below).
+5. **Export** — name the project and save (`<project>_v1.qxw`; saving again suggests `_v2`, `_v3`…). Workspace Doctor checks the file first: errors stop the export and are listed; warnings don't. The **fixture definitions (.qxf) are saved next to the workspace** (see *Fixture definitions* below).
 
 ## What gets generated
 

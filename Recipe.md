@@ -31,13 +31,23 @@ RESULT: IDENTICAL — 19 call(s) replayed, same .qxw (sha256 1ca089563936…).
 
 `python -m core.recipe show Show_v2.recipe.json` lists the steps without replaying.
 
+## On another show
+
+*New in 2.1.* `--onto` replays the same changes on **another** show: every step finds what it changes by what it is (name, type, place), not by its ID — see [[Show Profiles]] for how.
+
+```bash
+python -m core.recipe replay Show_v2.recipe.json --onto Venue.qxw --out Venue_v2.qxw
+```
+
+Steps naming something the other show doesn't have are left out, and listed. A recipe saved by Swiss Knife 2.0 is first replayed on its own show to learn what its IDs are (that show must be found, as for a normal replay).
+
 **Exit codes**: `0` identical (or nothing to compare with), `1` the replay failed (the message says which call and why), `3` replayed but the file differs, `2` the recipe can't be read.
 
 ## What is recorded
 
 Every action that changes the show, as the tool sent it: *✓ Apply* in each tool, each Stage & Meshes and VC Editor edit, the Setlist steps, key/MIDI edits, **↶ Undo** and **↷ Redo**. Nothing that only reads, previews or exports (Compare, paperwork, *Export a copy…*) is recorded.
 
-Opening another show starts a new recipe. Saving again later writes a recipe with everything since the show was opened.
+Opening another show starts a new recipe. Saving again later writes a recipe with everything since the show was opened. **History › ↻ Do it again › 📋 Save the recipe…** saves it at any time, without saving the show (*New in 2.1*).
 
 ## Moving it to another computer
 
@@ -50,6 +60,6 @@ A recipe recorded with another version of Swiss Knife still replays, with a warn
 ## Limits
 
 - A save through a plain browser download (no folder known) writes no report and no recipe — use the native window or the *Save* dialog.
-- The replay starts from **the same show**. Replaying the steps on a different show is a next step.
+- To do the steps on other shows, and share them, make a [[Show Profiles|profile]]: no paths of your computer, files as parameters.
 
 See also: [[Show in Progress]].
