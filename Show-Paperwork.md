@@ -33,11 +33,11 @@ The preview draws the **stage plot** from above and from the audience, like the 
 
 ## Patch sheet
 
-*New after 2.0.* For setting the fixtures on the rig: one table per **universe**, sorted by address. Each fixture shows its address range (`015-021`), channels, name, fixture, mode, a **DIP-switch diagram** and the switches to turn ON.
+*New after 2.0.* For setting the fixtures on the rig: one table per **universe**, sorted by address. Each fixture shows its QLC+ ID, its address range (`015-021`), channels, name, fixture, mode, a **DIP-switch diagram** and the switches to turn ON.
 
-- **DIP switches**: switch *n* is worth 2^(n−1) — switch 1 = 1, switch 2 = 2, switch 3 = 4 … switch 9 = 256, switch 10 = 512. A switch is ON (lever up, red) when its value is part of the start address: 15 = 1 + 2 + 4 + 8 → switches 1, 2, 3, 4. Choose **10** or **9** switches to match your fixtures (on some fixtures the 10th switch is a function switch, not part of the address). An address that doesn't fit on the switches is marked.
+- **DIP switches**: switch *n* is worth 2^(n−1) — switch 1 = 1, switch 2 = 2, switch 3 = 4 … switch 9 = 256, switch 10 = 512. The diagram looks like the real part — a blue body with white levers; a switch is ON (lever up) when its value is part of the start address: 15 = 1 + 2 + 4 + 8 → switches 1, 2, 3, 4. Choose **10** or **9** switches to match your fixtures (on some fixtures the 10th switch is a function switch, not part of the address). An address that doesn't fit on the switches is marked.
 - **Event / venue** and a **🖼 Logo…** (PNG or JPEG) are printed at the top; the logo is remembered in this browser (**✕** removes it).
-- **Thermal printer ticket**: **🧾 80 mm PDF…** / **🧾 58 mm PDF…** make one long page that width, one block per fixture with big address numbers and the DIP diagram in black; **TXT 58… / TXT 80…** make plain text (32 / 48 characters a line, `DIP [##..#.....] ON 1,2,5`) for printer apps that print text. Swiss Knife doesn't talk to the printer itself: print the file from your computer or phone.
+- **Thermal printer ticket**: **🧾 80 mm PDF…** / **🧾 58 mm PDF…** make one long page that width, one block per fixture with big address numbers and the DIP diagram in outline with black levers; **TXT 58… / TXT 80…** make plain text (32 / 48 characters a line, `DIP [##..#.....] ON 1,2,5`) for printer apps that print text. Swiss Knife doesn't talk to the printer itself: print the file from your computer or phone.
 - **CSV**: `patch_sheet.csv` in the ZIP, with the columns proposed for QLC+'s own patch export (issue #2086): universe, address, manufacturer, model, mode, name — then channels, last address, DIP switches ON.
 
 Inspired by OH Show's QLC+ patch tools (DMX patch PDF with DIP switches, receipt-printer patch list).
