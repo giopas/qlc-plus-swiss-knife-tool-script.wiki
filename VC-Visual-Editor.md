@@ -38,7 +38,7 @@ Editable **X / Y / W / H**, font size, **bold**, background colour, and font col
 | Tab | What you do there |
 |---|---|
 | **✥ Selection** | Change what you clicked on the canvas: its **function**, duplicate / delete, position and size, look (font, colours), copy / move to another page; with several widgets: line up, same size, grid, snap. With nothing selected it shows the mouse and keyboard shortcuts. |
-| **＋ Add & wire** | ① add a new widget, ② wire widgets to functions (function list, drag onto the canvas), ③ ready-made blocks: label panel, setlist CueList. |
+| **＋ Add & wire** | **▶ Setlist cue list** (at the top), ① add a new widget, ② wire widgets to functions (function list, drag onto the canvas), ③ ready-made blocks: label panel. |
 | **▤ Pages** | This page (rename, move, make first, delete), new or copied page, screen size, templates. |
 
 ## Build (VC Builder)
@@ -53,20 +53,19 @@ In the **＋ Add & wire** and **▤ Pages** tabs.
 
 A CueList only runs chasers; a slider wired to a function becomes a *playback* slider (unwired: a submaster).
 
-**Setlist CueList** (*＋ Add & wire* › ▶ Setlist CueList): pick a chaser and **Wire / add CueList** — a selected CueList is re-wired, otherwise a new one is added on the page. For a show that has no setlist yet (e.g. fresh from [[Quick Start]]), pick **＋ a new, empty setlist chaser**: the CueList gets an empty chaser *Setlist*, and the [[Setlist Manager]] shows its slot so you can fill it with tonight's songs.
+**▶ Setlist cue list** — the highlighted box at the top of *＋ Add & wire*. It says how many CueLists the show has (*This show has no CueList yet* on a Quick Start show). Pick what it **plays** — **＋ a new, empty setlist chaser** (the default) or an existing chaser — and press the button: with a CueList selected it reads **Wire “…”** and re-wires that one; otherwise **＋ Add a CueList on this page** adds one where it doesn't cover other widgets (720 × 420, smaller if the page is full). The [[Setlist Manager]] then shows its slot so you can fill it with tonight's songs. A selected CueList also has **▶ Use for a new setlist** under *Function* in ✥ Selection. Until the songs are in, the [[Workspace Doctor]] warns that the chaser is empty (D004, D014).
 
 **Duplicate / Delete** — in the ✥ Selection tab (or ⌘D / Delete). Duplicates go next to the originals (+20 px), without key/MIDI bindings. **⇶ Arrange by name group** (on a selected frame) puts the frame's buttons in one row per naming group (the name prefix), in the profile's group and effect order; buttons without a prefix go last, by function type.
 
 **Page** (▤ Pages tab) — rename the current page, move it ◀ ▶, **★ First** (QLC+ opens on the first page), 🗑 delete.
 
-Label panel and setlist CueList are under *③ Ready-made blocks* in ＋ Add & wire; screen size and templates in ▤ Pages:
+The label panel is under *③ Ready-made blocks* in ＋ Add & wire; screen size and templates in ▤ Pages:
 
 | Tool | What it does |
 |---|---|
 | Label panel | A frame of labels in columns — the naming profile's legend (`A — all fixtures`, `·S — static colour` …) or your own lines |
 | Screen | Page size for MacBook 1650 × 884, Full HD 1920 × 1080, tablet 1280 × 800 or iPad 1024 × 768 — this page or all. **scale** moves and resizes every widget in proportion; without it, the status bar tells you how many widgets now sit outside the page |
 | Templates | **💾 Save page** stores the page's layout, colours and the *names* of its functions (no key/MIDI) in `~/.qlc_swiss_knife/vc_templates/`. **＋ Page** adds a template to the open show as a new page: each button finds its function by name and type; the ones this show doesn't have are listed and left unwired |
-| Setlist CueList | Pick the setlist chaser: **▶ CueList** wires the selected CueList to it, or adds a new CueList on the page. The Workspace Doctor (D014) warns if that chaser has no steps |
 
 Every build step is undoable (↶ Undo / ⌘Z) and, like everything here, part of the [[Show in Progress]] — saved with **💾 Save as new file…**.
 

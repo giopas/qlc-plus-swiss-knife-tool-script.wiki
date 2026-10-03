@@ -41,7 +41,9 @@ Each assigned song shows a dedicated **origin line** with the function ID, its *
 
 > Typing a note in QLC+ 5: double-click the Note cell, type, and press **Enter** — clicking elsewhere or switching view drops the text. QLC+ doesn't mark the show as changed for a note, so **save it yourself** (⌘S / Ctrl+S).
 
-No cue list in the show yet (e.g. a Quick Start show)? Add one in the [[VC Visual Editor]] (*＋ Add & wire* › Setlist CueList › **＋ a new, empty setlist chaser**); its slot then appears here.
+No cue list in the show yet (e.g. a Quick Start show)? The slot list says so and offers **▶ ＋ Add a setlist CueList**: a CueList on the first Virtual Console page, playing a new, empty chaser *Setlist* — its slot appears at once. To choose the page or the place, use the [[VC Visual Editor]] (*＋ Add & wire* › **▶ Setlist cue list**, at the top).
+
+A song with **no function assigned** can't become a cue: on Apply the Setlist says which songs it left out, and the show report lists them.
 
 A song whose function **lights nothing** — an empty scene, or a chaser / collection with no steps — gets an **orange dot** and a warning: the stage would go dark on that song. Assign another function, or give it a look in the [[Look Builder]]. The [[Workspace Doctor]] reports the same as **D018** on the cue list.
 
