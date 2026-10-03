@@ -53,6 +53,8 @@ In the **＋ Add & wire** and **▤ Pages** tabs.
 
 A CueList only runs chasers; a slider wired to a function becomes a *playback* slider (unwired: a submaster).
 
+**Setlist CueList** (*＋ Add & wire* › ▶ Setlist CueList): pick a chaser and **Wire / add CueList** — a selected CueList is re-wired, otherwise a new one is added on the page. For a show that has no setlist yet (e.g. fresh from [[Quick Start]]), pick **＋ a new, empty setlist chaser**: the CueList gets an empty chaser *Setlist*, and the [[Setlist Manager]] shows its slot so you can fill it with tonight's songs.
+
 **Duplicate / Delete** — in the ✥ Selection tab (or ⌘D / Delete). Duplicates go next to the originals (+20 px), without key/MIDI bindings. **⇶ Arrange by name group** (on a selected frame) puts the frame's buttons in one row per naming group (the name prefix), in the profile's group and effect order; buttons without a prefix go last, by function type.
 
 **Page** (▤ Pages tab) — rename the current page, move it ◀ ▶, **★ First** (QLC+ opens on the first page), 🗑 delete.

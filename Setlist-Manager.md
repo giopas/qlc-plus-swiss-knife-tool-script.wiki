@@ -39,6 +39,10 @@ Each assigned song shows a dedicated **origin line** with the function ID, its *
 
 **Notes in the cue list.** When the setlist is built, each cue gets a note naming the **original** function — not the copy the cue plays — and its button, e.g. `↪ [2328] Song 22 — buttons: CS · Soft Yellow, FD · Candle Loop`. QLC+ keeps step notes in the show and shows them in the cue list, so they survive a relaunch. A note you typed yourself in QLC+ is kept (Swiss Knife's notes start with `↪`). When QLC+ re-saves a show it forgets Swiss Knife's own copy marker; the Setlist reads the reference back from the note.
 
+> Typing a note in QLC+ 5: double-click the Note cell, type, and press **Enter** — clicking elsewhere or switching view drops the text. QLC+ doesn't mark the show as changed for a note, so **save it yourself** (⌘S / Ctrl+S).
+
+No cue list in the show yet (e.g. a Quick Start show)? Add one in the [[VC Visual Editor]] (*＋ Add & wire* › Setlist CueList › **＋ a new, empty setlist chaser**); its slot then appears here.
+
 A song whose function **lights nothing** — an empty scene, or a chaser / collection with no steps — gets an **orange dot** and a warning: the stage would go dark on that song. Assign another function, or give it a look in the [[Look Builder]]. The [[Workspace Doctor]] reports the same as **D018** on the cue list.
 
 ### 4. Set timing (optional)
