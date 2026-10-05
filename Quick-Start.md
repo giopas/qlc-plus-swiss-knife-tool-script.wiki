@@ -88,3 +88,8 @@ After **💾 Save as new file…** has saved the new show, **🎛 Open it as the
 - Open the result in QLC+ and check the 3D view and the Virtual Console before the show.
 - Developers: `tools/qlc_check.py` opens a workspace in a real QLC+, presses every button, checks that it lights something and that PANIC RESET works, on the DMX output (see `docs/qlc-live-check.md`).
 - To keep your own naming or style, add a JSON file to the profiles folders (see above).
+
+
+## Save the rig as a profile *(new in 2.3)*
+
+Step 5 has **★ Save the rig as a profile**: the rig, its fixture files, options and stage, so [[Show Profiles]] can start a show from nothing. Fixtures can also be opened as the show (**🎛 Open it as the show**) after *Save as new file…*, and the **New show** route on Start walks the whole path.

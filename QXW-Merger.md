@@ -10,3 +10,5 @@ Differences from the old Merger:
 - the Doctor checks the result, and the step can be undone.
 
 An old session (`.qsk`) with a Merger source opens it as the Porter's source.
+
+Since 2.3 the old `/api/merger/*` routes and `core/merger.py` are removed; use the Porter.

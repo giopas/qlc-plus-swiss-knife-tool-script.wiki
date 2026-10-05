@@ -125,3 +125,8 @@ Song title|qxw_id|qxw_name|fade_in|hold|fade_out
 **Re-matching an updated setlist.** The band swaps two songs the day before. Load your saved `.qsk` session, edit the two rows, re-run Auto-match (it finds the existing clones and shows their `↑ parent` origin), regenerate. Because the generator traces clones to their originals, repeated regeneration never stacks clones.
 
 **Generic filler cues.** Assign the same "Warm wash" function to all five in-between talking moments at once: Ctrl+click the five rows, click the function — done.
+
+
+## The function list drawer *(new in 2.3)*
+
+The QLC+ functions list sits in a drawer on the right: docked beside the slots on wide windows (1500 px and up), an overlay on narrower ones. The pool button (and ✕ in its header) opens and closes it; the choice is remembered.

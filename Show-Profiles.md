@@ -81,3 +81,12 @@ A profile holds **no paths of your computer**: the files it uses are named param
 - To change a profile's steps, edit the JSON (each step has a `title`); a step editor is a next step.
 
 See also: [[Recipe]] · [[Show in Progress]].
+
+
+## Start a show from nothing *(new in 2.3)*
+
+A profile can carry the **rig** too. In [[Quick Start]], after the rig is set up, **★ Save the rig as a profile** keeps the fixtures (with their fixture files), groups, options and stage. On **Start**, **Start a show from a profile** rebuilds that rig as a new show, then applies the profile's steps. Command line: `python -m core.profile rig` saves the rig; `build` without `--show` builds the show.
+
+## Edit the steps *(new in 2.3)*
+
+Pick a profile in the History box and press **✎ Edit steps**: drop a step, move it up or down, rename it, then save. The left-out reasons stay visible.
