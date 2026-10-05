@@ -22,6 +22,13 @@ How a colour is written on a fixture:
 
 **Every channel is declared**: shutter open, pan/tilt centred, gobo/prism/macros/programs at their "no function" value — so a look never inherits what the previous one left on an LTP channel.
 
+## New in 2.5
+
+- **Positions** (moving heads): looks and chasers take a position — Centre, Left, Right, Back, Front or your own pan/tilt in % — and the scene is named `<colour> @ <position>`.
+- **Own palettes**: pick colours, **★ Save palette**; yours are listed next to the built-in ones (★) and can be deleted. They are kept in `~/.qlc_swiss_knife/look_palettes.json`.
+- **Beats tempo**: with *BPM* timing, tick **Beats** and the chaser follows QLC+'s tempo (steps in 1/8 beat) instead of milliseconds.
+- **Matrix tab — pixel bars**: Chase, Even-Odd, Gradient, Plasma, Waves or Stripes over the bars of the show (one row per bar, one column per pixel head, from the .qxf mode). A bar with a master dimmer gets a Collection: a scene that opens the dimmer plus the matrix (RGB-mode matrices ignore the dimmer). A *Matrices* row goes on the VC.
+
 ## Chasers
 
 Pick a **group**, a **pattern** and at least one **colour** (click them in order):

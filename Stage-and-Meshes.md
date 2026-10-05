@@ -98,6 +98,13 @@ Found by adding OBJ models in QLC+ 5.2.2, saving, and reading the QLC+ source (`
 
 Swiss Knife reads every vertex of the `.obj` to find the model's size and lowest point (after rotation and scale), shows the placement you see, and writes back `XPos/YPos/ZPos` in QLC+'s own terms and attribute order.
 
+## Aim, hide and thumbnails *(new in 2.5)*
+
+- **🎯 Aim** (select one or more fixtures): pick a mesh — aim at its centre, its top or the floor under it — or *a point* (Z from the back edge, height above the floor), then **Aim**. Only the **tilt** (XRot) changes; the pan (YRot) and roll stay as they are. 0° = straight down, positive = toward the front; Undo brings the old tilt back.
+- **🙈 Hide / 👁 Show** (select meshes): QLC+'s `Hidden` flag — the mesh stays in the show but is not drawn in the 3D view; here it is dashed and marked 🙈 in the list.
+- **Thumbnails** in *Add*: a small front-view drawing of each model of your mesh folders.
+- Meshes can be copied to another show in the [[Function Porter]] (step 2).
+
 ## Notes
 
 - A model whose file isn't found on this computer is listed (⚠) but can't be placed until you relink it; QLC+'s built-in `generic/cube.obj` is known even when QLC+'s mesh folder isn't found.

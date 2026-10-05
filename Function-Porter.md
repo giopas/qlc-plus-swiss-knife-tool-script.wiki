@@ -27,6 +27,8 @@ Tick what you want in the new show — two lists, which can be combined:
 
 Everything the selection needs (chaser steps, collection members, scripts' targets, bound scenes, the fixture group of an RGB matrix) is **added automatically**; the box under the lists shows the total. **Next** goes straight to the mapping.
 
+- **Meshes** *(2.5)*: the third column of the same card lists the source show's 3D meshes. A ticked mesh is added to the target's stage with a new ID, a full path to its model file (when it was found next to the source) and the same **visible place and floor height** (scaled when the stages differ); hidden stays hidden. Meshes whose model file isn't found here are copied as they are and said so in the report. You can copy meshes without any function.
+
 ### 3. Map fixtures
 Each source fixture is sent to one or more target fixtures. The two stage plans at the top are coloured by the mapping: every target fixture has its own colour and the source fixtures sent to it share that colour (grey = no target), so you see at once whether left goes to left. **Auto-Map** has three strategies:
 
