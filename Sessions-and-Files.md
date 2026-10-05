@@ -91,3 +91,7 @@ Since v1.3.2 there are no exceptions: the [[Trigger Manager]] also saves a new v
 **Band rotation night.** Three bands share one laptop. Each band's `.qsk` restores its own complete setup between sets in seconds.
 
 **Version swapping.** The FOH engineer sends `show_fixed.qxw`. Use **Change…** on the workspace path, re-save the session — dictionary and setlists carry over unchanged.
+
+## Quick Start in the session *(new in 2.4)*
+
+A `.qsk` also keeps the **Quick Start setup**: the rig, its fixture files, groups, naming and style options, the stage size and the project name. Open the session and Quick Start is as you left it.
