@@ -75,3 +75,17 @@ Findings are deterministic: checks run in ID order, items in document order.
 | D017 | Wrap the scene in a *PANIC RESET* script with the scene's name: stop every function, start the scene (renamed `… (state)`), stop itself; the scene's buttons now run the script. | yes |
 
 Fixes run in code order, items in document order; new IDs are `max + 1` — the same input and selection give the same file. The report lists every change, what was selected but could not be fixed, and what is still open after the fix. Removals can make other functions unused: run the Doctor again on the result.
+
+
+## Fixes with a choice *(new in 2.4)*
+
+Some fixes can be done more than one way. Open the group (D003, D004, D013, D015) and pick above the findings:
+
+| Code | Choice |
+|---|---|
+| D003 | broken button / CueList: **remove the link** (default) or **rewire** to the function (chaser) with the same name, else remove |
+| D004 | a chaser with one step: **merge** it into its scene (default) or **remove** it; an empty chaser is removed |
+| D013 | 0 ms chaser steps: a duration in **ms** (default 500) or a tempo in **BPM** (one beat per step) |
+| D015 | unnamed function: **remove** when unused (default) or **name it** from the button that starts it, else *Parent chaser - step N* |
+
+D013 is not ticked by "Recommended" (it changes how a show plays). Command line: `--fix --codes D013 --timing 120bpm`, `--d004 merge|remove`, `--d003 rewire`, `--d015 rename`.

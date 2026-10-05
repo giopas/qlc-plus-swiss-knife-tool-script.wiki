@@ -125,3 +125,8 @@ Start in **Quick Start**: build the new rig (e.g. 2 × Chauvet Intimidator Spot 
 - Different fixture types need both fixture definitions for the translation; without one, values are copied channel by channel (warned).
 - Translation covers intensity, colour, pan/tilt, shutter and gobo; prism, zoom, macros and programs go to neutral.
 - Shows (timeline) are copied but not re-timed.
+
+
+## PANIC RESET as a script *(new in 2.4)*
+
+Step 3 has **Make PANIC RESET a script** (on by default). If the target's PANIC RESET is a plain scene it cannot darken a look that is still running (dimmer and colour are HTP), so it becomes a script that stops every function first, then starts the scene — the same fix as Doctor D017 — and the ported functions are stopped too. Buttons that ran the scene now run the script.

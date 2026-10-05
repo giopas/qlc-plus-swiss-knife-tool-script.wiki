@@ -93,3 +93,10 @@ After **💾 Save as new file…** has saved the new show, **🎛 Open it as the
 ## Save the rig as a profile *(new in 2.3)*
 
 Step 5 has **★ Save the rig as a profile**: the rig, its fixture files, options and stage, so [[Show Profiles]] can start a show from nothing. Fixtures can also be opened as the show (**🎛 Open it as the show**) after *Save as new file…*, and the **New show** route on Start walks the whole path.
+
+
+## Fixtures without a dimmer *(new in 2.4)*
+
+A scanner or simple head has no dimmer and no RGB. Quick Start uses its **colour-wheel slots** (when the definition names them: White, Red, Amber, Light Blue…) for ALL ON, Warm White and Cold White, and its **closed shutter** for BLACKOUT. A fixture that has neither (for example an *Abstract VR8*, whose colour and gobo are macros without named slots) cannot make a look: step 5 says so and those buttons will look the same on it.
+
+The saved profile's folder is shown after **★ Save the rig as a profile**, with **📂 Open folder**. A session (`.qsk`) now keeps the Quick Start setup too.
