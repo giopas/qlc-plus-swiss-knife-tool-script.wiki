@@ -36,6 +36,19 @@ Click any keyboard or MIDI cell to edit inline, or select a row to edit in the s
 
 ---
 
+## 🎚 Inputs & MIDI *(new in 2.6)*
+
+The toolbar button opens a panel about the **controller side** of the show.
+
+- **Universes**: each with its input device (plugin · name · line), input profile, feedback and how many VC bindings listen to it. A universe with bindings but **no device** is flagged ⚠ — in QLC+ those buttons stay silent (it is what "MIDI input saved as None" looks like: QLC+ saves `Plugin="None"` when the controller was not plugged in at that moment).
+- **Patch…** a device: plugin, the device name exactly as QLC+ lists it (Inputs/Outputs tab), line, an input profile (a list of the ones installed is offered) and *feedback to the same device*. **Clear** takes it off.
+- **★ Remember it…** keeps a controller on this computer (`~/.qlc_swiss_knife/controllers.json`). Under *My controllers*, **Patch** puts it on any universe of any show in one click.
+- **Re-patch the bindings**: *Move* every button of one universe to another (optionally shifting the channels by N) — nothing is moved if a channel would land on one already bound; *Swap* exchanges two universes.
+- **MIDI simulator**: universe + message type (control change, note, program change…) + number + MIDI channel (only for OMNI inputs) → **what would fire**, which function it plays, and *near misses* — the same number bound on another MIDI channel. It says why nothing fires: no device patched, or nothing listens.
+- QLC+ numbers messages as control change 1–128, note 129–256, note aftertouch 257–384, program change 385–512, channel aftertouch 513, pitch wheel 514 (the file stores them one lower); in OMNI mode the MIDI channel adds 4096 × (channel − 1). *Every binding in the Virtual Console* lists them decoded.
+
+Every edit goes into the [[Show in Progress]] as one History step.
+
 ## Audit tools
 
 ### 🔍 Duplicates

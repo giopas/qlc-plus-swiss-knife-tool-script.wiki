@@ -49,6 +49,10 @@ A song with **no function assigned** can't become a cue: on Apply the Setlist sa
 
 A song whose function **lights nothing** — an empty scene, or a chaser / collection with no steps — gets an **orange dot** and a warning: the stage would go dark on that song. Assign another function, or give it a look in the [[Look Builder]]. The [[Workspace Doctor]] reports the same as **D018** on the cue list.
 
+### Import and tablet *(new in 2.6)*
+- **📋 Import / paste…** (Setlist TXT group): paste, **From the clipboard**, or choose a .txt / .csv / .tsv. Numbering (*1.*, *2)*, *03 -*, bullets) is dropped; `--- Set 2 ---`, *Encore*, *Set 2* on a line of its own start a new set — a song such as *Set Fire to the Rain* stays a song; a CSV with a header row may have the columns *Song / Title, Set, Fade in, Hold, Fade out* (seconds or m:ss). You see the songs (and the sets found) first, then import into this slot, replacing or after its songs.
+- **📱 Tablet page…**: one `.html` file with every setlist — big type, tap a song to tick it off (remembered on the tablet), set tabs, A− / A+, light / dark, optionally with the QLC+ function names. No app, no network: send it by AirDrop, mail or a cloud drive and open it in the tablet's browser.
+
 ### 4. Set timing (optional)
 Per-song **Fade In**, **Hold**, and **Fade Out** times, written into the generated Chaser steps. `Hold = 0` is treated as QLC+'s "infinite / defer to Common speed" sentinel, so cues wait for your Go. When multiple songs are selected, the timing panel shows "— N songs selected —" and disables.
 

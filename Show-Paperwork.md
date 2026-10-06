@@ -22,6 +22,9 @@ The preview draws the **stage plot** from above and from the audience, like the 
 
 **The rider leaves your hands.** When only *Tech rider*, *Crew checklist* and/or *Patch sheet* are chosen, the paper never carries function names, key/MIDI maps, the Virtual Console or the Doctor — those boxes are locked, and the server enforces the same rule. Only the rig, its patch and the stage plot go out.
 
+### The rider's details *(new in 2.6)*
+Under *Tech rider* three boxes (all on by default) add to the rider: **the patch of each fixture** (universe, address, channels), **where it hangs and its tilt** (centre from the stage's left and back edges, height of the underside above the floor, tilt in words — *45° to the front*, *straight down*) and **the set pieces on the stage** — the visible 3D meshes with their place and size (hidden ones are left out). They come from the 3D stage as you see it in [[Stage and Meshes]]; the paper still carries nothing about functions or the Virtual Console.
+
 ## Output
 
 - **🔍 Preview** (optional) shows the paper in the app; **📄 Export PDF…** or **📊 Export CSV (ZIP)…** bottom right, next to the paper size.
