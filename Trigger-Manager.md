@@ -36,6 +36,8 @@ Click any keyboard or MIDI cell to edit inline, or select a row to edit in the s
 
 ---
 
+> **Status: tested on shows, not yet tested live with a controller.** Inputs & MIDI (patch, UID, line mode, Learn, simulator) is verified against real show files and automated tests, but not yet with a MIDI controller plugged in. Check universe 2 in QLC+ before a gig, and do not save the show in QLC+ while the controller is unplugged.
+
 ## 🎚 Inputs & MIDI *(new in 2.6)*
 
 The toolbar button opens a panel about the **controller side** of the show.
