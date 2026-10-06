@@ -45,6 +45,7 @@ Every tool works on the **[[Show in Progress]]** — the show you opened — and
 | [[VC Visual Editor]] | Build and tidy the Virtual Console on a canvas — add and wire widgets (drag a function onto it), pages, label panels, screen profiles, page templates, setlist CueList; drag, align, distribute, sort; copy/move between pages |
 | [[Stage and Meshes]] | Place the 3D meshes (band members, risers, truss) by what you see — put them on the floor in one click; push one or several to a stage edge, the centre, the floor or the ceiling, line them up, space them evenly, nudge with the arrow keys; rotate, scale, add models from your folders; plan and front views; tabs *Selection · Place · Add · Stage · Groups* (make and edit fixture groups); every edit goes into the show in progress |
 | [[Community Library]] | Share your VC templates, palettes, look presets, naming profiles, VC styles and Show Profiles as one plain file, and install what other QLC+ users shared — checked before anything is written; local files only |
+| [[Language]] | The interface in English, Italian or French — where to change it, what is and is not translated, how to fix a translation or add a language |
 
 **4 · Run the show**
 
