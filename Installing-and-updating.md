@@ -10,10 +10,10 @@ Open the [latest release](https://github.com/giopas/qlc-plus-swiss-knife-tool-sc
 |---|---|
 | macOS, Apple silicon (M1, M2, M3 …) | `QLC-Swiss-Knife-<version>-macos-arm64.dmg` |
 | macOS, Intel | `QLC-Swiss-Knife-<version>-macos-x86_64.dmg` |
-| Windows 10 / 11 | `QLC-Swiss-Knife-<version>-windows-x64.zip` |
+| Windows 10 / 11 | `QLC-Swiss-Knife-<version>-windows-x64-setup.exe` (installer) or `…-windows-x64.zip` |
 | Linux | `QLC-Swiss-Knife-<version>-linux-x64.tar.gz` |
 
-macOS: open the `.dmg`, drag *QLC Swiss Knife* to *Applications*. Windows: unzip the folder anywhere and run `QLC Swiss Knife.exe`. Linux: unpack and run `QLC-Swiss-Knife` (it opens in your browser).
+macOS: open the `.dmg`, drag *QLC Swiss Knife* to *Applications*. Windows: run the `-setup.exe` (no administrator needed; Start menu entry; uninstall from *Apps & features*), or unzip the `.zip` anywhere and run `QLC Swiss Knife.exe`. Linux: unpack and run `QLC-Swiss-Knife` (it opens in your browser).
 
 ## The first run: "unsigned app"
 
