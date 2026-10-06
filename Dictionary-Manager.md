@@ -48,6 +48,10 @@ The **Functions** and **VC Widgets** sub-tabs list every ID in the workspace. Cl
 
 ---
 
+## Let Claude draft the descriptions
+
+With Swiss Knife connected (see [[Connect Claude to Swiss Knife]]), you can ask Claude to **write or propose the descriptions** for the functions that have none (it uses the names, types, VC buttons and what is inside each chaser or scene), review them as a table, and save them as a new dictionary `.txt` — then load it here with **Browse TXT**.
+
 ## Example use cases
 
 **Annotating a 200-function pool before setlist season.** Cryptic names like `S14 blue v2` mean nothing in six months. Spend one evening in the Functions sub-tab writing plain descriptions; from then on the Setlist pool shows them inline and auto-matching mistakes become obvious.
