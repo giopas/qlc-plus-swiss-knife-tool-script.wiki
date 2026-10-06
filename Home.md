@@ -76,6 +76,7 @@ Every tool works on the **[[Show in Progress]]** — the show you opened — and
 
 - [[Show in Progress]] — one show for every tool: apply, History, undo any step, one Save as new file with one report
 - [[Recipe]] — every change since you opened the show, saved next to it; the command line replays it to the same file
+- [[Connect Claude to Swiss Knife]] — let Claude open, check and fix your shows with these tools: only the folders you list, always saved as a new file (*new in 2.9*)
 - [[Show Profiles]] — the changes of a show done again on **another** show, in the app or from the command line (*new in 2.1*)
 - [[Sessions and Files]] — session files (`.qsk`), the Start screen, recent files, and how file loading/saving works
 - [[Troubleshooting]] — common issues and how to fix them
