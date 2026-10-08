@@ -2,7 +2,7 @@
 
 # QLC+ Swiss Knife wiki
 
-Swiss Knife is a toolkit for QLC+ 5 workspace files (`.qxw`). You open your show once and work on it from one place, in your browser or in a native window. This wiki describes every tool, step by step.
+Swiss Knife is a toolkit for QLC+ 5 workspace files (`.qxw`). You open your show once and work on it from one place, in your browser or in a native window. It is tested with QLC+ 5.x (5.2.2 and 5.3.0). This wiki describes every tool, step by step.
 
 > ⚠️ Swiss Knife is young. [Report anything odd on the issues page](https://github.com/giopas/qlc-plus-swiss-knife-tool-script/issues); every report helps.
 
