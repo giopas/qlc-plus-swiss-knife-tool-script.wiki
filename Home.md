@@ -87,7 +87,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 - [[Connect Claude to Swiss Knife]]: connect Claude Desktop or Claude Code. Claude gets only the folders you list and Swiss Knife itself, and it always saves a new file.
 - [[Claude Tools]]: every tool Claude can use, with its arguments and an example. Claude reads the same text.
 - [[Installing and updating]]: the packages, the update check and *Update and restart*.
-- [[Language]]: the interface in English, Italian or French, and how to fix a translation or add a language.
+- [[Language]]: the interface in English, Italian, French, German, Spanish, Portuguese, Japanese or Chinese, and how to fix a translation or add a language.
 - [[Sessions and Files]]: session files (`.qsk`), the Start screen, recent files and how loading and saving work.
 - [[Troubleshooting]]: common problems and what to do about them.
 

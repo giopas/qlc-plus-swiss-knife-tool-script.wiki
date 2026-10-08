@@ -85,7 +85,7 @@ Find the .qxw shows in the folders the user shared with Claude, newest first.
 Answers: `folders`, `total`, `shows` [{path, name, bytes, modified}], `next_offset` when there are more, `problems` when a folder could not be read.
 
 ```json
-{"query": "Liquid", "limit": 10}
+{"query": "Festival", "limit": 10}
 ```
 
 ### `open_show`

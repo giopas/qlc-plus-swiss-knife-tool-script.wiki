@@ -1,6 +1,6 @@
 # 🌐 Language
 
-*New in 2.7.* The interface speaks **English**, **Italiano** and **Français**.
+*New in 2.7, five more languages in 3.0.2.* The interface speaks English, Italiano, Français, Deutsch, Español, Português, 日本語 (Japanese) and 中文 (Simplified Chinese).
 
 ## Change it
 
@@ -15,12 +15,12 @@ The interface: menus, buttons, headings, tooltips, hints, messages and dialogs. 
 - **Your show's data.** Function, fixture, group and VC widget names stay as you wrote them.
 - **Files the tools write**: reports, PDFs, CSVs, setlist and tablet pages, and the Dictionary.
 - **This wiki**, which is English only.
-- Technical words that musicians use in English (*chaser*, *scene*, *mesh*, *Doctor*, the tool names) stay English in all three languages.
+- The tool names and *Doctor* stay English in every language. Italian and French also keep *chaser*, *scene* and *mesh* in English. German, Spanish, Portuguese, Japanese and Chinese use the stage word their crews use where there is one (*Szene*, *escena*, *シーン*, *场景*) and keep *chaser* where it is the usual word.
 
 ## Fix a translation or add a language
 
-The words are in `static/i18n/it.json` and `fr.json` in the program folder. Each line holds the English text and its translation, and `{0}`, `{1}` stand for a part that changes (*"{0} functions"*). Edit a line and reload the page. Anything missing stays English, so a new language can start small: copy `it.json` to, say, `es.json`, translate it, and add the language to the list at the top of `static/js/i18n.js`.
+The words are in `static/i18n/` in the program folder, one file per language: `it.json`, `fr.json`, `de.json`, `es.json`, `pt.json`, `ja.json` and `zh.json`. Each line holds the English text and its translation, and `{0}`, `{1}` stand for a part that changes (*"{0} functions"*). Edit a line and reload the page. Anything missing stays English, so a new language can start small: copy `it.json` to, say, `nl.json`, translate it, and add the language to the list at the top of `static/js/i18n.js`.
 
 `python tools/i18n_extract.py --missing it` lists what a language still lacks.
 
-The translations were first written with an AI assistant and checked on the screens. If one reads badly, please say so on the forum or in an issue.
+The translations were written with an AI assistant and checked on the screens, not by native speakers. Portuguese follows the European spelling (*ficheiro*, *ecrã*) and Chinese is Simplified. If a line reads badly, please say so on the forum or in an issue, or send the corrected line.
