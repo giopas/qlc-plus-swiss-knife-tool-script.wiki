@@ -141,6 +141,14 @@ Claude only writes what the names and structure tell it, and says *"unclear"* wh
 | `show_history`, `undo`, `redo` | the steps, and going back |
 | `save_show` | a **new** `.qxw` in a shared folder, with report and recipe |
 
+## Fewer permission questions
+
+Claude Desktop asks before it uses a tool. Swiss Knife has many small tools, so at first you will see many questions. They are safe to answer with **Always allow**, because the safety is in Swiss Knife itself, not in the question: only your listed folders can be touched, files are only ever created new, and nothing is deleted or overwritten.
+
+- When a question appears, choose **Always allow** (not *Allow once*). It remembers that tool; after a short session you will have allowed the ones you use.
+- Swiss Knife tells Claude which tools only **read** (list shows, summary, Doctor check, fixtures, compare, History, Dictionary read…) and which **change** the show in progress. Where Claude Desktop offers it (*Settings › Connectors / Developer › qlc-swiss-knife › tool permissions*), allow the read-only group once, and keep **Save as a new file** and the other changing tools on *Needs approval* if you like to confirm each save.
+- Nothing is written to disk except by `save_show` and `dictionary_save`; if you only want to approve those, allow all the others.
+
 ## If something does not work
 
 | What you see | What to do |
