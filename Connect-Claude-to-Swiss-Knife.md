@@ -22,13 +22,18 @@ You do not need to know what MCP is. It is just the way Claude Desktop (or Claud
 1. **Open Swiss Knife.** In the left menu, at the bottom, click **🔌 Connect to Claude**. A card opens.
 2. Click **+ Add a folder…** and choose the folder where you keep your shows (one folder is enough: its subfolders are included). You can add more, or remove one, at any time.
 3. In the card, click **Copy** under *Claude Desktop*. Note the file name shown above the box.
-4. Open **Claude Desktop** › **Settings** › **Developer** › **Edit Config**. This opens the folder with `claude_desktop_config.json`. Open that file in any text editor.
-   - If the file contains only `{}`, replace it with what you copied.
-   - If it already has a `"mcpServers"` section, add just the `"qlc-swiss-knife": { … }` part inside it (separate entries with a comma).
+4. Put the text into Claude Desktop's settings file. There are two ways — the first is the easiest.
+
+   **a) Let a command do it (recommended).** Open the **Terminal**, go to the Swiss Knife folder and run the command given below (Mac/Linux). It makes a backup of the file (`claude_desktop_config.json.bak-swissknife`), adds the `qlc-swiss-knife` entry next to the ones you already have (Home Assistant, etc.), and prints what it added. Nothing else in the file is touched.
+
+   **b) By hand.** In Claude Desktop open **Settings › Developer** and click **Edit config**. This does *not* open an editor: it opens a Finder window with the file `claude_desktop_config.json` selected. Open that file with a plain-text editor (right-click › *Open With*: TextEdit, VS Code, BBEdit…).
+   - In **TextEdit** first choose *Format › Make Plain Text* — otherwise it replaces the straight quotes `"` with curly ones and the file stops working.
+   - Your file already has a `"mcpServers": {` line (that is where your other servers, such as Home Assistant, live). Click right after that `{` and paste the `"qlc-swiss-knife": { … }` part, **followed by a comma**. Do not paste the outer `{ "mcpServers": …` lines again.
+   - Every `{` needs its `}`, and every entry except the last one in a list needs a comma after it.
 5. Save the file and **quit and reopen Claude Desktop** (fully: on a Mac ⌘Q, on Windows close it from the tray).
 6. **Check it works:** in a new chat, click the tools/connector icon below the message box — **qlc-swiss-knife** should be listed with its tools. Or simply type: *"Which shows do you see in my Swiss Knife folders?"* Claude lists the `.qxw` files.
 
-The copied text looks like this (yours has your own paths):
+What goes into the file looks like this (yours has your own paths). If the file is **new or empty**, use all of it; if it **already has** `"mcpServers"`, you only need the inner `"qlc-swiss-knife"` part:
 
 ```json
 {
@@ -42,6 +47,22 @@ The copied text looks like this (yours has your own paths):
 ```
 
 On Windows the command is `QLC Swiss Knife MCP.exe` in the install folder. Run from the sources it is your Python and `app.py --mcp`. **If you move or update the app, open the card again** and copy the new text — it always shows the current command.
+
+The command of way **a)**, for Mac/Linux, from the Swiss Knife folder (use the same Python you start the app with):
+
+```bash
+python3 - <<'EOF'
+import json, os, shutil, sys
+cfg = os.path.expanduser("~/Library/Application Support/Claude/claude_desktop_config.json")
+shutil.copy(cfg, cfg + ".bak-swissknife")
+d = json.load(open(cfg))
+d.setdefault("mcpServers", {})["qlc-swiss-knife"] = {"command": sys.executable, "args": [os.path.abspath("app.py"), "--mcp"]}
+json.dump(d, open(cfg, "w"), indent=2)
+print("added:", d["mcpServers"]["qlc-swiss-knife"])
+EOF
+```
+
+It only works if the file is valid JSON; if it stops with an error, the file already had a typo — fix that first or use the backup.
 
 **Claude Code:** run the single line the card shows under *Claude Code* in a terminal, once.
 
@@ -124,6 +145,7 @@ Claude only writes what the names and structure tell it, and says *"unclear"* wh
 
 | What you see | What to do |
 |---|---|
+| **You are lost at the config file** | Use the command (way a): it does the editing. In *Settings › Developer* the list only shows servers Claude has already started; after you add yours and restart, it appears there next to the others, with a *running* badge. |
 | **qlc-swiss-knife is not in Claude's tool list** | The config file has a typo (a missing comma or brace is the usual one), or Claude was not fully restarted. Paste the file into a JSON checker, save, quit Claude completely and reopen. |
 | Claude says it **cannot find the show / "outside the folders shared"** | Add the folder in *🔌 Connect to Claude*. Only listed folders (and their subfolders) are visible. |
 | It worked, then **stopped after an update or moving the app** | The path in the config is old. Open the card again, **Copy**, replace the entry in the config file, restart Claude. |
