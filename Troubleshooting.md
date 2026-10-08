@@ -142,6 +142,10 @@ The first packaged versions could not reach GitHub, because the bundled Python h
 
 Open *🔌 Connect to Claude* in the menu. The card shows whether Claude Desktop already has Swiss Knife (it looks for the extension, the settings entry and the launcher log) and when Claude last started it. **Check again** reads this anew, and **Reinstall the connection** repeats the setup. The launcher writes its log to `~/.qlc_swiss_knife/mcp-launcher.log`. Claude can only use the folders you listed, and a path outside them is refused. See [[Connect Claude to Swiss Knife]].
 
+## Claude says there are no shows after an update
+
+Claude Desktop keeps the Swiss Knife it started running, so after *Update and restart* it can still talk to the old version. Quit Claude Desktop completely (⌘Q on a Mac), open it again and ask once more. When a shared folder cannot be read or does not exist, Claude now names it. See [[Connect Claude to Swiss Knife]].
+
 ## Something else is broken
 
 Please [open an issue on GitHub](https://github.com/giopas/qlc-plus-swiss-knife-tool-script/issues) and include:
