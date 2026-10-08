@@ -12,8 +12,11 @@ Open the [latest release](https://github.com/giopas/qlc-plus-swiss-knife-tool-sc
 | macOS, Intel | `QLC-Swiss-Knife-<version>-macos-x86_64.dmg` |
 | Windows 10 / 11 | `QLC-Swiss-Knife-<version>-windows-x64-setup.exe` (installer) or `…-windows-x64.zip` |
 | Linux | `QLC-Swiss-Knife-<version>-linux-x64.tar.gz` |
+| Claude Desktop (optional) | `QLC-Swiss-Knife-<version>-claude.mcpb` |
 
 macOS: open the `.dmg`, drag *QLC Swiss Knife* to *Applications*. Windows: run the `-setup.exe` (no administrator needed; Start menu entry; uninstall from *Apps & features*), or unzip the `.zip` anywhere and run `QLC Swiss Knife.exe`. Linux: unpack and run `QLC-Swiss-Knife` (it opens in your browser).
+
+The `…-claude.mcpb` file is only for connecting Claude Desktop to an installed Swiss Knife. It holds no program and no show. Claude gets only the folders you choose and Swiss Knife's tools. See [[Connect Claude to Swiss Knife]].
 
 ## The first run: "unsigned app"
 

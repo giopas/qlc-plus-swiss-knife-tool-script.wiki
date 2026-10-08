@@ -50,7 +50,7 @@ The **Functions** and **VC Widgets** sub-tabs list every ID in the workspace. Cl
 
 ## Let Claude draft the descriptions
 
-With Swiss Knife connected (see [[Connect Claude to Swiss Knife]]), you can ask Claude to **write or propose the descriptions** for the functions that have none (it uses the names, types, VC buttons and what is inside each chaser or scene), review them as a table, and save them as a new dictionary `.txt` — then load it here with **Browse TXT**.
+With Swiss Knife connected (see [[Connect Claude to Swiss Knife]]), you can ask Claude to write or propose the descriptions for the functions that have none. It uses the names, types, VC buttons and what is inside each chaser or scene. You review them as a table, Claude saves them as a new dictionary `.txt`, and you load it here with **Browse TXT**.
 
 ## Example use cases
 
