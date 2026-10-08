@@ -14,41 +14,25 @@ You do not need to know what MCP is. It is just the way Claude Desktop (or Claud
 
 ## What you need
 
-- Swiss Knife 2.9 or later (the app, or run from the sources).
+- Swiss Knife 2.9 or later (installed app, or run from the sources).
 - **Claude Desktop** (the Claude app for Mac or Windows, signed in) — or Claude Code.
 
-## Set up, step by step (Claude Desktop)
+## Set up, step by step (Claude Desktop) — one click
 
-1. **Open Swiss Knife.** In the left menu, at the bottom, click **🔌 Connect to Claude**. A card opens.
-2. Click **+ Add a folder…** and choose the folder where you keep your shows (one folder is enough: its subfolders are included). You can add more, or remove one, at any time.
-3. In the card, click **Copy** under *Claude Desktop*. Note the file name shown above the box.
-4. Put the text into Claude Desktop's settings file. There are two ways — the first is the easiest.
+1. **Install and start Swiss Knife once**, from the place where you keep it (on a Mac: the Applications folder). It leaves a small note for Claude about where it is, so Claude finds it again even after an update or a move.
+2. In Swiss Knife, in the left menu, click **🔌 Connect to Claude**, then **⬇ Connect Claude Desktop**.
+3. **Claude Desktop opens an install window** for "QLC+ Swiss Knife". Under *Folders with your shows* add the folder (or folders) where you keep your shows — one folder is enough, its subfolders are included. Click **Install**.
+4. Done. In a new chat in Claude Desktop, ask: *"Which shows do you see in my Swiss Knife folders?"* To change the folders later: Claude Desktop › *Settings › Extensions › QLC+ Swiss Knife*.
 
-   **a) Let a command do it (recommended).** Open the **Terminal**, go to the Swiss Knife folder and run the command given below (Mac/Linux). It makes a backup of the file (`claude_desktop_config.json.bak-swissknife`), adds the `qlc-swiss-knife` entry next to the ones you already have (Home Assistant, etc.), and prints what it added. Nothing else in the file is touched.
+The button makes a small file named `QLC-Swiss-Knife-<version>-claude.mcpb` in your **Downloads** folder and opens it. You can also take the same file from the **release page** on GitHub (it is attached to every release) and double-click it — or send it to a friend who has Swiss Knife installed. It contains no show and no Swiss Knife code, only the connection.
 
-   **b) By hand.** In Claude Desktop open **Settings › Developer** and click **Edit config**. This does *not* open an editor: it opens a Finder window with the file `claude_desktop_config.json` selected. Open that file with a plain-text editor (right-click › *Open With*: TextEdit, VS Code, BBEdit…).
-   - In **TextEdit** first choose *Format › Make Plain Text* — otherwise it replaces the straight quotes `"` with curly ones and the file stops working.
-   - Your file already has a `"mcpServers": {` line (that is where your other servers, such as Home Assistant, live). Click right after that `{` and paste the `"qlc-swiss-knife": { … }` part, **followed by a comma**. Do not paste the outer `{ "mcpServers": …` lines again.
-   - Every `{` needs its `}`, and every entry except the last one in a list needs a comma after it.
-5. Save the file and **quit and reopen Claude Desktop** (fully: on a Mac ⌘Q, on Windows close it from the tray).
-6. **Check it works:** in a new chat, click the tools/connector icon below the message box — **qlc-swiss-knife** should be listed with its tools. Or simply type: *"Which shows do you see in my Swiss Knife folders?"* Claude lists the `.qxw` files.
+If Claude Desktop does not open by itself, find the `.mcpb` file in Downloads and double-click it, or drag it into Claude Desktop's *Settings › Extensions* window.
 
-What goes into the file looks like this (yours has your own paths). If the file is **new or empty**, use all of it; if it **already has** `"mcpServers"`, you only need the inner `"qlc-swiss-knife"` part:
+## Other ways to connect
 
-```json
-{
-  "mcpServers": {
-    "qlc-swiss-knife": {
-      "command": "/Applications/QLC Swiss Knife.app/Contents/MacOS/QLC Swiss Knife",
-      "args": ["--mcp"]
-    }
-  }
-}
-```
+These are for Claude Code, for running Swiss Knife from the sources, or if the one-click way is not for you. Both use the **🔌 Connect to Claude** card: **+ Add a folder…** first, then:
 
-On Windows the command is `QLC Swiss Knife MCP.exe` in the install folder. Run from the sources it is your Python and `app.py --mcp`. **If you move or update the app, open the card again** and copy the new text — it always shows the current command.
-
-The command of way **a)**, for Mac/Linux, from the Swiss Knife folder (use the same Python you start the app with):
+**Claude Desktop, with one command.** From the Swiss Knife folder (Mac/Linux; use the same Python you start the app with):
 
 ```bash
 python3 - <<'EOF'
@@ -62,7 +46,24 @@ print("added:", d["mcpServers"]["qlc-swiss-knife"])
 EOF
 ```
 
-It only works if the file is valid JSON; if it stops with an error, the file already had a typo — fix that first or use the backup.
+It makes a backup (`claude_desktop_config.json.bak-swissknife`) and adds the entry next to your other servers; nothing else in the file is touched. Then quit and reopen Claude Desktop (⌘Q on a Mac).
+
+**Claude Desktop, by hand.** In Claude Desktop open **Settings › Developer › Edit config**. This does *not* open an editor: it opens a Finder window with `claude_desktop_config.json` selected. Open the file with a plain-text editor (in TextEdit first choose *Format › Make Plain Text*, otherwise the quotes turn curly and the file stops working). Find the line `"mcpServers": {` and paste the inner `"qlc-swiss-knife": { … }` part of the card's snippet right after that `{`, **followed by a comma**. Do not paste the outer `{ "mcpServers": …` lines again. Save, then quit and reopen Claude.
+
+What goes into the file looks like this (yours has your own paths):
+
+```json
+{
+  "mcpServers": {
+    "qlc-swiss-knife": {
+      "command": "/Applications/QLC Swiss Knife.app/Contents/MacOS/QLC Swiss Knife",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+On Windows the command is `QLC Swiss Knife MCP.exe` in the install folder. Run from the sources it is your Python and `app.py --mcp`.
 
 **Claude Code:** run the single line the card shows under *Claude Code* in a terminal, once.
 
@@ -153,7 +154,8 @@ Claude Desktop asks before it uses a tool. Swiss Knife has many small tools, so 
 
 | What you see | What to do |
 |---|---|
-| **You are lost at the config file** | Use the command (way a): it does the editing. In *Settings › Developer* the list only shows servers Claude has already started; after you add yours and restart, it appears there next to the others, with a *running* badge. |
+| **You are lost at the config file** | Use the one-click way instead (**⬇ Connect Claude Desktop**), or the command. In *Settings › Developer* the list only shows servers Claude has already started; after you add yours and restart, it appears there next to the others, with a *running* badge. |
+| **The connection file installs but Claude says the server stopped** | Swiss Knife was not found: start it once from where it is installed (so it can leave its note), then restart Claude. In *Settings › Extensions › QLC+ Swiss Knife* you can see the log. On Windows it needs the installer or the `.zip` version, which include `QLC Swiss Knife MCP.exe`. |
 | **qlc-swiss-knife is not in Claude's tool list** | The config file has a typo (a missing comma or brace is the usual one), or Claude was not fully restarted. Paste the file into a JSON checker, save, quit Claude completely and reopen. |
 | Claude says it **cannot find the show / "outside the folders shared"** | Add the folder in *🔌 Connect to Claude*. Only listed folders (and their subfolders) are visible. |
 | It worked, then **stopped after an update or moving the app** | The path in the config is old. Open the card again, **Copy**, replace the entry in the config file, restart Claude. |
