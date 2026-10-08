@@ -1,77 +1,77 @@
 # 🖥 VC Visual Editor
 
-See your **Virtual Console as a canvas** — every widget rendered at its true position, size, and colour — **build** it — add and wire widgets, pages, label panels, screen sizes, templates — and clean up the layout visually: drag, align, distribute, resize, and sort widgets without dragging pixels inside QLC+.
+The editor draws your **Virtual Console as a canvas**, with every widget at its true position, size and colour. You can build on it (add and wire widgets, pages, label panels, screen sizes, templates) and tidy the layout by dragging, aligning, distributing, resizing and sorting, without moving pixels around inside QLC+.
 
-> Pages, new widgets and wiring go straight into the [[Show in Progress]]; moves / resizes / colours go in with **✓ Apply to the show** (or when you switch tool). **💾 Save as new file…** in the header writes it; *Export a copy…* saves a separate file. The source file is never overwritten.
+> Pages, new widgets and wiring go straight into the [[Show in Progress]]. Moves, resizes and colours go in with **✓ Apply to the show**, or when you switch tool. **💾 Save as new file…** in the header writes the result, and *Export a copy…* saves a separate file. The source file is never overwritten.
 
 ---
 
 ## Selection and zoom
 
-- **Click** — select one widget
-- **Shift+click** or **⌘+click** — add/remove from the selection
-- **Drag** from anywhere — box-select (hold Shift/⌘ to add to the selection). A short click on a frame still selects the frame.
-- **Drag a selected widget** — moves the selection; positions snap to the grid set under *Snap to grid* (untick *while dragging* for 1 px moves)
-- **Delete** / **Backspace** — delete the selection · **⌘D** — duplicate it
-- **⌘A** — select every widget on the page · **Esc** — clear
-- **Pinch** or **⌘/Ctrl + scroll** — zoom around the mouse pointer · plain scroll — move around the page
-- **⌘+ / ⌘− / ⌘0** — zoom in / out / fit (also the − + fit buttons)
+- **Click** selects one widget.
+- **Shift+click** or **⌘+click** adds a widget to the selection or removes it.
+- **Drag** from anywhere to box-select (hold Shift/⌘ to add to the selection). A short click on a frame still selects the frame.
+- **Drag a selected widget** to move the selection. Positions snap to the grid set under *Snap to grid*; untick *while dragging* for 1 px moves.
+- **Delete** / **Backspace** deletes the selection, **⌘D** duplicates it.
+- **⌘A** selects every widget on the page, **Esc** clears the selection.
+- **Pinch** or **⌘/Ctrl + scroll** zooms around the mouse pointer. Plain scroll moves around the page.
+- **⌘+ / ⌘− / ⌘0** zoom in, zoom out and fit. The − + fit buttons do the same.
 
 ## Properties panel
 
-Editable **X / Y / W / H**, font size, **bold**, background colour, and font colour for the selected widget(s).
+For the selected widgets you can edit **X / Y / W / H**, font size, **bold**, background colour and font colour.
 
 ## Layout tools (✥ Selection tab)
 
 | Tool | What it does |
 |---|---|
-| Line up: ⇤ left / ↔ centre / ⇥ right / ⤒ top / ↕ middle / ⤓ bottom | Align the selection (2 or more widgets) |
-| ⇹ / ⇳ space evenly | Equal spacing between the selected widgets |
-| same width / same height | Match the first selected widget |
-| fit to text | Resize each widget to fit its caption |
-| ▦ Arrange in grid | Columns, X/Y gaps and order (position, A–Z, natural `#`, colour hue, widget ID) |
-| ↕ Sort | Swap places among siblings, keeping the slots (A–Z, natural, colour, ID) |
-| ⊞ Snap selection | Snap to a pixel grid; *while dragging* snaps moves too |
+| Line up: ⇤ left / ↔ centre / ⇥ right / ⤒ top / ↕ middle / ⤓ bottom | Aligns the selection (2 or more widgets) |
+| ⇹ / ⇳ space evenly | Gives the selected widgets equal spacing |
+| same width / same height | Matches the first selected widget |
+| fit to text | Resizes each widget to fit its caption |
+| ▦ Arrange in grid | Sets columns, X/Y gaps and order (position, A to Z, natural `#`, colour hue, widget ID) |
+| ↕ Sort | Swaps places among siblings and keeps the slots (A to Z, natural, colour, ID) |
+| ⊞ Snap selection | Snaps to a pixel grid. With *while dragging* ticked, moves snap too |
 
 ## The right panel: three tabs
 
 | Tab | What you do there |
 |---|---|
-| **✥ Selection** | Change what you clicked on the canvas: its **function**, duplicate / delete, position and size, look (font, colours), copy / move to another page; with several widgets: line up, same size, grid, snap. With nothing selected it shows the mouse and keyboard shortcuts. |
-| **＋ Add & wire** | **▶ Setlist cue list** (at the top), ① add a new widget, ② wire widgets to functions (function list, drag onto the canvas), ③ ready-made blocks: label panel. |
-| **▤ Pages** | This page (rename, move, make first, delete), new or copied page, screen size, templates. |
+| **✥ Selection** | Change what you clicked on the canvas: its **function**, duplicate or delete, position and size, look (font, colours), copy or move to another page. With several widgets selected you also get line up, same size, grid and snap. With nothing selected the tab shows the mouse and keyboard shortcuts. |
+| **＋ Add & wire** | **▶ Setlist cue list** at the top, then ① add a new widget, ② wire widgets to functions (function list, drag onto the canvas) and ③ ready-made blocks: label panel. |
+| **▤ Pages** | The current page (rename, move, make first, delete), a new or copied page, screen size and templates. |
 
 ## Build (VC Builder)
 
-In the **＋ Add & wire** and **▤ Pages** tabs.
+Everything here lives in the **＋ Add & wire** and **▤ Pages** tabs.
 
-**Build** — pick a widget type (Button, Frame, SoloFrame, Slider, Label, CueList), type a caption, **＋ Add**. It goes into the selected frame, or onto the page, at the first free spot (if the frame is full: its top-left corner — move it).
+**Build.** Pick a widget type (Button, Frame, SoloFrame, Slider, Label, CueList), type a caption and press **＋ Add**. The widget goes into the selected frame, or onto the page, at the first free spot. If the frame is full it lands on the frame's top-left corner, and you move it from there.
 
-**Functions** — every function of the show, searchable, filtered by type and — with a naming profile such as *two-letter prefix* — by **group letter** and **effect letter** (`AS · Red` is group A, effect S). To wire:
-- select a button / CueList / slider and pick its function under **Function** in the properties (✕ unwires), or double-click a function in the list;
-- or **drag a function onto the canvas**: onto a button, CueList or slider → it's wired; onto a frame or an empty part of the page → a new button for it appears there (hold ⌥ Alt to get a CueList for a chaser).
+**Functions.** The list holds every function of the show. You can search it and filter by type. With a naming profile such as *two-letter prefix* you can also filter by **group letter** and **effect letter** (`AS · Red` is group A, effect S). There are two ways to wire:
+- Select a button, CueList or slider and pick its function under **Function** in the properties (✕ unwires), or double-click a function in the list.
+- Drag a function onto the canvas. Dropped on a button, CueList or slider, it wires that widget. Dropped on a frame or an empty part of the page, it creates a new button for the function there (hold ⌥ Alt to get a CueList for a chaser).
 
-A CueList only runs chasers; a slider wired to a function becomes a *playback* slider (unwired: a submaster).
+A CueList only runs chasers. A slider wired to a function becomes a *playback* slider; unwired, it is a submaster.
 
-**▶ Setlist cue list** — the highlighted box at the top of *＋ Add & wire*. It says how many CueLists the show has (*This show has no CueList yet* on a Quick Start show). Pick what it **plays** — **＋ a new, empty setlist chaser** (the default) or an existing chaser — and press the button: with a CueList selected it reads **Wire “…”** and re-wires that one; otherwise **＋ Add a CueList on this page** adds one where it doesn't cover other widgets (720 × 420, smaller if the page is full). The [[Setlist Manager]] then shows its slot so you can fill it with tonight's songs. A selected CueList also has **▶ Use for a new setlist** under *Function* in ✥ Selection. Until the songs are in, the [[Workspace Doctor]] warns that the chaser is empty (D004, D014).
+**▶ Setlist cue list.** This highlighted box sits at the top of *＋ Add & wire*. It tells you how many CueLists the show has (*This show has no CueList yet* on a Quick Start show). Pick what the CueList **plays**: **＋ a new, empty setlist chaser** (the default) or an existing chaser. Then press the button. With a CueList selected it reads **Wire “…”** and re-wires that one. Otherwise **＋ Add a CueList on this page** adds one where it doesn't cover other widgets (720 × 420, smaller if the page is full). The [[Setlist Manager]] then shows its slot, so you can fill it with tonight's songs. A selected CueList also has **▶ Use for a new setlist** under *Function* in ✥ Selection. Until the songs are in, the [[Workspace Doctor]] warns that the chaser is empty (D004, D014).
 
-**Duplicate / Delete** — in the ✥ Selection tab (or ⌘D / Delete). Duplicates go next to the originals (+20 px), without key/MIDI bindings. **⇶ Arrange by name group** (on a selected frame) puts the frame's buttons in one row per naming group (the name prefix), in the profile's group and effect order; buttons without a prefix go last, by function type.
+**Duplicate / Delete.** Both are in the ✥ Selection tab (or ⌘D / Delete). Duplicates land next to the originals (+20 px) without key or MIDI bindings. **⇶ Arrange by name group**, on a selected frame, puts the frame's buttons in one row per naming group (the name prefix), in the profile's group and effect order. Buttons without a prefix go last, by function type.
 
-**Page** (▤ Pages tab) — rename the current page, move it ◀ ▶, **★ First** (QLC+ opens on the first page), 🗑 delete.
+**Page** (▤ Pages tab). Rename the current page, move it with ◀ ▶, make it first with **★ First** (QLC+ opens on the first page), or delete it with 🗑.
 
-The label panel is under *③ Ready-made blocks* in ＋ Add & wire; screen size and templates in ▤ Pages:
+The label panel is under *③ Ready-made blocks* in ＋ Add & wire. Screen size and templates are in ▤ Pages:
 
 | Tool | What it does |
 |---|---|
-| Label panel | A frame of labels in columns — the naming profile's legend (`A — all fixtures`, `·S — static colour` …) or your own lines |
-| Screen | Page size for MacBook 1650 × 884, Full HD 1920 × 1080, tablet 1280 × 800 or iPad 1024 × 768 — this page or all. **scale** moves and resizes every widget in proportion; without it, the status bar tells you how many widgets now sit outside the page |
-| Templates | **💾 Save page** stores the page's layout, colours and the *names* of its functions (no key/MIDI) in `~/.qlc_swiss_knife/vc_templates/`. **＋ Page** adds a template to the open show as a new page: each button finds its function by name and type; the ones this show doesn't have are listed and left unwired |
+| Label panel | A frame of labels in columns. It holds the naming profile's legend (`A — all fixtures`, `·S — static colour` …) or your own lines |
+| Screen | Sets the page size to MacBook 1650 × 884, Full HD 1920 × 1080, tablet 1280 × 800 or iPad 1024 × 768, for this page or all of them. **scale** moves and resizes every widget in proportion. Without it, the status bar tells you how many widgets now sit outside the page |
+| Templates | **💾 Save page** stores the page's layout, colours and the *names* of its functions (no key/MIDI) in `~/.qlc_swiss_knife/vc_templates/`. **＋ Page** adds a template to the open show as a new page. Each button finds its function by name and type, and the ones this show doesn't have are listed and left unwired |
 
-Every build step is undoable (↶ Undo / ⌘Z) and, like everything here, part of the [[Show in Progress]] — saved with **💾 Save as new file…**.
+Every build step can be undone with ↶ Undo / ⌘Z. Like everything here, it is part of the [[Show in Progress]] and gets saved with **💾 Save as new file…**.
 
 ## Undo
 
-**↶ Undo** in the toolbar, or **⌘Z / Ctrl+Z**, steps back one edit at a time — up to 100 steps: property and colour changes, align / distribute / arrange / sort / snap, copies, moves, new or duplicated pages, and *Fix duplicate IDs*. Undo also works after *Apply & Save QXW…* (the saved file stays as it is; save again to write the undone state). Opening another workspace or ↺ Reload clears the history. Your unsaved edits are kept when you switch to another tool and come back.
+**↶ Undo** in the toolbar, or **⌘Z / Ctrl+Z**, steps back one edit at a time, up to 100 steps. It covers property and colour changes, align, distribute, arrange, sort and snap, copies, moves, new or duplicated pages, and *Fix duplicate IDs*. Undo also works after you have saved: the saved file stays as it is, and you save again to write the undone state. Opening another workspace or pressing ↺ Reload clears the history. Your unsaved edits are kept when you switch to another tool and come back.
 
 ## Copy and move across pages
 
@@ -83,7 +83,7 @@ Select one or more buttons, sliders or **frames** (a frame brings everything ins
 | | Copy | Move |
 |---|---|---|
 | Widget IDs | new (`highest + 1`, in order) | unchanged |
-| Key / MIDI bindings | **dropped** by default, so the copy doesn't fire together with the original — tick *keep key/MIDI on copies* to keep them | unchanged |
+| Key / MIDI bindings | **dropped** by default, so the copy doesn't fire together with the original. Tick *keep key/MIDI on copies* to keep them | unchanged |
 | Position | same X/Y as the original (offset +20 px when copying into the same frame) | same X/Y |
 | Function links, colours, fonts | copied | unchanged |
 
@@ -93,38 +93,43 @@ The editor then jumps to the target page with the new widgets selected, ready to
 
 In the **▤ Pages** tab:
 
-- **＋ Empty page** — adds an empty page with the same size and settings as your first page.
-- **⧉ Copy of this page** — copies the current page with all its frames and widgets (new IDs; key/MIDI bindings dropped unless you tick the box).
+- **＋ Empty page** adds an empty page with the same size and settings as your first page.
+- **⧉ Copy of this page** copies the current page with all its frames and widgets (new IDs; key/MIDI bindings dropped unless you tick the box).
 
-Type a name in the box first, or leave it empty for "New page" / "<page> (copy)".
+Type a name in the box first, or leave it empty to get "New page" or "<page> (copy)".
 
-> Everything (copies, moves, new pages, position edits) is part of the [[Show in Progress]] until **💾 Save as new file…** writes it. Use ↺ Reload to discard, or reload the workspace from the Start screen.
+> Copies, moves, new pages and position edits are all part of the [[Show in Progress]] until **💾 Save as new file…** writes them. Use ↺ Reload to discard them, or reload the workspace from the Start screen.
 >
-> A widget ID that is used twice in the workspace can't be copied or moved safely. A yellow warning at the **top of the right panel** then lists the duplicates with a **🩹 Fix duplicate IDs** button: the first widget (in file order) keeps its ID, the others get new ones. Widget IDs are not referenced anywhere else in the file, so this is safe.
+> A widget ID that is used twice in the workspace can't be copied or moved safely. A yellow warning at the **top of the right panel** then lists the duplicates with a **🩹 Fix duplicate IDs** button. The first widget (in file order) keeps its ID and the others get new ones. Nothing else in the file refers to widget IDs, so the fix is safe.
 
 ## Alignment mask mode
 
-Toggle **Mask** and every widget is colour-coded by how far it deviates from its row/column neighbours (configurable minor/major thresholds). Misaligned buttons light up instantly — switch back to **Normal** once the layout is clean.
+Toggle **Mask** and every widget is colour-coded by how far it strays from its row and column neighbours (the minor and major thresholds are configurable). Misaligned buttons light up at once. Switch back to **Normal** when the layout is clean.
+
+## Sharing and asking Claude
+
+- Your VC templates can be shared with other users through the [[Community Library]], together with VC styles (button size, gaps and fonts of a console) and your palettes and presets. You see every item before anything is installed. Installed templates appear in this editor.
+- When Claude is connected (see [[Connect Claude to Swiss Knife]]), it can edit the Virtual Console with the same operations you have here: copy, move, new page, copy page, fix duplicate IDs, create, delete, duplicate, wire, rename page, move page, delete page, label panel, auto arrange, screen, apply template and setlist CueList. It can also list the pages and their widgets. Each edit is a History step you can undo, and the result is saved as a new file.
 
 ---
 
 ## Example use cases
 
-**Taming a grown-organically VC.** Two years of "just add a button" left the console a jumble. Rubber-band a frame's buttons, ▦ Arrange into 4 columns with 8 px gaps sorted A–Z, fit-text the captions, Apply & Save. Minutes instead of an evening of pixel-dragging.
+**Taming a console that grew by accident.** Two years of "just add a button" left the console a jumble. Box-select a frame's buttons, use ▦ Arrange in grid with 4 columns and 8 px gaps sorted A to Z, fit the captions to their text and apply. It takes minutes instead of an evening of pixel-dragging.
 
-**Same-size song buttons.** Select all song buttons, click the intended reference first, = W and = H — a uniform bank for touch operation.
+**Same-size song buttons.** Select all the song buttons, click the reference button first, then use same width and same height. You get a uniform bank for touch operation.
 
-**Pre-show OCD pass.** Flip on Mask mode: anything orange/red is off-grid. Nudge, snap, re-check, save.
+**Pre-show tidy.** Switch on Mask mode. Anything orange or red is off-grid. Nudge, snap, check again and save.
 
-**Pub version of a festival show.** Duplicate the MASTER SHOW page, rename it, delete what the small rig doesn't need in QLC+, and move the looks you use most into one frame.
+**Pub version of a festival show.** Duplicate the MASTER SHOW page, rename it, delete what the small rig doesn't need, and move the looks you use most into one frame.
 
-**Sharing a bank of looks.** Select the *STATIC LOOKS* frame, copy it onto every band page — each band gets the same looks, with no key clashes.
+**Sharing a bank of looks.** Select the *STATIC LOOKS* frame and copy it onto every band page. Each band gets the same looks, and no keys clash.
 
-**Touchscreen conversion.** Moving from mouse to a 15″ touchscreen? Bulk-select each frame, scale W/H up in the properties panel, re-distribute, and export as a separate touch layout file — the original mouse layout stays untouched.
+**Touchscreen conversion.** Moving from a mouse to a 15″ touchscreen? Select each frame in bulk, scale W/H up in the properties panel, distribute again, and export the result as a separate touch layout. The original mouse layout stays untouched.
 
 ---
 
 ## Notes
 
-- Widget rendering covers all standard VC widget types (buttons, sliders, frames, labels, cue lists, …); exotic layouts may render approximately.
-- Edits happen in memory until *Apply & Save QXW…* — use ↺ Reload to discard and re-read the loaded workspace.
+- Widget rendering covers all standard VC widget types (buttons, sliders, frames, labels, cue lists and so on). Exotic layouts may render approximately.
+- Edits happen in memory until you save them with **💾 Save as new file…**. Use ↺ Reload to discard them and re-read the loaded workspace.

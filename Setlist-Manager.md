@@ -1,75 +1,79 @@
 # 🎵 Setlist Manager
 
-Build a complete show cue list from a plain-text setlist and map each song to a QLC+ function — without touching any XML by hand. The **multi-slot architecture** gives every QLC+ CueList in your workspace its own tab, so an entire multi-set show is managed in one session.
+Build a complete show cue list from a plain-text setlist and map each song to a QLC+ function, without touching any XML by hand. The **multi-slot design** gives every QLC+ CueList in your workspace its own tab, so you can manage an entire multi-set show in one session.
 
 ---
 
 ## Layout
 
-Three-column, FileBot-style view:
+The view has three columns, in the style of FileBot:
 
 | Column | Contents |
 |---|---|
 | **Slots** | One tab per CueList/Chaser pair detected in the workspace, plus `+ Add Slot` / `× Remove Slot` |
-| **Songs** | Your setlist — editable rows with per-song timing |
+| **Songs** | Your setlist, as editable rows with per-song timing |
 | **Function pool** | Every function parsed from the workspace, with usage counts and descriptions |
+
+The function pool sits in a drawer on the right. On wide windows (1500 px and up) it docks beside the slots, and on narrower ones it opens as an overlay. The pool button (and ✕ in the drawer's header) opens and closes it, and Swiss Knife remembers your choice.
 
 ---
 
 ## Workflow
 
 ### 1. Load your workspace
-Open a `.qxw` (📂 Open… in the header, the Start screen, or drag & drop). Every CueList found gets its own slot tab, auto-linked by position, with the VC CueList caption shown for orientation.
+Open a `.qxw` with 📂 Open… in the header, from the Start screen, or by drag and drop. Every CueList found gets its own slot tab, linked automatically by position, and the VC CueList caption is shown for orientation.
 
 ### 2. Build your setlist
-- Type song names directly into the song table, or
-- **Paste a plain-text setlist** — one song per line, or
-- **Load Slot File** to restore a previously saved per-slot `.txt` (see *Per-slot files* below).
+- Type song names directly into the song table.
+- **Paste a plain-text setlist**, one song per line.
+- Use **Load Slot File** to restore a per-slot `.txt` you saved earlier (see *Per-slot files* below).
 
-Reorder with the ▲/▼ buttons; add or remove rows as needed.
+Reorder rows with the ▲/▼ buttons, and add or remove rows as you need.
 
 ### 3. Assign functions
 For each song, pick the matching QLC+ function from the pool:
 
-- **Auto-match** — the four-stage fuzzy matcher (exact → substring → token → fuzzy) maps all unassigned songs in one click. It always prefers base functions over existing clones when both are present.
-- **Manual** — select a song, click a pool function (or press ◀ Assign).
-- **Bulk assignment** — `Ctrl+click` (⌘+click on macOS) toggles songs in a multi-selection; `Shift+click` range-selects. Clicking a pool function assigns it to **all selected songs at once**; ✕ Clear Song clears them all.
+- **Auto-match** runs a four-stage fuzzy matcher (exact, substring, token, fuzzy) and maps all unassigned songs in one click. When both exist, it prefers base functions over existing clones.
+- **Manual**: select a song, then click a pool function (or press ◀ Assign).
+- **Bulk assignment**: `Ctrl+click` (⌘+click on macOS) toggles songs in a multi-selection, and `Shift+click` selects a range. Clicking a pool function then assigns it to **all selected songs at once**, and ✕ Clear Song clears them all.
 
-Each assigned song shows a dedicated **origin line** with the function ID, its **VC button caption** (blue monospace), and its dictionary description (italic grey), so you always know exactly what will fire. Songs assigned to a generated clone additionally show `↑ [ID] Parent Name` — the base function the clone came from.
+Each assigned song shows an **origin line** with the function ID, its **VC button caption** (blue monospace) and its dictionary description (italic grey), so you can see what will fire. A song assigned to a generated clone also shows `↑ [ID] Parent Name`, the base function the clone came from.
 
-**Notes in the cue list.** When the setlist is built, each cue gets a note naming the **original** function — not the copy the cue plays — and its button, e.g. `↪ [2328] Song 22 — buttons: CS · Soft Yellow, FD · Candle Loop`. QLC+ keeps step notes in the show and shows them in the cue list, so they survive a relaunch. A note you typed yourself in QLC+ is kept (Swiss Knife's notes start with `↪`). When QLC+ re-saves a show it forgets Swiss Knife's own copy marker; the Setlist reads the reference back from the note.
+**Notes in the cue list.** When Swiss Knife builds the setlist, each cue gets a note that names the **original** function (the one you assigned, and not the copy the cue plays) and its button, for example `↪ [2328] Song 22 — buttons: CS · Soft Yellow, FD · Candle Loop`. QLC+ keeps step notes in the show and displays them in the cue list, so they survive a relaunch. A note you typed yourself in QLC+ is kept; Swiss Knife's own notes start with `↪`. When QLC+ re-saves a show it forgets Swiss Knife's copy marker, and the Setlist reads the reference back from the note.
 
-**Older shows get the notes too** (*new in 2.2*). When you open a show whose setlist cues have no note — made before 2.0.1, or by hand in QLC+ — Swiss Knife adds the reference to each of them, and says so in the status bar. It is one step of the [[Show in Progress|History]]: ↶ undoes it, 💾 *Save as new file…* keeps it. A note already there (yours or Swiss Knife's) is never touched. The original is found through Swiss Knife's copy marker, from the name of an old-style copy (*Song (Setlist)*), or — for a copy whose marker QLC+ dropped — as the one function with the same content that a button plays; otherwise the note names the function the cue plays. To do it again by hand: *Actions › Workspace › ↪ Add references to the cue notes*.
+**Older shows get the notes too.** Say you open a show whose setlist cues have no note, because it was made before 2.0.1 or by hand in QLC+. Swiss Knife then adds the reference to each cue and tells you in the status bar. This is one step of the [[Show in Progress|History]]: ↶ undoes it, and 💾 *Save as new file…* keeps it. A note that is already there, yours or Swiss Knife's, is never touched. Swiss Knife finds the original through its copy marker, or from the name of an old-style copy (*Song (Setlist)*), or, for a copy whose marker QLC+ dropped, as the one function with the same content that a button plays. If none of these works, the note names the function the cue plays. To do it again by hand, use *Actions › Workspace › ↪ Add references to the cue notes*.
 
-> Typing a note in QLC+ 5: double-click the Note cell, type, and press **Enter** — clicking elsewhere or switching view drops the text. QLC+ doesn't mark the show as changed for a note, so **save it yourself** (⌘S / Ctrl+S).
+> To type a note in QLC+ 5, double-click the Note cell, type, and press **Enter**. Clicking elsewhere or switching view drops the text. QLC+ doesn't mark the show as changed for a note, so **save it yourself** (⌘S / Ctrl+S).
 
-No cue list in the show yet (e.g. a Quick Start show)? The slot list says so and offers **▶ ＋ Add a setlist CueList**: a CueList on the first Virtual Console page, playing a new, empty chaser *Setlist* — its slot appears at once. To choose the page or the place, use the [[VC Visual Editor]] (*＋ Add & wire* › **▶ Setlist cue list**, at the top).
+If the show has no cue list yet (a Quick Start show, for example), the slot list says so and offers **▶ ＋ Add a setlist CueList**. That adds a CueList to the first Virtual Console page, playing a new, empty chaser called *Setlist*, and its slot appears at once. To choose the page or the position yourself, use the [[VC Visual Editor]] (*＋ Add & wire* › **▶ Setlist cue list**, at the top).
 
-A song with **no function assigned** can't become a cue: on Apply the Setlist says which songs it left out, and the show report lists them.
+A song with **no function assigned** can't become a cue. On Apply, the Setlist tells you which songs it left out, and the show report lists them.
 
-A song whose function **lights nothing** — an empty scene, or a chaser / collection with no steps — gets an **orange dot** and a warning: the stage would go dark on that song. Assign another function, or give it a look in the [[Look Builder]]. The [[Workspace Doctor]] reports the same as **D018** on the cue list.
+A song whose function **lights nothing** gets an **orange dot** and a warning, because the stage would go dark on that song. This happens with an empty scene, or with a chaser or collection that has no steps. Assign another function, or give the song a look in the [[Look Builder]]. The [[Workspace Doctor]] reports the same case as **D018** on the cue list.
 
-### Import and tablet *(new in 2.6)*
-- **📋 Import / paste…** (Setlist TXT group): paste, **From the clipboard**, or choose a .txt / .csv / .tsv. Numbering (*1.*, *2)*, *03 -*, bullets) is dropped; `--- Set 2 ---`, *Encore*, *Set 2* on a line of its own start a new set — a song such as *Set Fire to the Rain* stays a song; a CSV with a header row may have the columns *Song / Title, Set, Fade in, Hold, Fade out* (seconds or m:ss). You see the songs (and the sets found) first, then import into this slot, replacing or after its songs.
-- **📱 Tablet page…**: one `.html` file with every setlist — big type, tap a song to tick it off (remembered on the tablet), set tabs, A− / A+, light / dark, optionally with the QLC+ function names. No app, no network: send it by AirDrop, mail or a cloud drive and open it in the tablet's browser.
+### Import and tablet
+- **📋 Import / paste…** (in the Setlist TXT group) takes a paste, **From the clipboard**, or a .txt / .csv / .tsv file. Numbering (*1.*, *2)*, *03 -*, bullets) is dropped. A line of its own such as `--- Set 2 ---`, *Encore* or *Set 2* starts a new set, while a song like *Set Fire to the Rain* stays a song. A CSV with a header row may have the columns *Song / Title, Set, Fade in, Hold, Fade out* (in seconds or m:ss). You see the songs and the sets found first, then import them into this slot, replacing its songs or adding after them.
+- **📱 Tablet page…** writes one `.html` file with every setlist. It has big type, a tap on a song ticks it off (the tablet remembers it), set tabs, A− / A+ buttons, light and dark themes, and optionally the QLC+ function names. It needs no app and no network: send it by AirDrop, mail or a cloud drive and open it in the tablet's browser.
 
 ### 4. Set timing (optional)
-Per-song **Fade In**, **Hold**, and **Fade Out** times, written into the generated Chaser steps. `Hold = 0` is treated as QLC+'s "infinite / defer to Common speed" sentinel, so cues wait for your Go. When multiple songs are selected, the timing panel shows "— N songs selected —" and disables.
+Each song has its own **Fade In**, **Hold** and **Fade Out** times, which are written into the generated Chaser steps. `Hold = 0` is QLC+'s "infinite / defer to Common speed" value, so the cue waits for your Go. When you select several songs, the timing panel reads `— N songs selected —` and is disabled.
 
 ### 5. Save Songs
-💾 **Save Songs** stores assignments and timing on the server — required before generating. Switching slots **auto-saves silently**, so nothing is lost when you navigate.
+💾 **Save Songs** stores assignments and timing on the server, and you need it before generating. Switching slots **auto-saves silently**, so nothing is lost when you move around.
 
 ### 6. ✓ Apply to the show
-**✓ Apply to the show** (was *Generate QXW*) builds the chasers in the [[Show in Progress]]; *Export a copy…* saves a separate file. It processes **every slot that has at least one assignment** and builds the cloned Chaser sequences — one click for the whole show. Slots with songs but no assignments are skipped, never wiped. **💾 Save as new file…** in the header then writes the show; your original file is untouched.
+**✓ Apply to the show** (earlier called *Generate QXW*) builds the chasers in the [[Show in Progress]]. *Export a copy…* saves a separate file instead. Apply processes **every slot that has at least one assignment** and builds the cloned Chaser sequences, so one click covers the whole show. Slots that have songs but no assignments are skipped and never wiped. **💾 Save as new file…** in the header then writes the show, and your original file stays untouched.
 
-Clones are tagged internally with a `SwissKnifeClone` XML attribute instead of a name suffix, so QLC+'s Show Manager displays **clean song names**. QLC+ ignores the attribute — playback is unaffected. Clone-of-clone chains are prevented: regenerating always traces back to the ultimate original.
+Clones are tagged internally with a `SwissKnifeClone` XML attribute and not with a name suffix, so QLC+'s Show Manager displays **clean song names**. QLC+ ignores the attribute, so playback is unaffected. Clone-of-clone chains cannot form, because regenerating always traces back to the ultimate original.
 
 ### 7. Export
-- **Export PDF** — a formatted per-slot setlist document (song names, functions, timing) with paper/font-size selector. Print it and tape it to the desk. Cue names show the **original function name**, not the cloned ID — so your PDFs read "Warm Wash" instead of "Warm Wash (Setlist)".
-- **Multi PDF** — tick the checkboxes next to each slot in the slot list, then click **📄 Multi PDF** to combine multiple setlists into a single PDF document. Useful for printing an entire multi-set show in one go.
-- **Export XML text summary** — the raw chaser block as text, for pasting or inspection.
+- **Export PDF** makes a formatted per-slot setlist document (song names, functions, timing) with a paper and font-size selector. Print it and tape it to the desk. Cue names show the **original function name** and not the cloned ID, so the PDF reads "Warm Wash" instead of "Warm Wash (Setlist)".
+- **Multi PDF**: tick the checkboxes next to each slot in the slot list, then click **📄 Multi PDF** to combine several setlists into one PDF. This is handy for printing an entire multi-set show in one go.
+- **Export XML text summary** gives the raw chaser block as text, for pasting or inspection.
 
-Export filenames are derived from the workspace name and setlist/cuelist name (e.g. `Festival_14fix_v39_Set1.pdf`). The show name and event date (set in Show Paperwork) appear in the PDF header (see [[Sessions and Files]]).
+Export filenames come from the workspace name and the setlist or cuelist name (for example `Festival_14fix_v39_Set1.pdf`). The show name and event date, set in Show Paperwork, appear in the PDF header (see [[Sessions and Files]]).
+
+If you have connected Claude to Swiss Knife, Claude can also work with your setlists through the same connection. See [[Connect Claude to Swiss Knife]].
 
 ---
 
@@ -77,34 +81,34 @@ Export filenames are derived from the workspace name and setlist/cuelist name (e
 
 | Marker | Meaning |
 |---|---|
-| ★N | Function is assigned to N songs |
-| ✦ (orange) | Function is a Swiss Knife-generated clone |
+| ★N | The function is assigned to N songs |
+| ✦ (orange) | The function is a Swiss Knife-generated clone |
 | Used / Unused filter | Show only assigned or only free functions |
-| ↺ refresh | Re-fetch functions with the latest descriptions from the [[Dictionary Manager]] |
+| ↺ refresh | Re-fetch the functions with the latest descriptions from the [[Dictionary Manager]] |
 
-Descriptions entered in the Dictionary appear inline in the pool — the main place they help, since they identify which of five similarly named scenes is the right one.
+Descriptions entered in the Dictionary appear inline in the pool. They help most here, because they tell you which of five similarly named scenes is the right one.
 
 ---
 
 ## Cleaning up clones
 
-Two buttons deal with generated clones — they differ in **scope** and in **what they touch**:
+Two buttons deal with generated clones. They differ in **scope** and in **what they touch**:
 
 | | 🧹 Purge Clones | 🗑 Delete Clones from WS |
 |---|---|---|
 | Scope | Active slot only | Whole workspace, all slots |
 | Touches | Song **assignments** only | Clone **function definitions** in the XML |
-| Clone functions | Stay in the workspace | Deleted (incl. legacy unmarked leftovers from pre-v1.1.2 versions) |
-| Affected songs | Unassigned — Re-Match or assign manually | Re-pointed to the surviving original function; unassigned only if none exists |
+| Clone functions | Stay in the workspace | Deleted (including legacy unmarked leftovers from versions before 1.1.2) |
+| Affected songs | Unassigned, so Re-Match or assign by hand | Re-pointed to the surviving original function; unassigned only if none exists |
 | Typical use | "My matches in this slot are wrong, start over" | "Strip all clone bloat from previous generations" |
 
-- 🧹 **Purge Clones** — unassigns the songs in the active slot that are linked to a generated clone, clearing the slate for fresh matching. Nothing is deleted from the workspace.
-- 🗑 **Delete Clones from WS** — removes every generated clone function from the in-memory workspace: clones marked with the `SwissKnifeClone` attribute, legacy `(Setlist)`-suffixed ones, and unmarked structural duplicates left by older versions. Songs assigned to a removed clone are automatically re-pointed to their original function, so assignments (and their VC button display) survive the cleanup.
+- 🧹 **Purge Clones** unassigns the songs in the active slot that are linked to a generated clone, so you can match them afresh. Nothing is deleted from the workspace.
+- 🗑 **Delete Clones from WS** removes every generated clone function from the in-memory workspace. That covers clones marked with the `SwissKnifeClone` attribute, legacy `(Setlist)`-suffixed ones, and unmarked structural duplicates left by older versions. Songs assigned to a removed clone are re-pointed to their original function, so assignments and their VC button display survive the cleanup.
 
-**To get a clean showfile:** click 🗑 **Delete Clones from WS**, then **✓ Apply to the show** and **💾 Save as new file…**. Applying additionally runs an integrity pass that strips empty or dangling chaser steps and empty leftover `(Auto)` chasers, so the saved file contains no residue from previous iterations.
+**To get a clean showfile**, click 🗑 **Delete Clones from WS**, then **✓ Apply to the show** and **💾 Save as new file…**. Applying also runs an integrity pass that strips empty or dangling chaser steps and empty leftover `(Auto)` chasers, so the saved file holds no residue from earlier iterations.
 
-- ✎ **Rename to CueList** — renames the underlying Chaser in the XML to match its CueList caption, keeping the show file tidy.
-- **Unassign All** — clears every assignment in the active slot (with confirmation).
+- ✎ **Rename to CueList** renames the underlying Chaser in the XML to match its CueList caption, which keeps the show file tidy.
+- **Unassign All** clears every assignment in the active slot (after a confirmation).
 
 ---
 
@@ -116,21 +120,16 @@ Each slot tracks its own `.txt` file path. **Save Slot File** writes the full st
 Song title|qxw_id|qxw_name|fade_in|hold|fade_out
 ```
 
-**Load Slot File** restores it — assignments, re-match data, and timing all survive a server restart. Session files (`.qsk`) remember the per-slot paths and reload everything automatically (see [[Sessions and Files]]).
+**Load Slot File** restores it. Assignments, re-match data and timing all survive a server restart. Session files (`.qsk`) remember the per-slot paths and reload everything automatically (see [[Sessions and Files]]).
 
 ---
 
 ## Example use cases
 
-**Weekly cover-band gig.** Your master workspace has one polished function per song. Each week: paste the new setlist, hit Auto-match (most titles match instantly), fix the two or three odd ones by hand, ✓ Apply to the show, 💾 Save as new file…, and load the output file on the gig laptop. Ten minutes, no XML.
+**Weekly cover-band gig.** Your master workspace has one polished function per song. Each week you paste the new setlist, hit Auto-match (most titles match instantly), fix the two or three odd ones by hand, press ✓ Apply to the show, press 💾 Save as new file…, and load the output file on the gig laptop. It takes ten minutes and no XML.
 
-**Three-set wedding show.** The workspace has three CueLists (Set 1 / Set 2 / Dance). Each gets its own slot tab. Paste each set's songs into its slot, assign, then a single ✓ Apply to the show writes all three cue lists into the show.
+**Three-set wedding show.** The workspace has three CueLists (Set 1 / Set 2 / Dance), and each gets its own slot tab. Paste each set's songs into its slot and assign them. A single ✓ Apply to the show then writes all three cue lists into the show.
 
-**Re-matching an updated setlist.** The band swaps two songs the day before. Load your saved `.qsk` session, edit the two rows, re-run Auto-match (it finds the existing clones and shows their `↑ parent` origin), regenerate. Because the generator traces clones to their originals, repeated regeneration never stacks clones.
+**Re-matching an updated setlist.** The band swaps two songs the day before. Load your saved `.qsk` session, edit the two rows, run Auto-match again (it finds the existing clones and shows their `↑ parent` origin), and regenerate. The generator traces clones to their originals, so repeated regeneration never stacks clones.
 
-**Generic filler cues.** Assign the same "Warm wash" function to all five in-between talking moments at once: Ctrl+click the five rows, click the function — done.
-
-
-## The function list drawer *(new in 2.3)*
-
-The QLC+ functions list sits in a drawer on the right: docked beside the slots on wide windows (1500 px and up), an overlay on narrower ones. The pool button (and ✕ in its header) opens and closes it; the choice is remembered.
+**Generic filler cues.** To give all five in-between talking moments the same "Warm wash" function, Ctrl+click the five rows and click the function.

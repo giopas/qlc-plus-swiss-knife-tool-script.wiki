@@ -1,12 +1,12 @@
 # 💡 Brightness
 
-Adjust the **relative brightness of any fixture type across an entire show file** without rebuilding anything. Drag a slider per fixture model, preview how many values change, and export a new adjusted QXW. Only the **Master Dimmer channel** is touched — colour channel values are never modified, so your looks keep their colour balance.
+Adjust the **relative brightness of any fixture type across a whole show file** without rebuilding anything. Drag a slider per fixture model, preview how many values change, and export a new adjusted QXW. The tool touches only the **Master Dimmer channel**. Colour channel values are never modified, so your looks keep their colour balance.
 
 ---
 
 ## How it works
 
-Every fixture in the workspace is grouped by **model and mode**. For each group you set a scale factor applied to the dimmer channel value in **every Scene** of the show:
+The tool groups every fixture in the workspace by **model and mode**. For each group you set a scale factor, which is applied to the dimmer channel value in **every Scene** of the show:
 
 | Scale | Effect |
 |---|---|
@@ -15,7 +15,7 @@ Every fixture in the workspace is grouped by **model and mode**. For each group 
 | 150% | Values × 1.5 (clamped to 255) |
 | 200% | Maximum boost (clamped to 255) |
 
-**✓ Apply to the show** scales the scenes of the [[Show in Progress]]; **Export a copy…** saves a separate file. The original workspace is never modified.
+**✓ Apply to the show** scales the scenes of the [[Show in Progress]], and **Export a copy…** saves a separate file. The original workspace is never modified.
 
 ---
 
@@ -25,39 +25,39 @@ Every fixture in the workspace is grouped by **model and mode**. For each group 
 Fixture groups appear automatically, one row per model/mode.
 
 ### 2. Check the dimmer channel
-The Master Dimmer offset is detected automatically by parsing the fixture's **QXF definition** from standard QLC+ install paths (macOS app bundle, Linux system install, user fixture directories). If a QXF can't be found you can:
+The tool finds the Master Dimmer offset by parsing the fixture's **QXF definition** from the standard QLC+ install paths (macOS app bundle, Linux system install, user fixture directories). If it can't find a QXF, you can:
 
-- type the dimmer channel offset manually,
+- type the dimmer channel offset by hand,
 - upload the `.qxf` file directly, or
 - fetch the definition from the **QLC+ GitHub repository**.
 
 Per-fixture QXF overrides are remembered in session files (`.qsk`).
 
 ### 3. Read the baseline indicators
-Each group shows a coloured **⟂ X%** pill: the actual peak dimmer value currently stored in the workspace's scenes (green = full power, red = heavily dimmed). With several groups, a **−X%** offset marks groups that are already dimmed relative to the brightest one — so you can see at a glance whether a previous scaling session left the rig unbalanced, even though all sliders start at 100%.
+Each group shows a coloured **⟂ X%** pill: the actual peak dimmer value now stored in the workspace's scenes (green = full power, red = heavily dimmed). With several groups, a **−X%** offset marks groups that are already dimmed relative to the brightest one. That tells you at a glance whether an earlier scaling session left the rig unbalanced, even though all sliders start at 100%.
 
 ### 4. Set the sliders
-Drag per-group sliders (0–200%). **Linked-group mode** (default) moves all fixtures of the same model/mode together; untick "Link group" for per-fixture control.
+Drag the per-group sliders (0 to 200%). **Linked-group mode** (the default) moves all fixtures of the same model and mode together. Untick "Link group" to control each fixture separately.
 
 ### 5. Preview and export
-A live counter shows **how many scenes and channel values will change** before you commit. **✓ Apply to the show** scales the scenes of the show in progress; *Export a copy…* writes a separate file via a Save dialog. The *How it works* line under the toolbar opens the short help.
+A live counter shows **how many scenes and channel values will change** before you commit, and the footer next to the button sums it up. **✓ Apply to the show** scales the scenes of the show in progress, and *Export a copy…* writes a separate file through a Save dialog. The *How it works* line under the toolbar opens a short help.
 
 ---
 
 ## Example use cases
 
-**Venue swap, no re-programming.** Your show was built for a big club; tonight's bar is tiny and the four PAR washes are blinding. Load the file, drop the PAR group to 60%, export `show_bar_edition.qxw`. Two hundred scenes adjusted in one export; original file intact for the next club date.
+**Venue swap, no re-programming.** Your show was built for a big club, and tonight's bar is tiny and the four PAR washes are blinding. Load the file, drop the PAR group to 60% and export `show_bar_edition.qxw`. Two hundred scenes are adjusted in one export, and the original file stays intact for the next club date.
 
 **Replacing fixtures with brighter ones.** You swapped 100 W LED spots for 200 W ones. Instead of touching every scene, scale that model to 50% and everything sits back at its intended level.
 
-**Fixing an unbalanced rig.** The ⟂ pills show your front wash at ⟂ 100% but the back truss at ⟂ 55% / −45% — leftovers from an earlier session. Boost the back group to ~180% to bring it back level.
+**Fixing an unbalanced rig.** The ⟂ pills show your front wash at ⟂ 100% but the back truss at ⟂ 55% / −45%, leftovers from an earlier session. Boost the back group to about 180% to bring it level.
 
-**House-light-safe rehearsal file.** Export a 30%-everything version for programming rehearsals in a small room, keeping the 100% master for the show.
+**Rehearsal file for a small room.** Export a version with everything at 30% for programming rehearsals, and keep the 100% master for the show.
 
 ---
 
 ## Notes
 
-- Scaling is value-based, clamped to the DMX range (0–255); repeated exports from the *same source file* are deterministic.
-- Fixtures whose definitions have no dimmer channel (e.g. relays) are listed but can't be scaled until an offset is provided.
-- Always scale from your master file rather than re-scaling an already scaled output, to avoid compounding rounding.
+- Scaling works on values and is clamped to the DMX range (0 to 255). Repeated exports from the *same source file* give the same result.
+- Fixtures whose definitions have no dimmer channel (relays, for example) are listed but can't be scaled until you give an offset.
+- Always scale from your master file rather than re-scaling an output that is already scaled, so rounding doesn't compound.

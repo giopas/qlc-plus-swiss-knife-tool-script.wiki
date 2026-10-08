@@ -1,16 +1,16 @@
 # Workspace Doctor
 
-A health check for QLC+ workspaces (`.qxw`). It never changes your file: fixes go into the [[Show in Progress]], which you save as a new file.
+A health check for QLC+ workspaces (`.qxw`). It never changes your file. Fixes go into the [[Show in Progress]], which you then save as a new file.
 
-## The Workspace Doctor tab *(v1.5)*
+## The Workspace Doctor tab
 
-1. Open your show (📂 Open…), go to **Workspace Doctor** (side menu → 5 · Check & fix, or click the Doctor pill in the header). It checks the show in progress at once; **🔍 Check** runs it again.
-2. Findings are grouped by check (errors red, warnings orange; tick **Show info** for the info ones). Each group says what its fix does — or *no automatic fix*.
-3. Tick what to fix, per finding or per group. **✓ Recommended** ticks every fix that doesn't delete functions (the default); **✓ All** adds removals of empty, unnamed-unused and unused functions (D004, D015, D016).
-4. **✓ Fix selected in the show** — the fixes become a step of the [[Show in Progress]]; the Doctor in the header follows. *Export a fixed copy…* saves only a copy instead: choose where to save (default `<name>_v<N+1>.qxw`); the **fix report** `<name>_v<N+1>_fix_report.txt` is saved next to it: every change, what could not be fixed, what is still open. The open workspace is unchanged — open the new file to continue.
+1. Open your show (📂 Open…) and go to **Workspace Doctor** (side menu → 5 · Check & fix, or click the Doctor pill in the header). It checks the show in progress at once, and **🔍 Check** runs it again. The pill is red, amber or green.
+2. Findings are grouped by check (errors red, warnings orange; tick **Show info** for the info ones). Each group says what its fix does, or says *no automatic fix*.
+3. Tick what to fix, per finding or per group. **✓ Recommended** ticks every fix that doesn't delete functions (this is the default). **✓ All** also ticks the removals of empty, unnamed-unused and unused functions (D004, D015, D016). Next to the button, a footer line says what Apply will do, for example *D005 × 801 · D017 × 1*.
+4. **✓ Fix selected in the show** turns the fixes into a step of the [[Show in Progress]], and the Doctor in the header follows. *Export a fixed copy…* saves only a copy instead. You choose where to save (default `<name>_v<N+1>.qxw`), and the **fix report** `<name>_v<N+1>_fix_report.txt` goes next to it, listing every change, what could not be fixed and what is still open. The open workspace stays unchanged, so open the new file to continue.
 
 **Where it runs**
-- **Before every export** of [[Quick Start]] and [[Function Porter]]: errors stop the export (nothing is written), warnings are listed in the result and the port report. The Porter only blocks on errors the target didn't already have.
+- **Before every export** of [[Quick Start]] and [[Function Porter]]. Errors stop the export (nothing is written), and warnings are listed in the result and the port report. The Porter only blocks on errors the target didn't already have.
 - In the [[Show Book]] as the optional *Doctor summary* section.
 - From the command line, on any file:
 
@@ -33,13 +33,13 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D001 | error | File is not a valid QLC+ workspace: no XML declaration, no `<!DOCTYPE Workspace>`, not well-formed, wrong root |
 | D002 | error | Duplicate fixture / fixture-group / function / VC-widget ID (widgets across all pages) |
 | D003 | error | Dangling reference: step/bound scene/show/script → missing function; scene → missing fixture; RGB Matrix → missing group; button/slider → missing function; CueList with no chaser or a non-chaser |
-| D004 | warning | Empty scene, degenerate chaser (0–1 steps), empty collection |
+| D004 | warning | Empty scene, degenerate chaser (0 or 1 steps), empty collection |
 | D005 | warning | Scene sets some but not all channels of a fixture (LTP bleed) |
 | D006 | warning | Strobe (Shutter) or internal-program (Effect) channel at a non-neutral value in a scene that is not intentional FX |
 | D007 | warning | Same scene on a VC button and in a chaser step (latch conflict) |
 | D008 | warning | No PANIC RESET function, or it is not on a VC button (a VC button with the action *Stop All* or *Blackout* counts as a panic button) |
 | D009 | warning | DMX address overlap |
-| D010 | info | The only page with a CueList (the setlist) is not page 1 — QLC+ opens on page 1 |
+| D010 | info | The only page with a CueList (the setlist) is not page 1 (QLC+ opens on page 1) |
 | D011 | warning | Widget sticks out of its page or frame by more than 8 px (partly hidden) |
 | D012 | warning | VC input bindings on a universe whose input device is not patched (saved as None) |
 | D013 | warning | Chaser steps that last 0 ms (Common duration 0 and no fade-in, or per-step hold and fade-in 0) |
@@ -47,23 +47,23 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D015 | info | Unnamed function (`[NNN] Scene - Unassigned`) |
 | D016 | warning | Function not used by any function or VC widget (a script that only *stops* it doesn't count) |
 | D017 | warning | PANIC RESET is a plain Scene: a scene at 0 can't darken looks that are still running (dimmer/colour are HTP) |
-| D018 | warning | A song in the setlist lights nothing (an empty scene, or a chaser / collection with no steps): the stage goes dark on that cue. Not fixed automatically — give the song a look in the Look Builder or the Setlist |
-| I001 | info | Button with no function (label use) — StopAll/Blackout buttons excluded |
+| D018 | warning | A song in the setlist lights nothing (an empty scene, or a chaser / collection with no steps): the stage goes dark on that cue. Not fixed automatically: give the song a look in the Look Builder or the Setlist |
+| I001 | info | Button with no function (label use); StopAll/Blackout buttons are excluded |
 | I002 | info | VC pages in order |
-| I003 | info | No fixture definition loaded — channel checks skipped |
+| I003 | info | No fixture definition loaded, so channel checks are skipped |
 
 **Intentional FX (D006).** A scene is FX when its own name or the name of any function that contains it (transitively) matches *strob, flash, `*`, punk, macro, program, audio, fx*, or when its ID (or a container's) is allow-listed. A value is neutral when it falls in a capability labelled *No function / No flash / Open / Off / DMX mode* or with preset `ShutterOpen`; without capabilities only 0 is neutral.
 
 Findings are deterministic: checks run in ID order, items in document order.
 
 
-## Fixes (v1.5)
+## Fixes
 
 | ID | Fix | Ticked by default |
 |---|---|---|
 | D002 | Duplicate function IDs: later copies get `max + 1` (references keep pointing at the first). Duplicate VC widget IDs: renumbered. Duplicate fixture/group IDs: not fixed. | yes |
 | D003 | Remove the broken reference: chaser/collection steps, show items, script commands → missing function; scene values, EFX entries, slider channels for missing fixtures; a button → missing function becomes caption-only. Not fixed: CueList without chaser, RGB matrix → missing group, missing bound scene. | yes |
-| D004 | Remove empty scenes/collections with every step, script command and button that used them. Degenerate chasers: not fixed. | no (removes) |
+| D004 | Remove empty scenes/collections with every step, script command and button that used them. Degenerate chasers: see *Fixes with a choice* below. | no (removes) |
 | D005 | Add the missing channels at the fixture's neutral value (0 without a definition). | yes |
 | D006 | Set the strobe/program channel to its neutral value. | yes |
 | D007 | Give the chaser its own copy of the scene (`<name> (chaser)`); the button keeps the original. | yes |
@@ -74,10 +74,10 @@ Findings are deterministic: checks run in ID order, items in document order.
 | D016 | Remove the unused function. | no (removes) |
 | D017 | Wrap the scene in a *PANIC RESET* script with the scene's name: stop every function, start the scene (renamed `… (state)`), stop itself; the scene's buttons now run the script. | yes |
 
-Fixes run in code order, items in document order; new IDs are `max + 1` — the same input and selection give the same file. The report lists every change, what was selected but could not be fixed, and what is still open after the fix. Removals can make other functions unused: run the Doctor again on the result.
+Fixes run in code order, items in document order; new IDs are `max + 1`, so the same input and selection give the same file. The report lists every change, what was selected but could not be fixed, and what is still open after the fix. Removals can make other functions unused: run the Doctor again on the result.
 
 
-## Fixes with a choice *(new in 2.4)*
+## Fixes with a choice
 
 Some fixes can be done more than one way. Open the group (D003, D004, D013, D015) and pick above the findings:
 
@@ -88,4 +88,17 @@ Some fixes can be done more than one way. Open the group (D003, D004, D013, D015
 | D013 | 0 ms chaser steps: a duration in **ms** (default 500) or a tempo in **BPM** (one beat per step) |
 | D015 | unnamed function: **remove** when unused (default) or **name it** from the button that starts it, else *Parent chaser - step N* |
 
-D013 is not ticked by "Recommended" (it changes how a show plays). Command line: `--fix --codes D013 --timing 120bpm`, `--d004 merge|remove`, `--d003 rewire`, `--d015 rename`.
+
+D013 is not ticked by "Recommended", because it changes how a show plays. Each choice is opt-in, the result goes into a new file, and the report lists it. Command line: `--fix --codes D013 --timing 120bpm`, `--d004 merge|remove`, `--d003 rewire`, `--d015 rename`.
+
+## QLC+ 5.3 script commands
+
+QLC+ 5.3.0 rewrites script commands when it saves a workspace: `stopfunction:6` becomes `Engine.stopFunction(6);`, and `startfunction`, `stoponexit` and `wait` change the same way. The Doctor reads both forms, so it no longer reports a false *unreferenced function* (D016) for the PANIC RESET scene of a file saved by QLC+ 5.3.0. The fixes edit a script in its own style, and new scripts are still written in the old form, which QLC+ 5.2 and 5.3 both open.
+
+## Checked against a real QLC+
+
+The repository has a live check (`tools/qlc_check.py`) that opens the golden workspaces in a headless QLC+ 5.2.2, presses every button and checks the result. It runs in CI as an advisory job, and it watches one whole cycle of a look before calling a button dark.
+
+## Using it from Claude
+
+When Claude is connected to Swiss Knife (see [[Connect Claude to Swiss Knife]]), it can run the Doctor check and the Doctor fixes on a show. Every change is a History step you can undo, the Doctor refuses a result with new errors, and the fixed show is saved as a new file (`_v2`, `_v3`…). Claude receives names, counts and findings, never the raw XML.

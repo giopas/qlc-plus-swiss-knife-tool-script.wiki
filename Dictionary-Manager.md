@@ -1,6 +1,6 @@
 # 📖 Dictionary Manager
 
-Maintain an `ID → description` annotation file that gives human-readable labels to your QLC+ functions and Virtual Console widgets. The dictionary is shared live across all tabs in the session — descriptions typed here appear in the Setlist function pool, the Trigger Manager table, and the ID Browser.
+Maintain an `ID → description` annotation file that gives human-readable labels to your QLC+ functions and Virtual Console widgets. The session shares the dictionary live across all tabs, so a description you type here appears in the Setlist function pool, the Trigger Manager table and the ID Browser.
 
 ---
 
@@ -15,24 +15,24 @@ ID|Name|Type|Description
 101|Opening|Chaser|House-open loop before the show
 ```
 
-The dictionary is **never written into the `.qxw`** — it lives in its own `.txt`, so your workspace stays untouched, and you can keep one dictionary per show and load the right one per session.
+The dictionary is **never written into the `.qxw`**. It lives in its own `.txt`, so your workspace stays untouched. You can keep one dictionary per show and load the right one per session.
 
 ---
 
 ## Workflow
 
 ### Load a dictionary
-**Browse TXT** opens an existing dictionary file (the path is remembered for the session and stored in `.qsk` session files). Imported descriptions are synced to the server immediately, so every other tab sees them at once.
+**Browse TXT** opens an existing dictionary file. The session remembers the path and stores it in `.qsk` session files. Imported descriptions are synced to the server immediately, so every other tab sees them at once.
 
 ### Edit descriptions
-Click any row to edit its description inline. Changes are held in memory until you save.
+Click a row to edit its description inline. Changes stay in memory until you save.
 
 ### Save
-- **Save TXT** — writes all descriptions back to the loaded dictionary path.
-- **Download** — exports the full dictionary (every function, annotated or not) as a pipe-delimited `.txt` via a Save dialog.
+- **Save TXT** writes all descriptions back to the loaded dictionary path.
+- **Download** exports the full dictionary (every function, annotated or not) as a pipe-delimited `.txt` through a Save dialog.
 
 ### Browse functions and VC widgets
-The **Functions** and **VC Widgets** sub-tabs list every ID in the workspace. Click a row to pre-fill the description field and add or update its annotation.
+The **Functions** and **VC Widgets** sub-tabs list every ID in the workspace. Click a row to pre-fill the description field, then add or update its annotation.
 
 ---
 
@@ -40,11 +40,11 @@ The **Functions** and **VC Widgets** sub-tabs list every ID in the workspace. Cl
 
 | Filter | What it narrows to |
 |---|---|
-| Search box | Any text — name, description, or VC frame name |
+| Search box | Any text: name, description or VC frame name |
 | Function type | Scene, Chaser, Collection, EFX, … |
 | VC buttons only | Functions that are linked to a Virtual Console button |
 | VC button name | Text search **within the button caption column** only |
-| Frame dropdown | Functions whose buttons live inside a chosen VC frame — auto-populated from every frame in the workspace, nested ancestry included |
+| Frame dropdown | Functions whose buttons live inside a chosen VC frame. The list fills itself from every frame in the workspace, nested ancestry included |
 
 ---
 
@@ -54,10 +54,10 @@ With Swiss Knife connected (see [[Connect Claude to Swiss Knife]]), you can ask 
 
 ## Example use cases
 
-**Annotating a 200-function pool before setlist season.** Cryptic names like `S14 blue v2` mean nothing in six months. Spend one evening in the Functions sub-tab writing plain descriptions; from then on the Setlist pool shows them inline and auto-matching mistakes become obvious.
+**Annotating a 200-function pool before setlist season.** Cryptic names like `S14 blue v2` mean nothing in six months. Spend one evening in the Functions sub-tab writing plain descriptions. From then on the Setlist pool shows them inline, and auto-matching mistakes become easy to spot.
 
-**Documenting one VC section at a time.** Pick `Chorus FX` in the Frame dropdown and only the functions wired to buttons in that frame remain — annotate them as a batch, then move to the next frame.
+**Documenting one VC section at a time.** Pick `Chorus FX` in the Frame dropdown and only the functions wired to buttons in that frame remain. Annotate them as a batch, then move to the next frame.
 
-**Finding what a mystery button does.** Type the button caption in the VC button name filter, read the linked function and its description. Faster than clicking through QLC+'s VC edit mode.
+**Finding what a mystery button does.** Type the button caption in the VC button name filter and read the linked function and its description. This is faster than clicking through QLC+'s VC edit mode.
 
 **Per-show dictionaries.** `club_show.txt` and `theatre_show.txt` can annotate the same workspace differently. Save each with its own session (`.qsk`) and the right one loads automatically.
