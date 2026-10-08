@@ -78,7 +78,7 @@ This step is optional for the show itself, but it helps the paperwork and QLC+'s
 ![Setlist: 34 songs matched; Song 12 flagged as dark](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/tutorial/07-setlist.png)
 
 1. Click the cue list slot (*Setlist: Band A*).
-2. **📂 Load Slot File** takes tonight's `.txt`, and **🎯 Re-Match** matches every song to a function in the show (34 of 34 here).
+2. **📂 Load setlist…** takes tonight's `.txt`, and **🎯 Re-Match** matches every song to a function in the show (34 of 34 here).
 3. Check the list. A song that **lights nothing** has an orange dot and a warning (here *Song 12*). Assign another look to it, or give it one in the Look Builder.
 4. **✓ Apply to the show.** The cue list on *1. SETLIST* now plays tonight's songs, in order.
 

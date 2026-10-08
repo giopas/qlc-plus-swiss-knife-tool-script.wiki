@@ -14,7 +14,7 @@ The view has three columns, in the style of FileBot:
 | **Songs** | Your setlist, as editable rows with per-song timing |
 | **Function pool** | Every function parsed from the workspace, with usage counts and descriptions |
 
-The function pool sits in a drawer on the right. On wide windows (1500 px and up) it docks beside the slots, and on narrower ones it opens as an overlay. The pool button (and ✕ in the drawer's header) opens and closes it, and Swiss Knife remembers your choice.
+The function pool sits in a drawer on the right. On wide windows (1500 px and up) it docks beside the slots, and on narrower ones it opens as an overlay. The filled **Show QLC+ functions ▸** button in the Actions column opens it, and it then reads **Hide QLC+ functions ◂**; ✕ in the drawer's header closes it too. While the drawer is closed, a tab on the right edge also opens it, and the song list takes the free room. Swiss Knife remembers your choice.
 
 ---
 
@@ -26,7 +26,7 @@ Open a `.qxw` with 📂 Open… in the header, from the Start screen, or by drag
 ### 2. Build your setlist
 - Type song names directly into the song table.
 - **Paste a plain-text setlist**, one song per line.
-- Use **Load Slot File** to restore a per-slot `.txt` you saved earlier (see *Per-slot files* below).
+- Use **📂 Load setlist…** to open a setlist `.txt` you saved earlier (see *Setlist files* below).
 
 Reorder rows with the ▲/▼ buttons, and add or remove rows as you need.
 
@@ -39,9 +39,15 @@ For each song, pick the matching QLC+ function from the pool:
 
 Each assigned song shows an **origin line** with the function ID, its **VC button caption** (blue monospace) and its dictionary description (italic grey), so you can see what will fire. A song assigned to a generated clone also shows `↑ [ID] Parent Name`, the base function the clone came from.
 
-**Notes in the cue list.** When Swiss Knife builds the setlist, each cue gets a note that names the **original** function (the one you assigned, and not the copy the cue plays) and its button, for example `↪ [2328] Song 22 — buttons: CS · Soft Yellow, FD · Candle Loop`. QLC+ keeps step notes in the show and displays them in the cue list, so they survive a relaunch. A note you typed yourself in QLC+ is kept; Swiss Knife's own notes start with `↪`. When QLC+ re-saves a show it forgets Swiss Knife's copy marker, and the Setlist reads the reference back from the note.
+**Notes in the cue list.** When Swiss Knife builds the setlist, each cue gets a note that names the Virtual Console button that plays the same look, so the operator knows which button it is. The cue list already shows the cue's name, so the note does not repeat it. Some examples:
 
-**Older shows get the notes too.** Say you open a show whose setlist cues have no note, because it was made before 2.0.1 or by hand in QLC+. Swiss Knife then adds the reference to each cue and tells you in the status bar. This is one step of the [[Show in Progress|History]]: ↶ undoes it, and 💾 *Save as new file…* keeps it. A note that is already there, yours or Swiss Knife's, is never touched. Swiss Knife finds the original through its copy marker, or from the name of an old-style copy (*Song (Setlist)*), or, for a copy whose marker QLC+ dropped, as the one function with the same content that a button plays. If none of these works, the note names the function the cue plays. To do it again by hand, use *Actions › Workspace › ↪ Add references to the cue notes*.
+- `↪ [5225] button: XM · TMO Drive`: a button plays this look;
+- `↪ [5222] buttons: ▪ STAGE PATTER, AS · Stage Patter`: two buttons do;
+- `↪ [5220] no button · plays SONG: 1979 Haze Drift`: no button plays it, and the note says what the cue plays.
+
+The number in brackets is the original function, the one you assigned, and not the copy the cue plays. Its name is added only when the cue has a different name. QLC+ keeps step notes in the show and shows them in the cue list, so they survive a relaunch. When QLC+ re-saves a show it forgets Swiss Knife's copy marker, and the Setlist reads the reference back from the note.
+
+**Notes stay up to date.** When a show opens, every setlist cue without a note gets one, and Swiss Knife's own notes (they start with `↪`) are rewritten when they no longer match the show: the functions were renumbered, or a button was added or removed. **💾 Save as new file…** does the same check before it writes, when the show changed. A note you typed yourself in QLC+ is never touched. Refreshing the notes is one step of the [[Show in Progress|History]], so ↶ undoes it. Swiss Knife finds the original through its copy marker, from the name of an old-style copy (*Song (Setlist)*), or, for a copy whose marker QLC+ dropped, as the one function with the same content that a button plays. To do it by hand, use *Actions › Workspace › ↪ Add references to the cue notes*.
 
 > To type a note in QLC+ 5, double-click the Note cell, type, and press **Enter**. Clicking elsewhere or switching view drops the text. QLC+ doesn't mark the show as changed for a note, so **save it yourself** (⌘S / Ctrl+S).
 
@@ -112,15 +118,15 @@ Two buttons deal with generated clones. They differ in **scope** and in **what t
 
 ---
 
-## Per-slot files
+## Setlist files
 
-Each slot tracks its own `.txt` file path. **Save Slot File** writes the full state, one song per line:
+Each slot remembers its own setlist `.txt`. **💾 Save setlist…** writes the songs and their functions, one song per line:
 
 ```
 Song title|qxw_id|qxw_name|fade_in|hold|fade_out
 ```
 
-**Load Slot File** restores it. Assignments, re-match data and timing all survive a server restart. Session files (`.qsk`) remember the per-slot paths and reload everything automatically (see [[Sessions and Files]]).
+**📂 Load setlist…** opens it again into the slot. Assignments, re-match data and timing all survive a restart. Session files (`.qsk`) remember the per-slot paths and reload everything automatically (see [[Sessions and Files]]).
 
 ---
 

@@ -1,38 +1,46 @@
 # 📖 Dictionary Manager
 
-Maintain an `ID → description` annotation file that gives human-readable labels to your QLC+ functions and Virtual Console widgets. The session shares the dictionary live across all tabs, so a description you type here appears in the Setlist function pool, the Trigger Manager table and the ID Browser.
+The Dictionary gives each QLC+ function a plain description, such as *Warm front wash, verses*. The description shows up in the Setlist function list, the Trigger Manager and the ID Browser, so a cryptic name like `S14 blue v2` still means something six months later.
+
+The descriptions live in their own `.txt` file, never in the `.qxw`. Your show stays as it is, and you can keep one dictionary per show.
 
 ---
 
-## What is a dictionary?
+## The file
 
-A plain `.txt` file, pipe-delimited, one entry per line:
+A plain text file, one function per line, with the ID, the name and the description separated by `|`:
 
 ```
-ID|Name|Type|Description
-42|Front Wash|Scene|Warm front wash, verses
-43|Back Blinders|Scene|Audience blinders, choruses only
-101|Opening|Chaser|House-open loop before the show
+ID|Name|Description
+42|Front Wash|Warm front wash, verses
+43|Back Blinders|Audience blinders, choruses only
+101|Opening|House-open loop before the show
 ```
 
-The dictionary is **never written into the `.qxw`**. It lives in its own `.txt`, so your workspace stays untouched. You can keep one dictionary per show and load the right one per session.
+Older files with a type column (`ID|Name|Type|Description`) load too.
 
 ---
 
-## Workflow
+## Working with it
 
-### Load a dictionary
-**Browse TXT** opens an existing dictionary file. The session remembers the path and stores it in `.qsk` session files. Imported descriptions are synced to the server immediately, so every other tab sees them at once.
+**📂 Load dictionary…** opens a dictionary `.txt`. The session remembers the file and stores it in `.qsk` session files, and every other tool sees the descriptions at once.
 
-### Edit descriptions
-Click a row to edit its description inline. Changes stay in memory until you save.
+**Edit a description.** Click a row, type in the box at the bottom and press **Save**. The change stays in memory until you save the file.
 
-### Save
-- **Save TXT** writes all descriptions back to the loaded dictionary path.
-- **Download** exports the full dictionary (every function, annotated or not) as a pipe-delimited `.txt` through a Save dialog.
+**✨ Draft descriptions** gives every function that has no description a first one, drawn from the show itself:
 
-### Browse functions and VC widgets
-The **Functions** and **VC Widgets** sub-tabs list every ID in the workspace. Click a row to pre-fill the description field, then add or update its annotation.
+- a scene says which colours it shows and where, for example *Static look: red on Drums Floor and Logo / Banner, rest off*;
+- a chaser says how it changes: through which colours, moving one colour across the fixtures, or keeping the same colours and only getting brighter and dimmer;
+- a collection or script says what it starts (and how many functions a script stops);
+- a helper scene, one that only exists as a step of a chaser and has no button, says where it sits: *Step 2 of Rock Loop. Orange on Drums Floor and Logo / Banner, green on the band pair.*
+
+Colours come from the fixture definitions (`.qxf`) next to the show or in your QLC+ fixture library. Without a definition the draft says where a function sits but not its colours. Descriptions you already have are never replaced. Read the drafts before you save; they describe what the show does, not why you made it.
+
+**💾 Save as new file** writes `<show>_dictionary.txt` next to the show, or `_v2`, `_v3` when the name is taken. It never overwrites a file.
+
+**💾 Save dictionary** writes back to the dictionary you loaded. With none loaded it saves a new file next to the show, like the button before it.
+
+**⬇ Export TXT** downloads the dictionary with every function, described or not, through a Save dialog.
 
 ---
 
@@ -41,23 +49,37 @@ The **Functions** and **VC Widgets** sub-tabs list every ID in the workspace. Cl
 | Filter | What it narrows to |
 |---|---|
 | Search box | Any text: name, description or VC frame name |
-| Function type | Scene, Chaser, Collection, EFX, … |
-| VC buttons only | Functions that are linked to a Virtual Console button |
-| VC button name | Text search **within the button caption column** only |
-| Frame dropdown | Functions whose buttons live inside a chosen VC frame. The list fills itself from every frame in the workspace, nested ancestry included |
+| Function type | Scene, Chaser, Collection, EFX and the others |
+| VC | Functions with a Virtual Console button, or without one |
+| VC button name | Text in the button caption column only |
+| Frame | Functions whose buttons sit in the chosen VC frame, nested frames included |
 
 ---
 
-## Let Claude draft the descriptions
+## Ask Claude to write it
 
-With Swiss Knife connected (see [[Connect Claude to Swiss Knife]]), you can ask Claude to write or propose the descriptions for the functions that have none. It uses the names, types, VC buttons and what is inside each chaser or scene. You review them as a table, Claude saves them as a new dictionary `.txt`, and you load it here with **Browse TXT**.
+When Claude is connected (see [[Connect Claude to Swiss Knife]]), the **🤖 Ask Claude…** button appears at the top. It opens a window with a ready request to paste in Claude Desktop. Swiss Knife cannot start Claude itself: Claude Desktop starts Swiss Knife and works through it.
 
-## Example use cases
+In the window you choose what Claude writes:
 
-**Annotating a 200-function pool before setlist season.** Cryptic names like `S14 blue v2` mean nothing in six months. Spend one evening in the Functions sub-tab writing plain descriptions. From then on the Setlist pool shows them inline, and auto-matching mistakes become easy to spot.
+- its own words for the functions with a button, and the app's draft for the rest (the default);
+- only the functions without a description;
+- a new description for every function.
 
-**Documenting one VC section at a time.** Pick `Chorus FX` in the Frame dropdown and only the functions wired to buttons in that frame remain. Annotate them as a batch, then move to the next frame.
+You also choose whether Claude shows you the descriptions before it saves. If a dictionary is loaded, the request tells Claude to load it first and keep what it says.
 
-**Finding what a mystery button does.** Type the button caption in the VC button name filter and read the linked function and its description. This is faster than clicking through QLC+'s VC edit mode.
+**Copy** the request, start a new chat in Claude Desktop and paste it. Claude asks to use the Swiss Knife tools; only *Dictionary: save as new file* writes to disk. When Claude is done, use **📂 Load dictionary…** here and pick the new `_dictionary.txt` next to the show.
 
-**Per-show dictionaries.** `club_show.txt` and `theatre_show.txt` can annotate the same workspace differently. Save each with its own session (`.qsk`) and the right one loads automatically.
+Claude Desktop can also offer the same request from the connection, as *Write the Dictionary of a show*. Every tool Claude uses is described on [[Claude Tools]].
+
+---
+
+## Examples
+
+**A 200-function show before the season.** Press **✨ Draft descriptions** to fill everything, then spend an evening rewriting the lines for the functions you actually call from the console. The Setlist list shows them from then on, and wrong matches become easy to spot.
+
+**One VC frame at a time.** Pick `Chorus FX` in the Frame filter and only the functions wired to buttons in that frame remain. Describe them, then move to the next frame.
+
+**A button you do not recognise.** Type its caption in the VC button name filter and read the function and its description.
+
+**One dictionary per show.** `club_show_dictionary.txt` and `theatre_show_dictionary.txt` can describe the same workspace differently. Save each with its own session (`.qsk`) and the right one loads by itself.

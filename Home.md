@@ -61,7 +61,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 |---|---|
 | [[Setlist Manager]] | Tonight's songs from a text file, the clipboard or a CSV, matched to functions with fades, in the setlist CueList. Setlist PDFs and a tablet page. |
 | [[Trigger Manager]] | Every keyboard and MIDI binding in one table, with the input device of each universe and a MIDI simulator. Finds clashes and gaps, and shifts MIDI addresses in bulk. |
-| [[Dictionary Manager]] | A description for every function, shown in the other tools. Claude can draft the descriptions. |
+| [[Dictionary Manager]] | A description for every function, shown in the other tools. Swiss Knife drafts them from the show, and Claude can write them. |
 
 ### 5 · Check and fix
 
@@ -85,6 +85,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 - [[Recipe]]: every change since you opened the show, saved next to it. The command line replays it to the same file.
 - [[Show Profiles]]: the changes of one show, done again on another show, in the app or from the command line.
 - [[Connect Claude to Swiss Knife]]: connect Claude Desktop or Claude Code. Claude gets only the folders you list and Swiss Knife itself, and it always saves a new file.
+- [[Claude Tools]]: every tool Claude can use, with its arguments and an example. Claude reads the same text.
 - [[Installing and updating]]: the packages, the update check and *Update and restart*.
 - [[Language]]: the interface in English, Italian or French, and how to fix a translation or add a language.
 - [[Sessions and Files]]: session files (`.qsk`), the Start screen, recent files and how loading and saving work.

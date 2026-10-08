@@ -102,13 +102,21 @@ Claude lists the findings, applies the fixes, reports the counts before and afte
 
 ## The Dictionary
 
-The [[Dictionary Manager]] keeps a plain description for each function ("Warm front wash, verses"). Claude can draft them. For each function it sees the name, the type, the Virtual Console button that starts it, the chasers and scripts that use it, and what is inside it (the steps of a chaser, what a script starts and stops, the pattern of a matrix, whether a scene is a blackout).
+The [[Dictionary Manager]] keeps a plain description for each function ("Warm front wash, verses"). Claude can write them. For each function it sees the name, the type, the Virtual Console button that starts it, the chasers and scripts that use it, and what is inside it: the steps of a chaser and the colours they show, the colours of a scene read from the fixture definitions, what a script starts and stops.
 
-> Open club_show. Draft the Dictionary descriptions for the functions that have none. Hide the helper steps and show me the proposal as a table before you store anything.
+The easiest way is the **🤖 Ask Claude…** button in the Dictionary. It opens a window with the request already written for the show you have open; you choose what Claude writes, copy it and paste it in Claude Desktop. You can also write it yourself:
 
-Helper steps are functions that only exist as steps of a chaser or collection and have no button. With `skip_steps` they stay out of the table, and when you agree Claude names them itself ("Step 3 of Color Fade"). You correct the lines that are wrong, say OK, and ask Claude to store the descriptions and save the dictionary. The result is `club_show_dictionary.txt` next to the show, or `_v2` if that name is taken. Load it in the Dictionary Manager with **Browse TXT**.
+> Open club_show. Write the Dictionary descriptions for the functions that have a button, let the draft cover the rest, and show me your lines as a table before you store anything.
 
-Claude writes only what the names and the structure support, and writes "unclear" where they do not. Read the table before you accept it. You can also say *"just do it, don't ask first"*, or limit it: *"only the chasers"*, *"only the Chorus FX frame"*.
+Claude stores its own lines, asks Swiss Knife for a first draft of everything else (`draft_missing`) and names the helper steps ("Step 3 of Color Fade. Red on the band pair"). You correct what is wrong, say OK, and Claude saves `club_show_dictionary.txt` next to the show, or `_v2` if that name is taken. Load it in the Dictionary with **📂 Load dictionary…**.
+
+Claude writes only what the names and the structure support. Read the table before you accept it. You can also say *"just do it, don't ask first"*, or limit it: *"only the chasers"*, *"only the Chorus FX frame"*.
+
+## Ready requests and Claude's guide
+
+The connection offers Claude Desktop a few ready requests: *Write the Dictionary of a show*, *Check and fix a show*, *Adapt a show to fewer fixtures* and *Buttons for looks that have none*. Each asks for the show (and for the smaller venue, the fixtures to keep) and fills in the rest.
+
+Claude also has a `guide` tool. It answers with the arguments, the answer and an example for any tool, and with the usual sequences of tools for a job. Claude reads it when it is unsure how to call a tool, so you do not need to explain the tools yourself. The same text is on the wiki page [[Claude Tools]].
 
 ## Tips
 
@@ -123,12 +131,15 @@ Claude writes only what the names and the structure support, and writes "unclear
 
 Claude Desktop asks before it uses a tool, and Swiss Knife has many small ones, so you will see a lot of questions at first. Choosing **Always allow** is reasonable, because the limits live in Swiss Knife and not in the question: only your folders, only new files, nothing deleted or overwritten.
 
-Each tool also tells Claude whether it only reads or whether it changes the show in progress. Reading tools are the show list, summary, Doctor check, fixtures, source functions, looks options, Virtual Console pages, compare, Dictionary read and History. Where Claude Desktop lets you set permissions per tool (*Settings › Extensions › QLC+ Swiss Knife*), you can allow the reading group once and keep **Save as a new file** and **Dictionary: save as new file** on *Needs approval*. Those two are the only tools that write to disk.
+Each tool also tells Claude whether it only reads or whether it changes the show in progress. Reading tools are the guide, the show list, summary, Doctor check, fixtures, source functions, looks options, Virtual Console pages, compare, Dictionary read and History. Where Claude Desktop lets you set permissions per tool (*Settings › Extensions › QLC+ Swiss Knife*), you can allow the reading group once and keep **Save as a new file** and **Dictionary: save as new file** on *Needs approval*. Those two are the only tools that write to disk.
 
 ## The tools
 
+Every tool, with its arguments and an example, is on [[Claude Tools]]. In short:
+
 | Tool | What it does |
 |---|---|
+| `guide` | How to use any tool, and the usual sequences |
 | `list_shows`, `open_show`, `show_summary` | Find and open a `.qxw` in a shared folder, and say what is open |
 | `doctor_check`, `doctor_fix` | The [[Workspace Doctor]]: findings, and fixing them |
 | `rig_fixtures`, `reduce_rig` | The [[Rig Reducer]], with a preview |

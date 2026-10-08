@@ -1,0 +1,387 @@
+# 🤖 Claude's tools
+
+This page lists every tool Claude can use through the Swiss Knife connection: what it is for, its arguments, what it answers and an example. Claude reads the same text with the `guide` tool, so the two never differ. Setting up the connection is on [[Connect Claude to Swiss Knife]].
+
+*This page is written by `python tools/make_claude_tools_wiki.py`; edit `core/mcp_guide.py`, not this page.*
+
+## Ready requests
+
+Claude Desktop can offer these from the Swiss Knife connection. The Dictionary's **🤖 Ask Claude…** button copies the first one with your show filled in.
+
+| Request | What Claude does |
+|---|---|
+| Write the Dictionary of a show | Describe every function of a show and save the dictionary next to it. |
+| Check and fix a show | Run the Doctor, explain the findings, fix what is safe and save a new file. |
+| Adapt a show to fewer fixtures | Keep some fixtures, preview what goes, then reduce and save. |
+| Buttons for looks that have none | Find the chasers and scenes the setlist uses that have no button and put them on a page. |
+
+## Usual sequences
+
+- Check a show: list_shows → open_show → doctor_check → doctor_fix → save_show.
+- Smaller venue: open_show → rig_fixtures → reduce_rig (preview) → reduce_rig → doctor_check → save_show.
+- Bring looks from another show: source_functions → port_functions (preview) → port_functions → save_show.
+- New looks and buttons: looks_options → build_looks (check_only) → build_looks → vc_pages → save_show.
+- Buttons for existing functions: vc_pages → edit_vc new_page → edit_vc create (SoloFrame) → edit_vc create (Button, func_id) → save_show.
+- Tonight's setlist: setlist (apply=false) → show the matches → setlist → save_show.
+- Dictionary: dictionary_context → dictionary_set (auto_steps, draft_missing) → dictionary_save.
+
+Every change is a History step (show_history, undo). Only save_show and dictionary_save write files, always new ones.
+
+## The tools
+
+*Reads* tools only look. *Changes* tools change the show in progress, which you can undo; only `save_show` and `dictionary_save` write a file, and always a new one.
+
+| Tool | Name in Claude | Kind | What it does |
+|---|---|---|---|
+| `guide` | Guide: how to use a tool | Reads | Read this guide: the arguments, answers and an example for any tool, or the list of all of them. |
+| `list_shows` | List shows | Reads | Find the .qxw shows in the folders the user shared with Claude, newest first. |
+| `open_show` | Open a show | Changes | Open a show to work on. Everything after this works on this show in progress. |
+| `show_summary` | Show summary | Reads | Say what is open now: name, steps, unsaved changes, Doctor counts, a short overview. |
+| `doctor_check` | Doctor: check | Reads | Run the Workspace Doctor on the show in progress. |
+| `doctor_fix` | Doctor: fix | Changes | Fix Doctor findings in the show in progress (one History step). |
+| `rig_fixtures` | List fixtures | Reads | List the fixtures of the show in progress (id, name, universe, address). Use it before `reduce_rig`. |
+| `reduce_rig` | Reduce the rig | Changes | Shrink the rig to the fixtures you keep; what only the dropped fixtures used goes too. |
+| `source_functions` | Porter: source functions | Reads | Open another show as the source for porting and list its functions. |
+| `port_functions` | Porter: port functions | Changes | Bring functions, with everything they need, from another show into the show in progress. |
+| `looks_options` | Looks: options | Reads | See what the Looks builder offers for this show before `build_looks`. |
+| `build_looks` | Build looks and chasers | Changes | Build looks (scenes) and chasers with their Virtual Console buttons. |
+| `vc_pages` | Virtual Console pages | Reads | List the Virtual Console pages and their frames (ids you need for `edit_vc`). |
+| `edit_vc` | Edit the Virtual Console | Changes | One Virtual Console edit (one History step each). Read `guide` with `edit_vc:<op>` for one operation. |
+| `setlist` | Setlist to chaser | Changes | Turn a setlist into the cue list chaser: songs are matched to the show's functions by name. |
+| `compare` | Compare shows | Reads | Compare the show in progress with another .qxw (read only). |
+| `dictionary_context` | Dictionary: read functions | Reads | Read what every function is, to write the Dictionary. |
+| `dictionary_set` | Dictionary: set descriptions | Changes | Store descriptions (in memory; `dictionary_save` writes the file). |
+| `dictionary_load` | Dictionary: load | Changes | Load an existing dictionary .txt (ID|Name|Description) to extend it. |
+| `dictionary_save` | Dictionary: save as new file | Changes | Write the Dictionary as a NEW .txt (`<show>_dictionary.txt`, then `_v2` …). |
+| `show_history` | History | Reads | List the steps made so far on the show in progress. |
+| `undo` | Undo | Changes | Go back to before step n (default: the last step). |
+| `redo` | Redo | Changes | Redo what was undone. |
+| `save_show` | Save as a new file | Changes | Save the show in progress as a NEW .qxw with its report and recipe. |
+
+### `guide`
+
+Read this guide: the arguments, answers and an example for any tool, or the list of all of them.
+
+| Argument | Meaning |
+|---|---|
+| `topic` | A tool name (e.g. `edit_vc`), `edit_vc:<op>` for one Virtual Console operation, `workflows` for the usual sequences, or empty for the index. |
+
+Answers: Plain text.
+
+```json
+{"topic": "edit_vc:create"}
+```
+
+### `list_shows`
+
+Find the .qxw shows in the folders the user shared with Claude, newest first.
+
+| Argument | Meaning |
+|---|---|
+| `query` | Keep only the paths that contain this text (a venue, a folder, a show name). |
+| `limit` | How many to return (default 25, at most 200). |
+| `offset` | Skip this many; use `next_offset` from the previous answer. |
+
+Answers: `folders`, `total`, `shows` [{path, name, bytes, modified}], `next_offset` when there are more, `problems` when a folder could not be read.
+
+```json
+{"query": "Liquid", "limit": 10}
+```
+
+### `open_show`
+
+Open a show to work on. Everything after this works on this show in progress.
+
+| Argument | Meaning |
+|---|---|
+| `path` | Full path of a .qxw inside a shared folder (from `list_shows`). |
+
+Answers: A summary of the show: fixtures, functions, widgets, Doctor counts, the suggested next file name.
+
+```json
+{"path": "/Users/me/Shows/Club/Club_v3.qxw"}
+```
+
+The file on disk is never changed. The Swiss Knife window does not show this session: the user opens the saved file there afterwards.
+
+### `show_summary`
+
+Say what is open now: name, steps, unsaved changes, Doctor counts, a short overview.
+
+No arguments.
+
+Answers: `open`, `show` (steps, unsaved, doctor, suggested_name) and `overview`.
+
+### `doctor_check`
+
+Run the Workspace Doctor on the show in progress.
+
+No arguments.
+
+Answers: `by_code` counts and up to 30 findings sorted errors first: key, code, severity, location, message, fixable, default (ticked by default).
+
+Pass the `key` of a finding to `doctor_fix`.
+
+### `doctor_fix`
+
+Fix Doctor findings in the show in progress (one History step).
+
+| Argument | Meaning |
+|---|---|
+| `keys` | The `key` of each finding to fix. Without keys: every finding the Doctor ticks by default. |
+| `options` | Choices for the fixes that have one, by code in lower case, e.g. `{"d003": "rewire", "d015": "rename"}`. Without options the Doctor's default choice is used. |
+
+Answers: What was done, the Doctor counts after, the History step.
+
+```json
+{"keys": ["D016|Function 30 'Spare'|Scene not used by any function or VC widget"]}
+```
+
+A fix that would leave new errors is refused.
+
+### `rig_fixtures`
+
+List the fixtures of the show in progress (id, name, universe, address). Use it before `reduce_rig`.
+
+No arguments.
+
+Answers: A list of fixtures.
+
+### `reduce_rig`
+
+Shrink the rig to the fixtures you keep; what only the dropped fixtures used goes too.
+
+| Argument | Meaning |
+|---|---|
+| `keep` | Fixture ids to keep. |
+| `repatch` | Optional new name, universe or address per kept fixture: `{"6": {"name": "DR: Drums", "address": 1}}`. |
+| `preview` | true: say what would be removed and change nothing. |
+
+Answers: The preview, or what was removed and the Doctor counts after.
+
+```json
+{"keep": ["6", "7", "8"], "preview": true}
+```
+
+### `source_functions`
+
+Open another show as the source for porting and list its functions.
+
+| Argument | Meaning |
+|---|---|
+| `source_path` | The other .qxw, in a shared folder. |
+| `query` | Keep the functions whose name contains this. |
+| `type` | Keep one type: Scene, Chaser, Collection, EFX, RGBMatrix, Script, Sequence. |
+
+Answers: id, name, type and folder path of each function.
+
+### `port_functions`
+
+Bring functions, with everything they need, from another show into the show in progress.
+
+| Argument | Meaning |
+|---|---|
+| `source_path` | The other .qxw. |
+| `function_ids` | Ids from `source_functions`. |
+| `strategy` | How source fixtures map onto yours: `fan_in` (default, many to fewer), `same_id` or `all`. |
+| `options` | Extra Porter plan fields: `name_prefix`, `vc` (bring the buttons), `drop_unmapped`, … |
+| `preview` | true: validate only. |
+
+Answers: What was ported and the Doctor counts after.
+
+```json
+{"source_path": "/Users/me/Shows/Festival.qxw", "function_ids": ["12", "40"], "preview": true}
+```
+
+### `looks_options`
+
+See what the Looks builder offers for this show before `build_looks`.
+
+No arguments.
+
+Answers: Fixture groups, palettes, patterns (all, alternate, chase, pingpong, buildup, random), note lengths (1/1 to 1/16), positions.
+
+### `build_looks`
+
+Build looks (scenes) and chasers with their Virtual Console buttons.
+
+| Argument | Meaning |
+|---|---|
+| `looks` | [{group, colours, level, position}]: group from `looks_options`, colours as names or #RRGGBB, level 0 to 1. |
+| `chasers` | [{group, pattern, colours, bpm, note, fade, fade_pct, name}]. |
+| `matrices` | RGB matrices, as in the Looks tool. |
+| `folder` | Function folder (default `Look Builder`). |
+| `vc_page` | Page for the buttons (made when missing). |
+| `nomenclature` | `plain` (default) or a naming profile. |
+| `check_only` | true: check and change nothing. |
+
+Answers: What was built and the Doctor counts after.
+
+```json
+{"looks": [{"group": "all", "colours": ["amber", "blue"], "level": 1}], "chasers": [{"group": "all", "pattern": "pingpong", "colours": ["red"], "bpm": 120}], "vc_page": "Looks"}
+```
+
+### `vc_pages`
+
+List the Virtual Console pages and their frames (ids you need for `edit_vc`).
+
+No arguments.
+
+Answers: `pages` [{caption, id, frames [{caption, id, depth}]}] and `duplicate_ids`.
+
+### `edit_vc`
+
+One Virtual Console edit (one History step each). Read `guide` with `edit_vc:<op>` for one operation.
+
+| Argument | Meaning |
+|---|---|
+| `op` | The operation, see below. |
+| `…` | The arguments of that operation, at the same level as `op`. |
+
+| Operation | Arguments |
+|---|---|
+| `create` | parent_id (page or frame id), kind (Button, Frame, SoloFrame, Slider, Label, CueList), caption, x, y, w, h (optional), func_id (wire a Button to a function), bg_color (#RRGGBB). |
+| `wire` | widget_id, func_id: make a button start a function. |
+| `delete` | ids: widgets to remove (with what is inside a frame). |
+| `duplicate` | ids, keep_bindings (copy key and MIDI bindings too; default no). |
+| `copy` | ids, target_id (page or frame), x, y, keep_bindings. |
+| `move` | ids, target_id, x, y. |
+| `new_page` | caption: an empty page styled like the first one; answers `page_id`. |
+| `copy_page` | page_id, caption, keep_bindings. |
+| `rename_page` | page_id, caption. |
+| `move_page` | page_id, index (0 = first). |
+| `delete_page` | page_id. |
+| `label_panel` | parent_id, lines (texts), columns, title, label_w, label_h: a frame of labels, e.g. a legend. |
+| `auto_arrange` | frame_id, profile (naming profile), columns: lay the buttons out in rows by name prefix. |
+| `screen` | profile_id (macbook, fullhd, tablet, ipad), page_ids, scale: size pages for a screen. |
+| `apply_template` | name, caption: add a saved VC template as a page. |
+| `setlist_cuelist` | chaser_id, cuelist_id, page_id: show a setlist chaser in a CueList widget. |
+| `fix_ids` | (no arguments): give duplicate widget ids new ones. |
+
+Answers: `result` with the new ids (`new_ids`, `page_id`), what was wired, and the Doctor counts.
+
+```json
+{"op": "create", "parent_id": "9704", "kind": "Button", "caption": "AD · Rock Loop", "x": 10, "y": 40, "w": 260, "h": 90, "func_id": "104", "bg_color": "#9ED8FF"}
+```
+
+Positions are in pixels inside the parent; without x and y the first free spot is used. A SoloFrame lets one button play at a time.
+
+### `setlist`
+
+Turn a setlist into the cue list chaser: songs are matched to the show's functions by name.
+
+| Argument | Meaning |
+|---|---|
+| `songs` | Song titles in order. |
+| `text` | Or a pasted list (numbering and set breaks are understood). |
+| `slot` | Which CueList slot (default the first). |
+| `rows` | Override the matches: [{txt_name, qxw_id, in, hold, out}]. |
+| `apply` | false: only show the matches. |
+| `target_chaser_id` | The chaser to fill (default the slot's own). |
+
+Answers: The matches, then what was built and `left_out` (songs with no function).
+
+Show the matches to the user before applying. Each cue note names the button that plays the same look.
+
+### `compare`
+
+Compare the show in progress with another .qxw (read only).
+
+| Argument | Meaning |
+|---|---|
+| `path` | The other .qxw. |
+
+Answers: A plain-text report of the differences (cut at 9000 characters).
+
+### `dictionary_context`
+
+Read what every function is, to write the Dictionary.
+
+| Argument | Meaning |
+|---|---|
+| `only_missing` | Only the functions without a description. |
+| `skip_steps` | Hide helper steps (steps of a chaser or collection with no button). |
+| `type` | One function type. |
+| `query` | Name contains. |
+| `frame` | VC frame name contains. |
+| `limit` | Page size (default 60); pages also stop before a reply would be cut. |
+| `offset` | Use `next_offset`. |
+
+Answers: For each function: id, name, type, description, vc_button, vc_frames, facts (steps, colours read from the fixture definitions, what a script starts), used_by.
+
+Write one short plain sentence per function, only from the facts and names. Show the user a table before storing unless they asked you to just do it.
+
+### `dictionary_set`
+
+Store descriptions (in memory; `dictionary_save` writes the file).
+
+| Argument | Meaning |
+|---|---|
+| `entries` | [{id, description}]. |
+| `overwrite` | Replace descriptions that exist (default: keep them). |
+| `auto_steps` | Describe the helper steps: "Step 3 of Rock Loop. Red on …". |
+| `draft_missing` | Give every function still without a description the app's own first draft. |
+
+Answers: `set`, `kept_existing`, `unknown_ids`, how many were drafted.
+
+```json
+{"entries": [{"id": "104", "description": "Three-step rock chase for driving songs."}], "auto_steps": true, "draft_missing": true}
+```
+
+### `dictionary_load`
+
+Load an existing dictionary .txt (ID|Name|Description) to extend it.
+
+| Argument | Meaning |
+|---|---|
+| `path` | The .txt, in a shared folder. |
+
+Answers: How many descriptions were loaded.
+
+### `dictionary_save`
+
+Write the Dictionary as a NEW .txt (`<show>_dictionary.txt`, then `_v2` …).
+
+| Argument | Meaning |
+|---|---|
+| `where` | A folder or a .txt path (default: next to the opened show). |
+
+Answers: `saved`: the path written.
+
+### `show_history`
+
+List the steps made so far on the show in progress.
+
+No arguments.
+
+Answers: Each step: tool, title, Doctor counts after it.
+
+### `undo`
+
+Go back to before step n (default: the last step).
+
+| Argument | Meaning |
+|---|---|
+| `n` | The step number from `show_history`. |
+
+Answers: The show status after.
+
+### `redo`
+
+Redo what was undone.
+
+No arguments.
+
+Answers: The show status after.
+
+### `save_show`
+
+Save the show in progress as a NEW .qxw with its report and recipe.
+
+| Argument | Meaning |
+|---|---|
+| `where` | A folder or a .qxw path (default: next to the opened show). |
+
+Answers: `saved`, `report`, `recipe`, the Doctor counts.
+
+Never overwrites: a taken name becomes _v2, _v3. Setlist cue notes are brought up to date first.
