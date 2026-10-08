@@ -15,7 +15,8 @@ The interface: menus, buttons, headings, tooltips, hints, messages and dialogs. 
 - **Your show's data.** Function, fixture, group and VC widget names stay as you wrote them.
 - **Files the tools write**: reports, PDFs, CSVs, setlist and tablet pages, and the Dictionary.
 - **This wiki**, which is English only.
-- The tool names and *Doctor* stay English in every language. Italian and French also keep *chaser*, *scene* and *mesh* in English. German, Spanish, Portuguese, Japanese and Chinese use the stage word their crews use where there is one (*Szene*, *escena*, *シーン*, *场景*) and keep *chaser* where it is the usual word.
+- The pages of this wiki keep their English names, so the interface may call a tool *Avvio rapido* or *クイックスタート* while its wiki page is *Quick Start*. The tool names are translated since 3.0.3.
+- Italian and French keep *chaser*, *scene* and *mesh* in English. German, Spanish, Portuguese, Japanese and Chinese use the stage word their crews use where there is one (*Szene*, *escena*, *シーン*, *场景*) and keep *chaser* where it is the usual word.
 
 ## Fix a translation or add a language
 
