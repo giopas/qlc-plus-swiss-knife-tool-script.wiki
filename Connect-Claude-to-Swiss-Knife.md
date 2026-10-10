@@ -70,6 +70,16 @@ On Windows the command is `QLC Swiss Knife MCP.exe` in the install folder. Run f
 
 The Swiss Knife window does not need to be open. Claude starts the program itself when it needs it, in its own session. The show Claude works on is not the one in your window; you open the saved file afterwards.
 
+## Why only Claude for now
+
+Swiss Knife connects to Claude because Claude Desktop and Claude Code can start a program on your own computer and talk to it there. That is what keeps the limits described above in place: Swiss Knife runs on your machine, opens only the folders you listed and writes only new files. Your show files stay on your computer, and Claude receives only what the tools answer. The work counts against your usual Claude plan, with no separate bill.
+
+The Gemini app (Gems included), and potentially also ChatGPT, run on their makers' servers. As of October 2026 they can add outside tools only from an address on the internet, so they cannot start Swiss Knife on your computer or reach your show folders. Making that possible would mean putting your computer and your shows online behind a login. For a lighting tool that is too much risk and upkeep, so it is not planned.
+
+You can still ask those assistants general QLC+ questions. If one of them writes show XML for you, keep in mind that it skipped the Doctor, the History and the recipe, and check the file in QLC+ before a gig.
+
+Some programs that run on your computer can also start local tools like this one, for example Gemini CLI and some code editors. They may work with the same command shown under *Claude Desktop by hand* (the program with `--mcp`). That has not been tested and is not supported yet. Keep the cost in mind too: since June 2026, Gemini CLI on a personal account works with an API key billed per use, not with a Gemini subscription. If you try it, a short note on the forum or a GitHub issue helps.
+
 ## How to ask
 
 Name the show, say what you want, and say whether Claude should save. Adding *"show me first"* makes it stop and wait for you. Some requests to copy and adapt:
