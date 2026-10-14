@@ -34,7 +34,7 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D002 | error | Duplicate fixture / fixture-group / function / VC-widget ID (widgets across all pages) |
 | D003 | error | Dangling reference: step/bound scene/show/script → missing function; scene → missing fixture; RGB Matrix → missing group; button/slider → missing function; CueList with no chaser or a non-chaser |
 | D004 | warning | Empty scene, degenerate chaser (0 or 1 steps), empty collection |
-| D005 | warning | Scene sets some but not all channels of a fixture (LTP bleed) |
+| D005 | warning | Scene sets some but not all channels of a fixture (LTP bleed). Layer scenes are not reported (see I004). |
 | D006 | warning | Strobe (Shutter) or internal-program (Effect) channel at a non-neutral value in a scene that is not intentional FX |
 | D007 | warning | Same scene on a VC button and in a chaser step (latch conflict) |
 | D008 | warning | No PANIC RESET function, or it is not on a VC button (a VC button with the action *Stop All* or *Blackout* counts as a panic button) |
@@ -48,11 +48,17 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D016 | warning | Function not used by any function or VC widget (a script that only *stops* it doesn't count). The original of a setlist copy counts as used. |
 | D017 | warning | PANIC RESET is a plain Scene: a scene at 0 can't darken looks that are still running (dimmer/colour are HTP) |
 | D018 | warning | A song in the setlist lights nothing (an empty scene, or a chaser / collection with no steps): the stage goes dark on that cue. Not fixed automatically: give the song a look in the Look Builder or the Setlist |
+| D019 | error | A scene or XY pad uses a palette or fixture group that does not exist |
+| D020 | warning | A palette sets nothing on the fixtures of its scene: QLC+ finds no channel or capability it can use. The finding says when [[Wizard Repair]] can add the values these fixtures need. Needs the fixture definitions. |
 | I001 | info | Button with no function (label use); StopAll/Blackout buttons are excluded |
 | I002 | info | VC pages in order |
-| I003 | info | No fixture definition loaded, so channel checks are skipped |
+| I003 | info | No fixture definition loaded, so channel checks are skipped (QLC+'s built-in *Generic* dimmer needs none) |
+| I004 | info | Layer scenes: scenes that set one family of channels on purpose (colour, gobo, shutter, position, intensity or lamp) to be combined with others, such as the buttons of the QLC+ 5.3 Show Wizard. Never filled in by D005. |
+| I005 | info | Show Wizard functions on no button, folder by folder. They are not unused functions (D016), so removing unused functions leaves them alone. |
+| I006 | info | Page-switch fixtures of a Show Wizard frame: 1-channel dimmers on the Loopback universe. They are not lights. |
+| I007 | info | A Show Wizard effect that QLC+ 5.3.0 never created (its step scenes exist, the chaser does not) |
 
-**Intentional FX (D006).** A scene is FX when its own name or the name of any function that contains it (transitively) matches *strob, flash, `*`, punk, macro, program, audio, fx*, or when its ID (or a container's) is allow-listed. A value is neutral when it falls in a capability labelled *No function / No flash / Open / Off / DMX mode* or with preset `ShutterOpen`; without capabilities only 0 is neutral.
+**Intentional FX (D006).** A scene is FX when its own name or the name of any function that contains it (transitively) matches *strob, flash, `*`, punk, macro, program, audio, fx*, or when its ID (or a container's) is allow-listed. A value is neutral when it falls in a capability labelled *No function / No flash / Open / Off / DMX mode* or with preset `ShutterOpen`, or labelled *default*; without capabilities only 0 is neutral.
 
 Findings are deterministic: checks run in ID order, items in document order.
 
@@ -73,6 +79,7 @@ Findings are deterministic: checks run in ID order, items in document order.
 | D015 | Remove the unnamed function if nothing uses it. | no (removes) |
 | D016 | Remove the unused function. | no (removes) |
 | D017 | Wrap the scene in a *PANIC RESET* script with the scene's name: stop every function, start the scene (renamed `… (state)`), stop itself; the scene's buttons now run the script. | yes |
+| D019 | Remove the reference to the missing palette or group (the scene keeps its own values). | yes |
 
 Fixes run in code order, items in document order; new IDs are `max + 1`, so the same input and selection give the same file. The report lists every change, what was selected but could not be fixed, and what is still open after the fix. Removals can make other functions unused: run the Doctor again on the result.
 
