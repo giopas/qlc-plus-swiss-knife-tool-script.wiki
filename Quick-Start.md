@@ -4,6 +4,8 @@ Generate a ready-to-run QLC+ 5 workspace (`.qxw`) from your fixtures in a few mi
 
 ## The five steps
 
+The steps are shown at the top of the screen; **Next: <step> →** in the footer moves on. Inside the guided route *Start a new show* (see [[Show in Progress]]), they appear on the route's second row, under *The rig*, and the last step's button is **Save and go on: 2 Groups ›**: it saves the new file, opens it as the show in progress and ticks the step.
+
 1. **Fixtures**: load `.qxf` definitions (from disk or the QLC+ library on GitHub), pick the **mode** and quantity, and add them to the rig. DMX addresses are assigned automatically, and a new universe starts when one is full.
 2. **Placement**: drag fixtures on the 2D stage. Height sets the default tilt: truss 45°, mid-height horizontal, floor 45° uplight, all aimed at the stage centre. **Beam (tilt)** under *Quick Position* changes it for the selected fixtures (or all of them): **↓ Down**, **↔ Across**, **↑ Up**, or **Auto** to go back to the height-based default.
 3. **Analysis & groups**: what the rig can do (RGB, dimmer, strobe, pan/tilt, colour wheel) and your **fixture groups** (see below).

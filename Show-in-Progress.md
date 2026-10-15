@@ -52,8 +52,12 @@ Some jobs take several tools in a row. On the Start screen, *▶ Guided route* (
 | **Upgrade a show to QLC+ 5.3** | Check (Doctor) → Upgrade ([[Upgrade Older Shows|Upgrade to QLC+ 5.3]]) → Console (VC Editor) → Final check (Doctor) |
 | **Finish a QLC+ wizard show** | Check (Doctor) → Repair ([[Wizard Repair]]) → Console (VC Editor) → Setlist → Paperwork (Show Paperwork) → Final check (Doctor) |
 
-- Click a step to open its tool. The step on screen is highlighted.
-- A step is **ticked** when its tool changes the show. Click its number to tick or untick it by hand, for example for a step you skip.
-- **Done, next ›** ticks the step on screen and opens the next one not done. **✕** closes the route and leaves the show alone.
+Since 3.4.0 the top of the screen shows where you are, and the footer moves you on.
+
+- **The strip** says *step 3 of 8* and marks each step done ✓, current, skipped (dashed) or still to do. Click a step to open its tool; click its number to tick or untick it by hand.
+- **The current step opens into a second row**, like a tab, in the same colour: the steps of the tool you are in (*The rig, in Quick Start: Fixtures, Placement, Analysis, Console, Save*), or the panel you have open (*Looks, in Look & Chaser Builder › Rainbow*). Inside a route the tools don't show a stepper of their own, so each level appears once.
+- A step is **ticked** when its tool changes the show.
+- **The footer is the one way forward.** Inside a tool's steps, its button says where it goes (*Next: Placement →*). Once the step is done, or at the tool's last step, the footer's main button is the route's: *Go on: 4 Console ›*, and *Finish the route* at the end. The tool's own main button stays next to it as a secondary one.
+- **Skip this step** leaves the step unticked and opens the next one; on a step you may well not need, such as *Bring functions*, it is a button: *Not needed? Skip it*. **✕** leaves the route and the show alone. Neither of them finishes a step.
 - A worked example with screenshots, step by step: [[Tutorial Big Venue to Pub]].
 - You can take any step in any order. The route only guides, and every tool keeps working on the show in progress. The browser remembers the route until you close it.

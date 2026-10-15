@@ -8,6 +8,8 @@ The Porter brings the functions **into the [[Show in Progress]]**, as one step y
 
 ## The five steps
 
+The steps are shown at the top of the screen; the footer's button says where it goes (*Next: Map →*). Inside the guided route *Adapt a show to a new venue* they appear on the route's second row, under *Bring functions*, and when you don't need to bring anything, *Not needed? Skip it* moves on to the next step of the route.
+
 ### 1. Load
 Pick the **source** (where the functions are) and the **target**. With a show open, the target is **🎛 The show in progress**, which is chosen for you. **📂 Another file…** ports into a file instead (export only). *⤵ Opened file* uses the file the show was opened from as the source.
 

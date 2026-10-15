@@ -67,6 +67,8 @@ The swing is worked out from each fixture's pan and tilt range, so a 50° circle
 
 **Rainbow**, **Split colour**, **Ambient loop**, **Strobe chase** and **Pulse** are chasers with a ready recipe. **Edit…** on a ticked card opens the **effect panel** to change it; **+ New chaser** (in *Your chasers*) builds one of your own on any group.
 
+**Cancel** and **Keep these settings ›**, in the footer, close the panel; the settings go into the show only with **✓ Add to the show**. Inside a guided route, the route's second row shows *Looks, in Look & Chaser Builder › Rainbow*; click the tool's name to go back without keeping the changes.
+
 The panel shows the basics:
 
 - **Recipe**: the song presets fill the form; *★ Save as recipe* keeps yours (🗑 deletes one of yours). The built-in ones are *Drive (8 steps, 280 ms, cut)*, *Ping-pong 1/8 at 120 BPM*, *Slow build (1/2 at 90 BPM, fade)*, *Left/right hit (1/4, cut)* and *Random sparkle (1/16)*. Yours are saved in `~/.qlc_swiss_knife/look_presets.json`, and the [[Community Library]] can share them.
