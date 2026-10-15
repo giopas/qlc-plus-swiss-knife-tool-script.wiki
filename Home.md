@@ -23,7 +23,7 @@ The side menu and the cards on the Start screen use the same six groups, numbere
 
 Every tool works on the [[Show in Progress]]. Every screen follows the same layout: a short description at the top with a **?** that opens the tool's page in this wiki, the work area, and the main button at the bottom right, usually **✓ Apply to the show**. A footer next to the button says what Apply will change, for example *Apply will −6 fixtures · −11 functions · ✓ no new Doctor errors*.
 
-For jobs that need several tools, the Start screen offers guided routes: *New show*, *Adapt a show to a new venue*, *Get ready for the gig*, *Finish a QLC+ wizard show* and *Do it again with a profile*. A route lists its steps above the tools. You can take any step in any order. See [[Show in Progress#guided-routes]] and [[Show Profiles]].
+For jobs that need several tools, the Start screen offers guided routes: *New show*, *Adapt a show to a new venue*, *Get ready for the gig*, *Finish a QLC+ wizard show*, *Upgrade a show to QLC+ 5.3* and *Do it again with a profile*. A route lists its steps above the tools. You can take any step in any order. See [[Show in Progress#guided-routes]] and [[Show Profiles]].
 
 **⌘K** (Ctrl+K on Windows and Linux) opens *Go to…*. Type a few letters to open a tool or run an action: undo, History, save, a route, a saved profile, the Doctor's check, the theme or this tool's help.
 
@@ -69,6 +69,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 |---|---|
 | [[Workspace Doctor]] | Finds duplicate IDs, broken references, scenes that leave channels unset, strobe left on, a PANIC RESET that cannot reset, dead MIDI inputs and more, and fixes what you tick. It also gates every export that rebuilds a show. |
 | [[Wizard Repair]] | Finishes a show made by the Show Wizard of QLC+ 5.3: the effects it lost, buttons for what is off the console, group grids that follow the stage, palettes that do nothing on some fixtures, a PANIC RESET on every page. |
+| [[Upgrade Older Shows|Upgrade to QLC+ 5.3]] | Gives a show made with QLC+ 5.0 to 5.2 what QLC+ 5.3 offers: folders, palettes named like the Show Wizard's, an All Fixtures group, positions for moving heads, a page per group with XY pads, locked fixtures. Your looks keep every channel. |
 | [[Compare]] | The open show next to another one, by what they do: patch, groups, looks, chasers, VC pages and setlist. |
 | [[ID Browser]] | Every function and VC widget in sortable, filterable tables, with CSV and PDF export. |
 

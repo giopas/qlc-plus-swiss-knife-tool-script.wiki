@@ -49,6 +49,7 @@ Some jobs take several tools in a row. On the Start screen, *▶ Guided route* (
 | **Adapt a show to a new venue** | Keep the rig (Rig Reducer) → Clean up (Doctor) → Bring functions (Function Porter, skip if not needed) → Groups (Stage & Meshes › Groups) → Looks (Look Builder) → Console (VC Editor) → Stage (Stage & Meshes) → Setlist → Final check (Doctor) |
 | **Get ready for the gig** | Setlist → Keys & MIDI (Trigger Manager) → Check (Doctor) → Paperwork (Show Paperwork) |
 | **New show** | The rig → Groups → Looks → VC Editor → Stage → Setlist → Show Book → Doctor |
+| **Upgrade a show to QLC+ 5.3** | Check (Doctor) → Upgrade ([[Upgrade Older Shows|Upgrade to QLC+ 5.3]]) → Console (VC Editor) → Final check (Doctor) |
 | **Finish a QLC+ wizard show** | Check (Doctor) → Repair ([[Wizard Repair]]) → Console (VC Editor) → Setlist → Paperwork (Show Paperwork) → Final check (Doctor) |
 
 - Click a step to open its tool. The step on screen is highlighted.

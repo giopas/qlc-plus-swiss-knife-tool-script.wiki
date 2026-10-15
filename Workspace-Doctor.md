@@ -57,6 +57,7 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | I005 | info | Show Wizard functions on no button, folder by folder. They are not unused functions (D016), so removing unused functions leaves them alone. |
 | I006 | info | Page-switch fixtures of a Show Wizard frame: 1-channel dimmers on the Loopback universe. They are not lights. |
 | I007 | info | A Show Wizard effect that QLC+ 5.3.0 never created (its step scenes exist, the chaser does not) |
+| I008 | info | What the show holds that QLC+ 5.2.2 ignores: Position3D palettes and the scenes that use them, locked fixtures, XY pads in floor mode or with only a fixture group, speed dials that set the BPM, EFX with dimmer control. The rest of the show works in 5.2.2. See [[Upgrade Older Shows]]. |
 
 **Intentional FX (D006).** A scene is FX when its own name or the name of any function that contains it (transitively) matches *strob, flash, `*`, punk, macro, program, audio, fx*, or when its ID (or a container's) is allow-listed. A value is neutral when it falls in a capability labelled *No function / No flash / Open / Off / DMX mode* or with preset `ShutterOpen`, or labelled *default*; without capabilities only 0 is neutral.
 

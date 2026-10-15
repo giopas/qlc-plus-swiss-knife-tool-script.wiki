@@ -1,0 +1,46 @@
+# Upgrade to QLC+ 5.3
+
+Give a show made with **QLC+ 5.0 to 5.2** what QLC+ 5.3 offers. An older show opens in QLC+ 5.3 as it is, so nothing has to be converted. What it lacks is what the 5.3 Show Wizard gives a new show: folders in the function list, palettes, positions on the stage, a page per group with XY pads. This tool adds them, step by step, in the [[Show in Progress]].
+
+It only adds. Nothing is removed, your looks keep every channel, and the whole upgrade is one step in the History you can undo.
+
+## Use it
+
+1. Open the show (📂 Open…) and go to **Upgrade to QLC+ 5.3** (side menu, 5 · Check & fix). The guided route *Upgrade a show to QLC+ 5.3* on the Start screen takes you there after the Doctor.
+2. Pick the QLC+ the show will run on, **For: QLC+ 5.3** or **QLC+ 5.2.2**. With 5.2.2 the steps only 5.3 understands are greyed out.
+3. Each card is one step, with what it would add. A card with *nothing to do* is greyed out.
+4. Tick what you want. The footer says what Apply will do.
+5. **✓ Apply to the show**. Then look at the new *Groups* page in the [[VC Visual Editor]], and save with 💾 Save as new file….
+
+Palettes and positions need the fixture definitions (`.qxf`), because a palette is added only when at least one of your lights can follow it. When a definition is missing, the card says how many lights have one.
+
+A show made by the QLC+ 5.3 Show Wizard already has all of this. The tool says so, points to [[Wizard Repair]] and offers only hiding and locking.
+
+## The steps
+
+| Step | What it adds | Ticked by default | QLC+ |
+|---|---|---|---|
+| Folders for the functions | Every function with no folder gets one, by what it does: *Looks/<group>*, *Chasers* (each chaser with the steps only it plays, in a folder of its own), *Effects/<group>* for RGB matrices and EFX, *Collections*, *Setlist* for the CueList chasers and their songs, *Safety* for the PANIC RESET and its scene, *Scripts*. QLC+ 5 shows the function list as a tree of these folders. Functions that already have a folder keep it. | yes | 5.2.2 and 5.3 |
+| Palettes | *Dimmer Full*, *Half* and *Off*; the Shutter palettes your fixtures can take (*Shutter Open*, *Shutter Closed*, *Strobe Slow*, *Strobe Fast*); and a Color palette for each colour your looks use. Names and values are the Show Wizard's (Red is `#ff0000`, Amber `#ffbf00`), plus *Warm White*, *Cool White*, *Teal*, *Violet* and *Purple*, which the wizard doesn't have. A palette none of your lights can follow is left out, and so is one the show already has. Your scenes keep their own values: the palettes are there for you to use in QLC+. | yes | 5.2.2 and 5.3 |
+| An All Fixtures group | A group with every light, laid out from the stage, when no group holds the whole rig. | yes | 5.2.2 and 5.3 |
+| Group grids that follow the stage | A group's grid is what RGB matrices run across. The new grid has one row per line of fixtures, front first; a side column becomes its own row, as in [[Wizard Repair]]. It changes how your matrices run, so it is not ticked by default. | no | 5.2.2 and 5.3 |
+| Positions on the stage | For moving heads: Position3D palettes for the stage centre, the audience and each musician model you placed in [[Stage and Meshes]] (a plain cube counts only when its name says it is a person, such as *Singer*). QLC+ 5.3 works out pan and tilt for every fixture from the stage. | yes | 5.3 only |
+| A page per group | A new Virtual Console page, *Groups*, with one frame and a page for each group. You pick the page in the frame's header, so no Loopback universe is needed. Each page has an intensity slider, the group's looks in a solo frame (one at a time), its effects, PANIC RESET when the show has one, and an XY pad when the group holds moving heads. A scene a chaser plays never gets a button, so the Doctor's D007 has nothing to report. When a page is full the report says what did not fit. | no | 5.2.2 and 5.3 |
+| Hide the page-switch fixtures | The 1-channel dimmers that switch frame pages are hidden in the 2D and 3D views. | yes | 5.2.2 and 5.3 |
+| Lock the fixtures in 2D and 3D | Placed fixtures can't be dragged by mistake. | no | 5.3 only (5.2.2 ignores the flag) |
+
+**The XY pads** list their moving heads one by one. In QLC+ 5.3 they aim at a point on the stage floor, starting at the stage centre. In QLC+ 5.2.2 they work as plain pan and tilt pads, so the page still does something useful there. On a page whose group mixes moving heads with other lights, such as an *All Fixtures* group, the pad holds only the moving heads.
+
+## What it doesn't do
+
+- It never makes scenes that set only colour or only position. Swiss Knife's own scenes keep declaring every channel of their fixtures, so they never leave a channel set by a scene you played earlier. Positions come as palettes and XY pads.
+- No BPM speed dial. In QLC+ 5.3 it only drives functions set to follow the beat, and Swiss Knife's chasers run on time.
+- Folder names are in English, like the Show Wizard's.
+
+## QLC+ 5.2.2 and 5.3 on the same show
+
+When the same show also has to run on a computer with QLC+ 5.2.2, the [[Workspace Doctor]] lists what 5.2.2 would ignore (**I008**): Position3D palettes and the scenes that use them, locked fixtures, XY pads in floor mode or with only a fixture group, speed dials that set the BPM, and EFX with dimmer control. The rest of the show works in 5.2.2.
+
+## Asking Claude
+
+When Claude is connected (see [[Connect Claude to Swiss Knife]]), ask it to upgrade a show to QLC+ 5.3. The `upgrade_show` tool without steps lists what each step would add; with steps it applies them. See [[Claude Tools]].
