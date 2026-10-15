@@ -50,7 +50,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 
 | Tool | What it does |
 |---|---|
-| [[Look Builder]] | Looks for your fixture groups from a palette, and chasers from a pattern with BPM or beats timing, moving-head positions, your own palettes, pixel-bar matrices and a playable preview. |
+| [[Look Builder]] | Looks and effects for your fixture groups in the QLC+ 5.3 wizard's families: colours, gobos, strobes, chasers, movement effects and matrices, each greyed out when a group can't do it, with buttons on a page per group. Every look sets every channel. |
 | [[VC Visual Editor]] | The Virtual Console as a canvas. Add and wire widgets, pages, label panels, screen sizes, templates and the setlist CueList. Align, distribute and sort. |
 | [[Stage and Meshes]] | The 3D stage from above and from the front. Place band members and set pieces, aim fixtures at a mesh, hide meshes, and make and edit fixture groups. |
 | [[Community Library]] | Share VC templates, palettes, look presets, naming profiles, VC styles and Show Profiles as one plain file, and install what other people shared. Everything is checked first, and nothing goes over the network. |
