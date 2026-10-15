@@ -42,7 +42,7 @@ Each tool keeps its old button as **Export a copy…**. It saves the tool's resu
 
 ## Guided routes
 
-Some jobs take several tools in a row. On the Start screen, *▶ Guided route* (cards 2 and 4) puts a strip of numbered steps above the tools:
+Some jobs take several tools in a row. On the Start screen, under *Guided routes*, each card lists its steps, and **▶ Start the route** puts them in a strip above the tools:
 
 | Route | Steps |
 |---|---|
@@ -54,8 +54,8 @@ Some jobs take several tools in a row. On the Start screen, *▶ Guided route* (
 
 Since 3.4.0 the top of the screen shows where you are, and the footer moves you on.
 
-- **The strip** says *step 3 of 8* and marks each step done ✓, current, skipped (dashed) or still to do. Click a step to open its tool; click its number to tick or untick it by hand.
-- **The current step opens into a second row**, like a tab, in the same colour: the steps of the tool you are in (*The rig, in Quick Start: Fixtures, Placement, Analysis, Console, Save*), or the panel you have open (*Looks, in Look & Chaser Builder › Rainbow*). Inside a route the tools don't show a stepper of their own, so each level appears once.
+- **The strip** says *step 3 of 8* and marks each step done ✓, current, skipped (dashed) or still to do. Click a step to open its tool; click its number to tick or untick it by hand. In a narrow window the steps stay on one line and slide so the current one is in view; scroll the strip sideways to see the others.
+- **The current step opens into a second row**, like a tab, in the same colour: the steps of the tool you are in (*The rig, in Quick Start: Fixtures, Placement, Analysis, Console, Save*), or the panel you have open (*Looks, in Look Builder › Rainbow*). Inside a route the tools don't show a stepper of their own, so each level appears once.
 - A step is **ticked** when its tool changes the show.
 - **The footer is the one way forward.** Inside a tool's steps, its button says where it goes (*Next: Placement →*). Once the step is done, or at the tool's last step, the footer's main button is the route's: *Go on: 4 Console ›*, and *Finish the route* at the end. The tool's own main button stays next to it as a secondary one.
 - **Skip this step** leaves the step unticked and opens the next one; on a step you may well not need, such as *Bring functions*, it is a button: *Not needed? Skip it*. **✕** leaves the route and the show alone. Neither of them finishes a step.

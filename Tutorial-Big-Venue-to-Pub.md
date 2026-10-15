@@ -15,7 +15,7 @@ This is the *Pub test* the 2.0 release was measured against. It took **12 minute
 - Have tonight's setlist as a text file, **one song per line**, written as the songs are named in the show (`Song 22`, `- Stage Patter`…). Close names are matched for you.
 - Open the show (📂 **Open…** top right). It becomes the **show in progress** ([[Show in Progress]]).
 
-Then on the Start screen, choose card **2 · Adapt a show** and click **▶ Guided route: adapt a show to a new venue**. A strip of nine steps appears above every tool, and **Done, next ›** moves on. You can skip any step or do them in another order.
+Then on the Start screen, under *Guided routes*, find the card **Adapt a show to a new venue** and click **▶ Start the route**. A strip of nine steps appears above every tool: it shows where you are, and the button at the bottom right of each tool moves you on (**Go on: 2 Clean up ›** once a step is done). You can skip any step or do them in another order.
 
 ---
 
@@ -26,7 +26,7 @@ Then on the Start screen, choose card **2 · Adapt a show** and click **▶ Guid
 1. **Untick** the fixtures the pub doesn't have (here the 6 ceiling spots and 2 PARs).
 2. Give the kept ones the names the crew will use: *DR: Drums Floor*, *FLB: Front Left (Band)*, *FRB…*, *LG: Logo / Banner*, *FRS: Front Right (Singer)*, *FLS…*. Change **Universe / Address** only if the pub patch differs.
 3. **🔍 Preview** lists everything that goes with the removed fixtures: their values in scenes, emptied groups and functions, and the sliders and buttons that only ran them. It also shows what the Doctor says about the result.
-4. **✓ Apply to the show.**
+4. **✓ Apply to the show.** The step is ticked; **Go on: 2 Clean up ›** opens the next one.
 
 ## 2 · Clean up: Workspace Doctor
 
@@ -38,7 +38,7 @@ Then read the findings that have **no automatic fix**, because only you can deci
 
 ## 3 · Bring functions: skip
 
-The festival's own looks survive step 1 for the kept PARs. Use the [[Function Porter]] only to bring looks from **another** show. Here, click the step's number to tick it as skipped.
+The festival's own looks survive step 1 for the kept PARs. Use the [[Function Porter]] only to bring looks from **another** show. Here, click **Not needed? Skip it** at the top right: the step is marked as skipped and the route moves on to *Groups*.
 
 ## 4 · Groups: Stage & Meshes › Groups
 
@@ -50,13 +50,16 @@ For each one, type the **Name**, tick its fixtures (or select them in the views 
 
 ## 5 · Looks: Look Builder
 
-![Look Builder, Looks tab: two groups × the warm palette, simulated output](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/tutorial/04-looks.png)
+![Look Builder: three groups, warm colour looks on the two pairs, a rainbow on All 6](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/tutorial/04-looks.png)
 
-1. On the **Looks** tab, tick *Singer Pair* and *Band Pair*, click the **Warm** palette's colours (or **all**), then **＋ Add looks**. Two groups × 5 colours give 10 looks.
-2. On the **Chasers** tab, set **Group** to *All 6* and pick a **Song preset** (for example *Ping-pong 1/8 at 120 BPM*). **▶ Play** shows it, and **＋ Add chaser** adds it.
-3. On the right (**To build**), check the names and the function folder, and set **Buttons on a new VC page** to *Looks*. Click **🔍 Check**, then **✓ Add to the show**.
+1. Under **Groups**, tick *Singer Pair*, *Band Pair* and *All 6*.
+2. Under **Colour**, tick **Colour looks** and click the **Warm** palette's colours (or **all**). On the card, click *All 6* to leave it out: two groups × 5 colours give 10 looks.
+3. Tick **Rainbow** and click *Singer Pair* and *Band Pair* on its card, so it runs on *All 6* only.
+4. **Edit…** on the Rainbow card opens the effect panel. The route's second row says where you are (*Looks, in Look Builder › Rainbow*). Pick a recipe (for example *Ping-pong 1/8 at 120 BPM*), watch it with **▶ Play**, and click **Keep these settings ›** at the bottom.
 
-![To build: 10 looks and 1 chaser, buttons on a new page 'Looks'](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/tutorial/05-looks-to-build.png)
+![The Rainbow in the effect panel: the route's second row shows where you are](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/tutorial/05-looks-effect.png)
+
+5. On the right (**Will add**), check the counts and the Doctor's verdict. **On the console** is *A page per group, like the QLC+ wizard*, on a page called *Looks*. Click **✓ Add to the show**, then **Go on: 6 Console ›**.
 
 ## 6 · Console: VC Visual Editor
 
@@ -71,7 +74,7 @@ The pages, buttons and their wiring stay as they were. Drag, align or resize any
 
 ## 7 · Stage: Stage & Meshes
 
-This step is optional for the show itself, but it helps the paperwork and QLC+'s 3D view. On the **Stage** tab, enter the pub's stage size in metres (for example 5 × 3.5 × 3) and click **Apply**. Then use **Place** to push the band meshes back onto the stage, on the floor, lined up. Meshes whose model file isn't found are listed but not drawn.
+This step is optional for the show itself, but it helps the paperwork and QLC+'s 3D view (**Skip this step** at the top right moves on without it). On the **Stage** tab, enter the pub's stage size in metres (for example 5 × 3.5 × 3) and click **Apply**. Then use **Place** to push the band meshes back onto the stage, on the floor, lined up. Meshes whose model file isn't found are listed but not drawn.
 
 ## 8 · Setlist
 
@@ -91,7 +94,7 @@ Click **🔍 Check** again. **0 errors** is the goal. What usually remains:
 - **D012 Input bindings but no input device**: the festival's MIDI controller isn't patched. Patch it in QLC+ if the pub has one.
 - **D018**: a setlist song that lights nothing, until you fix it in step 8.
 
-Then click **💾 Save as new file…** (top right). Next to the `.qxw` you get **one report** with every step. It says what each tool did, including what the Stage, VC Editor and Setlist steps changed, and gives the Doctor's result after each tool that rebuilt the show.
+Then click **Finish the route** and **💾 Save as new file…** (top right). Next to the `.qxw` you get **one report** with every step. It says what each tool did, including what the Stage, VC Editor and Setlist steps changed, and gives the Doctor's result after each tool that rebuilt the show.
 
 ---
 
