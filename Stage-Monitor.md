@@ -42,11 +42,21 @@ Each cue list on the page has a mode. It decides whether the tablet can move the
 | | Read-only (default) | Control |
 |---|---|---|
 | What the tablet shows | the current and the next cue | the same |
-| What the tablet can do | nothing: taps and swipes only scroll the list | two big buttons at the bottom, *Previous* and *Next* |
+| What the tablet can do | nothing: taps and swipes only scroll the list | three buttons at the bottom: *Previous*, *Stop* and *Next* |
 | Who moves the cue list | the pedal, or the operator in QLC+ | the pedal and QLC+ as before, plus anyone holding the tablet |
 | When to use it | the usual case: the pedal is the controller and the tablet is a display | there is no pedal, the pedal fails mid-show, or someone without the pedal has to step through the songs |
 
-In Control mode *Previous* and *Next* do exactly what the pedal or the CueList's own buttons in QLC+ do on that list. They act only after a long press (0.6 s; the button fills while you hold it), so a stray tap or a guitar neck brushing the screen does nothing. They cannot play a different list, stop the show or jump to a step: in QLC+ 5.3.0 selecting a step while the list plays does not change what plays, so the page leaves it out.
+In Control mode *Previous* and *Next* do exactly what the pedal or the CueList's own buttons in QLC+ do on that list. By default they act only after a 0.6 s press (the button fills while you hold it), so a stray tap or a guitar neck brushing the screen does nothing.
+
+### Safety hold
+
+*Safety hold*, under *The page*, sets how long *Previous* and *Next* must be held: 0.3, 0.6 (the default), 1 or 1.5 seconds, or *Off: a tap acts*. With a hold, skipping several songs takes a hold per song. When the setlist changes mid-show and you have to jump four songs, four taps are quicker than four holds, so choose *Off*. Then a tap acts at once, and anything that touches the screen moves the list too. It applies to every list in Control mode. Export again after changing it.
+
+*Stop* keeps a longer hold in every case: twice the safety hold and never less than 1.2 s. Even with the hold off, a tap on Stop does nothing.
+
+*Stop* (since 3.5.5) is the CueList's own Stop button, so it stops that list the way the Stop button in QLC+ would, with the list's own fade. It needs a longer press, 1.2 s with the default safety hold (see *Safety hold* below). It works only while the list plays or is paused and is greyed out otherwise, because in QLC+ a Stop on a list that is already stopped sends it back to its first step. If the CueList uses the *Play/Stop/Pause* layout (set in the CueList's properties in QLC+), its second button pauses instead of stopping, and the tablet's button follows: it reads *Pause*, then *Resume*. *Play* is left out on purpose: the pedal or QLC+ starts the list again from the step where it stopped.
+
+The buttons cannot play a different list, stop the other lists or jump to a step: in QLC+ 5.3.0 selecting a step while the list plays does not change what plays, so the page leaves it out. There is no blackout button either: QLC+ 5's web connection has no blackout command, only Virtual Console buttons set to *Blackout*, and those can get out of step with the real blackout.
 
 Read-only is the safer choice when the tablet stands where people can reach it. Choose Control for one list when you want a backup for the pedal.
 
@@ -85,7 +95,7 @@ With several lists the page has tabs, and it switches to the list that just move
 
 Set a long screen timeout on the tablet. A page served over plain `http` cannot keep the screen on by itself.
 
-In Control mode *Previous* and *Next* sit at the bottom; hold one for 0.6 s (see *Read-only or Control* above).
+In Control mode *Previous*, *Stop* and *Next* sit at the bottom. With the default safety hold, hold *Previous* or *Next* for 0.6 s and *Stop* for 1.2 s; with the hold off, tap *Previous* or *Next* (see *Safety hold* above).
 
 ## At home and at the gig
 
