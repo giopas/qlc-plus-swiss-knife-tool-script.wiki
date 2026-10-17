@@ -6,14 +6,16 @@ The page only shows by default; the pedal stays the controller. Swiss Knife read
 
 ![The Stage Monitor page while a pedal moves through the setlist, then QLC+ drops out and comes back](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/stage-monitor.gif)
 
-There are three ways to put a show on a tablet, and they do different jobs:
+QLC+ itself offers two other ways to follow a show from a tablet. They do other jobs:
 
-| | Stage Monitor | Setlist's 📱 Tablet page ([[Setlist Manager]]) | QLC+'s own web page (`qlcplus -w`) |
+| | Stage Monitor | QLC+'s web interface | A QLC+ client |
 |---|---|---|---|
-| Follows QLC+ | yes | no, you tick songs by hand | yes |
-| Needs a network | yes, tablet and QLC+ on the same one | no | yes |
-| What it shows | the current and the next cue, big | every setlist, big | the whole Virtual Console at its desktop layout, scaled down |
-| Can a tap change the show | only in Control mode, with a long press | no | yes, every widget |
+| What it is | this page, served from the folder Swiss Knife exports | QLC+'s built-in web server, opened in a browser | a second QLC+ (another computer, or QLC+ for Android) connected to the QLC+ that runs the show |
+| How to start it | QLC+ with web access, then Start Stage Monitor | QLC+ with web access, then `http://<computer>:9999` | *Server setup* on the main QLC+, *Client setup* on the other one |
+| What it shows | the current and the next cue, big | the whole Virtual Console at its desktop layout, scaled down on a tablet | the whole QLC+ |
+| Can a tap change the show | only in Control mode, with a long press | yes, every widget | yes, everything |
+
+QLC+ documents the web interface in [Web Interface](https://docs.qlcplus.org/v5/advanced/web-interface). Its documentation has no page on the client yet; in QLC+ 5 both setups are in the Actions menu under *Network* (*Server setup* and *Client setup*).
 
 ## Use it
 
@@ -60,7 +62,7 @@ At home, with Swiss Knife: choose the cue lists and export the page. Export agai
 
 At the gig you need two things running on the computer, and Swiss Knife is not one of them:
 
-1. **QLC+ with web access** and the show loaded, for example `/Applications/QLC+.app/Contents/MacOS/qlcplus5 -w -o "/path/to/show.qxw"`. On QLC+ 5.2 the program is called `qlcplus`; with your own build, `ls /Applications/QLC+.app/Contents/MacOS/` shows the name.
+1. **QLC+ with web access** and the show loaded, for example `/Applications/QLC+.app/Contents/MacOS/qlcplus5 -w -o "/path/to/show.qxw"`. On QLC+ 5.2 the program is called `qlcplus`; with your own build, `ls /Applications/QLC+.app/Contents/MacOS/` shows the name. Instead of `-w` you can start the web server from QLC+ itself: Actions menu → *Network* → *Server setup* → *Web server*. See [Web Interface](https://docs.qlcplus.org/v5/advanced/web-interface) in the QLC+ documentation.
 2. **The page server**: double-click **Start Stage Monitor** in the exported `stage_monitor` folder. A window opens with the address to type on the tablet (the computer's own Wi-Fi first), says whether QLC+ answers and, if not, the exact command to start it with `-w` and your show. It also lists each device that opens the page. *▶ Serve* in Swiss Knife does the same when the app is open.
 
 **Keep that window open for the whole show.** The window is the server, so closing it stops it; minimize it or move it aside instead. On a Mac, closing the Terminal window asks whether to end the running process, and yes stops the server. A page already open on the tablet keeps following QLC+ for a while, because the live cue comes straight from QLC+ on port 9999. But the next time the tablet reloads the page (after waking from sleep, a pull to refresh, or Chrome reloading the tab on its own) it gets *connection refused*. Start the window before the show and close it after, like QLC+.
