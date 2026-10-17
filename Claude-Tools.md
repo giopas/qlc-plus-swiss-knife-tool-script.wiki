@@ -13,6 +13,7 @@ Claude Desktop can offer these from the Swiss Knife connection. The Dictionary's
 | Write the Dictionary of a show | Describe every function of a show and save the dictionary next to it. |
 | Check and fix a show | Run the Doctor, explain the findings, fix what is safe and save a new file. |
 | Adapt a show to fewer fixtures | Keep some fixtures, preview what goes, then reduce and save. |
+| A tablet page for the stage | Choose the setlist cue list, set up the Stage Monitor page and export it next to the show. |
 | Buttons for looks that have none | Find the chasers and scenes the setlist uses that have no button and put them on a page. |
 
 ## Usual sequences
@@ -26,8 +27,9 @@ Claude Desktop can offer these from the Swiss Knife connection. The Dictionary's
 - Buttons for existing functions: vc_pages → edit_vc new_page → edit_vc create (SoloFrame) → edit_vc create (Button, func_id) → save_show.
 - Tonight's setlist: setlist (apply=false) → show the matches → setlist → save_show.
 - Dictionary: dictionary_context → dictionary_set (auto_steps, draft_missing) → dictionary_save.
+- A tablet on stage: stage_monitor (to see the cue lists) → stage_monitor config → stage_monitor export.
 
-Every change is a History step (show_history, undo). Only save_show and dictionary_save write files, always new ones.
+Every change is a History step (show_history, undo). Only save_show and dictionary_save write files, always new ones; stage_monitor writes only its settings and its own page.
 
 ## The tools
 
@@ -52,6 +54,7 @@ Every change is a History step (show_history, undo). Only save_show and dictiona
 | `vc_pages` | Virtual Console pages | Reads | List the Virtual Console pages and their frames (ids you need for `edit_vc`). |
 | `edit_vc` | Edit the Virtual Console | Changes | One Virtual Console edit (one History step each). Read `guide` with `edit_vc:<op>` for one operation. |
 | `setlist` | Setlist to chaser | Changes | Turn a setlist into the cue list chaser: songs are matched to the show's functions by name. |
+| `stage_monitor` | Stage Monitor page | Changes | Make the Stage Monitor page: a tablet on stage shows the cue that is playing and the next one, live from QLC+, for a player who steps through the setlist with a pedal and cannot see the laptop. |
 | `compare` | Compare shows | Reads | Compare the show in progress with another .qxw (read only). |
 | `dictionary_context` | Dictionary: read functions | Reads | Read what every function is, to write the Dictionary. |
 | `dictionary_set` | Dictionary: set descriptions | Changes | Store descriptions (in memory; `dictionary_save` writes the file). |
@@ -327,6 +330,25 @@ Turn a setlist into the cue list chaser: songs are matched to the show's functio
 Answers: The matches, then what was built and `left_out` (songs with no function).
 
 Show the matches to the user before applying. Each cue note names the button that plays the same look.
+
+### `stage_monitor`
+
+Make the Stage Monitor page: a tablet on stage shows the cue that is playing and the next one, live from QLC+, for a player who steps through the setlist with a pedal and cannot see the laptop.
+
+| Argument | Meaning |
+|---|---|
+| `config` | Settings to change; leave out to read them. `lists` [{id, label, mode, steps}] in page order (the whole list): `mode` is `read` (default) or `control` (Previous and Next with a long press); `steps` maps a step index (from 0) to `{hide: true}` or `{label: "…"}`. Also `title`, `font` (S, M, L, XL), `theme` (`dark`, `contrast`, `black` for a white song on black, `dim` for a grey song on black), `show_next`, `show_clock`, `show_numbers`, `ws_port` (QLC+, 9999), `http_port` (the page, 8080). |
+| `export` | true writes `index.html` and `serve_stage.py`. |
+| `folder` | Where to export, inside a shared folder. Default: `stage_monitor` next to the show. |
+| `lang` | Language of the words on the page: en, it, fr, de, es, pt, ja or zh. |
+
+Answers: `cuelists` [{id, caption, where, chaser, steps, inputs}], `config`, `missing` (configured lists gone from the show), `not_on_page`, `settings_file`, and after an export `exported` and `next`.
+
+```json
+{"config": {"theme": "black", "lists": [{"id": "4001", "label": "Set 1", "mode": "read", "steps": {"0": {"label": "Walk-in"}}}]}, "export": true}
+```
+
+The show is never changed. Settings go to <show>.stage.json next to the show. An export replaces only a page and server the Stage Monitor wrote. The tablet needs QLC+ started with `-w`; serve the folder with ▶ Serve in the Swiss Knife window or `python3 serve_stage.py`.
 
 ### `compare`
 

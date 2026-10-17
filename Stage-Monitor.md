@@ -1,44 +1,62 @@
 # Stage Monitor
 
-A page for a tablet on stage that shows where the show is: the cue that is playing, in big type, and the next one, live from QLC+. It is made for the player who steps through the setlist with a MIDI pedal and cannot see the laptop. When the setlist changes during the show, a look down is enough to know which song the lights are on.
+A page for a tablet on stage. It shows the cue QLC+ is playing now, in big type, and the next one, and it follows QLC+ live. It was made for the player who steps through the setlist with a MIDI pedal and cannot see the laptop: when the order changes during the show, a look down at the tablet says which song the lights are on.
 
-The page is read-only by default; the pedal stays the controller. Swiss Knife only reads the show. It writes the page and a settings file, never the `.qxw`.
+The page only shows by default; the pedal stays the controller. Swiss Knife reads the show to make the page and never changes the `.qxw`.
 
-How it fits with the other pages for a tablet:
+![The Stage Monitor page while a pedal moves through the setlist, then QLC+ drops out and comes back](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/stage-monitor.gif)
+
+There are three ways to put a show on a tablet, and they do different jobs:
 
 | | Stage Monitor | Setlist's 📱 Tablet page ([[Setlist Manager]]) | QLC+'s own web page (`qlcplus -w`) |
 |---|---|---|---|
-| Live from QLC+ | yes | no, you tick songs by hand | yes |
-| Needs a network | yes, the tablet and QLC+ on the same one | no | yes |
-| What it shows | the current and the next cue, big | the setlists, big | the whole Virtual Console at its desktop layout, scaled down |
-| Can it change the show on stage | only in Control mode, with a long press | no | every widget, with a tap |
+| Follows QLC+ | yes | no, you tick songs by hand | yes |
+| Needs a network | yes, tablet and QLC+ on the same one | no | yes |
+| What it shows | the current and the next cue, big | every setlist, big | the whole Virtual Console at its desktop layout, scaled down |
+| Can a tap change the show | only in Control mode, with a long press | no | yes, every widget |
 
 ## Use it
 
-1. Open the show and go to **Stage Monitor** (side menu, 4 · Run the show).
-2. Tick the cue lists to show. Each card says where the CueList is (page, frame, frame page), which chaser it plays, how many steps and which keys or MIDI move it. The `#` number is the widget ID the page asks QLC+ about.
-3. For each ticked list: a label (the CueList's caption when empty), the mode, the order on the page (↑ ↓), and under **Steps** which steps to show and the name each one gets on the page. Hidden steps are left out of the list and of *Next*, but if the show lands on one it is still shown.
-4. On the right, the page: title, text size (S, M, L, XL), dark or high-contrast colours, the next cue, the time, step numbers, and the ports (QLC+ 9999, page 8080).
-5. **👁 Preview** opens the page here, connected to the QLC+ on this computer.
-6. **⤓ Export the page** writes a folder `stage_monitor` next to the show (or the folder you choose) with `index.html` and `serve_stage.py`.
-7. **▶ Serve** shares the folder on the network. The screen shows this computer's addresses and the full address to open on the tablet, for example `http://192.168.2.1:8080/`.
+![The Stage Monitor screen in Swiss Knife](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/19-stage-monitor.png)
 
-Everything you set is kept in `<show>.stage.json` next to the show, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share it. Lists are matched by widget ID: after you change the show, the screen says which lists are gone and which are new, and Export again keeps your labels.
+1. Open the show and go to **Stage Monitor** (side menu, 4 · Run the show).
+2. Tick the cue lists to show. Each card says where the CueList sits (page, frame, frame page), which chaser it plays, how many steps it has and which keys or MIDI notes move it. The `#` number is the widget ID the page asks QLC+ about.
+3. For each ticked list, set a label (empty means the CueList's caption), the mode and its place on the page (↑ ↓). Under *Steps*, untick the steps that are not songs and type the name a step should have on the page. A hidden step is left out of the list and of *Next*; if the show lands on one anyway, the page shows it.
+4. On the right: the title, the text size (S to XL), the colours, whether to show the next cue, the time and step numbers, and the ports (QLC+ 9999, the page 8080).
+5. *👁 Preview* opens the page here, connected to the QLC+ on this computer.
+6. *⤓ Export the page* writes a `stage_monitor` folder next to the show (or in the folder you choose) with `index.html` and `serve_stage.py`. It replaces only files the Stage Monitor wrote, so a folder with another `index.html` in it is refused.
+7. *▶ Serve* shares the folder on the network. The screen shows this computer's addresses and the full address to type on the tablet, for example `http://192.168.2.1:8080/`.
+
+Your choices are kept in `<show>.stage.json` next to the show, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share them. Lists are matched by widget ID: after you change the show, the screen names the lists that are gone and the new ones, and the next export keeps your labels.
+
+## Colours
+
+| Choice | What it looks like |
+|---|---|
+| Dark | Dark grey, the current song on a yellow band, the next one in blue. |
+| High contrast | Black and white, the current song on a bright yellow band. |
+| Black, white song | A black screen. Only the current song is lit, in white; the rest is dark grey. |
+| Black, grey song | The same with the current song in grey, for the darkest stage. |
+
+The two black choices are for shows where a bright tablet would show in the audience's photos or spill onto the band. Turn the tablet's own brightness down as well; the page cannot do that.
+
+![The page in Black, white song](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/21-stage-page-black.png)
 
 ## On the tablet
 
-- **The dot** in the corner: green connected, amber connecting, red not connected. When the connection drops, the current cue turns grey and a red note says so, and the page tries again by itself (after 1 s, 2 s, then every 5 s). It never shows an old position as if it were live.
-- **Several lists** get tabs. The page follows the list that just moved.
-- **Stopped**: the step that *Play* would start from has a dashed outline.
-- **⛶** goes full screen (on Android; on iPad add the page to the home screen instead).
-- **Triple tap on the title** shows the last 30 messages from QLC+, for when something does not move.
-- Set a long screen timeout on the tablet: a page served over plain `http` cannot keep the screen on by itself.
+The dot in the corner is green when the page is connected, amber while it connects and red when it is not. When the connection drops, the current song greys out and a red note says so; the page tries again after 1 s, 2 s and then every 5 s, so it never shows an old position as if it were live.
 
-**Control mode** adds *Previous* and *Next* at the bottom. They act only after a long press (0.6 s, the button fills up while you hold), so a stray tap or a guitar neck does nothing. There is no jump to a step: in QLC+ 5.3.0 selecting a step while the list plays does not change what plays.
+With several lists the page has tabs, and it switches to the list that just moved. When a list is stopped, the step that *Play* would start from has a dashed outline.
+
+⛶ makes the page full screen on Android. On an iPad, add the page to the home screen instead. A triple tap on the title shows the last 30 messages from QLC+, which helps when something does not move.
+
+Set a long screen timeout on the tablet. A page served over plain `http` cannot keep the screen on by itself.
+
+Control mode adds *Previous* and *Next* at the bottom. They act only after a long press (0.6 s; the button fills while you hold it), so a stray tap or a guitar neck does nothing. There is no jump to a step: in QLC+ 5.3.0, selecting a step while the list plays does not change what plays.
 
 ## Before the show (macOS)
 
-The Mac makes its own Wi-Fi network for the tablet, so no router is needed.
+The Mac can make its own Wi-Fi network for the tablet, with no router.
 
 1. System Settings → General → Sharing → **Internet Sharing** (the ⓘ button).
 2. *Share your connection from*: a wired port (Thunderbolt Bridge or a USB-C Ethernet adapter). *To devices using*: **Wi-Fi**.
@@ -47,15 +65,11 @@ The Mac makes its own Wi-Fi network for the tablet, so no router is needed.
 5. Start QLC+ with web access: `/Applications/QLC+.app/Contents/MacOS/qlcplus5 -w` (QLC+ 5.2: `qlcplus -w`; adapt the path to your build).
 6. The first time, allow incoming connections for QLC+ and for Swiss Knife (or Python) when macOS asks.
 
-Things to know:
-
-- Some macOS versions refuse to share from a port with no cable plugged in. Try it at home first; a small USB-powered travel router is the fallback.
-- While it shares, the Mac cannot join the venue's Wi-Fi.
-- Without Swiss Knife running, serve the page from Terminal in the export folder: `python3 serve_stage.py`.
+Some macOS versions refuse to share from a port with no cable plugged in, so try it at home first; a small USB-powered travel router is the fallback. While it shares, the Mac cannot join the venue's Wi-Fi. To serve the page without Swiss Knife, run `python3 serve_stage.py` in the export folder.
 
 ## Linux and Windows
 
-The exported folder and `serve_stage.py` work everywhere; only the network differs.
+The exported folder and `serve_stage.py` work everywhere. Only the network setup differs.
 
 | Step | Linux | Windows |
 |---|---|---|
@@ -64,21 +78,25 @@ The exported folder and `serve_stage.py` work everywhere; only the network diffe
 | Without the script | `python3 -m http.server 8080 --directory stage_monitor` | `py -m http.server 8080 --directory stage_monitor` |
 | Create the Wi-Fi network | `nmcli device wifi hotspot ifname wlan0 ssid StageMonitor password <password>` (NetworkManager, with DHCP) | Settings → Network & internet → Mobile hotspot, share over Wi-Fi |
 | Usual address of the computer | `10.42.0.1` | `192.168.137.1` |
-| Firewall | `sudo ufw allow 8080/tcp` and `sudo ufw allow 9999/tcp` (if ufw is on) | Allow Python and QLC+ on **Private** networks at the first prompt; set the hotspot network to Private |
+| Firewall | `sudo ufw allow 8080/tcp` and `sudo ufw allow 9999/tcp` (if ufw is on) | Allow Python and QLC+ on **Private** networks at the first prompt, and set the hotspot network to Private |
 | Address on the tablet | `http://10.42.0.1:8080/` | `http://192.168.137.1:8080/` |
 
-- The Wi-Fi adapter must support access-point mode (most laptop adapters do; `iw list` on Linux).
-- Windows' Mobile hotspot may want an internet connection to share on some builds. If it refuses, use a travel router.
-- Any other web server (nginx, Caddy, IIS) works too: it only has to serve the `stage_monitor` folder on the network.
+The Wi-Fi adapter has to support access-point mode; most laptop adapters do (`iw list` on Linux tells you). Windows' Mobile hotspot wants an internet connection to share on some builds; if it refuses, use a travel router. Any other web server (nginx, Caddy, IIS) works too, as long as it serves the `stage_monitor` folder on the network.
 
 ## Checklist at home
 
-- [ ] Wi-Fi from the computer on, the tablet joins, the address shown in Swiss Knife opens the page.
-- [ ] A press on the pedal moves the highlight at once (well under a second).
+- [ ] The computer's Wi-Fi is on, the tablet joins it, and the address shown in Swiss Knife opens the page.
+- [ ] A press on the pedal moves the highlight at once.
 - [ ] Tablet Wi-Fi off and on: the page comes back by itself.
 - [ ] Quit QLC+ and start it again: the page comes back by itself.
 - [ ] Two hours with the screen on: the page and QLC+ still agree.
 
+## Asking Claude
+
+When Claude is connected (see [[Connect Claude to Swiss Knife]]), ask it to set up the Stage Monitor for a show. The `stage_monitor` tool lists the cue lists and their steps, changes the settings and exports the page; the ready request *A tablet page for the stage* does the whole job for the setlist. Claude cannot serve the page: press *▶ Serve* in the window or run `serve_stage.py`. See [[Claude Tools]].
+
 ## How it works
 
-The page talks to QLC+ directly over QLC+'s web socket (`ws://<computer>:9999/qlcplusWS`); Swiss Knife does not sit in between. The page asks QLC+ for each list's status every 2 seconds and QLC+ tells it at once when a list moves. QLC+ 5 sends those messages only after its own web page has been drawn once, so the stage page asks for it (`/vc.json`) when it connects. The details are in `docs/STAGE_MONITOR_PROTOCOL.md` in the repository, and `tools/stage_probe.html` logs every message if you want to look yourself.
+The page talks to QLC+ over QLC+'s web socket (`ws://<computer>:9999/qlcplusWS`); Swiss Knife does not sit in between. It asks QLC+ for each list's status every 2 seconds, and QLC+ tells it at once when a list moves. QLC+ 5 sends those messages only after its own web page has been drawn once, so the stage page asks for that page (`/vc.json`) every time it connects. The messages are listed in `docs/STAGE_MONITOR_PROTOCOL.md` in the repository, and `tools/stage_probe.html` logs them as they come.
+
+To retake the pictures on this page: `python3 tools/shots.py stage` (no QLC+ needed; `--lang it` for Italian).
