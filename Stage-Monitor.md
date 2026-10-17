@@ -24,7 +24,7 @@ There are three ways to put a show on a tablet, and they do different jobs:
 3. For each ticked list, set a label (empty means the CueList's caption), the mode and its place on the page (↑ ↓). Under *Steps*, untick the steps that are not songs and type the name a step should have on the page. A hidden step is left out of the list and of *Next*; if the show lands on one anyway, the page shows it.
 4. On the right: the title, the text size (S to XL), the colours, whether to show the next cue, the time and step numbers, and the ports (QLC+ 9999, the page 8080).
 5. *👁 Preview* opens the page in your browser, connected to the QLC+ on this computer. From the app's own window it opens your default browser; from a browser tab it opens a new tab in that browser.
-6. *⤓ Export the page* writes a `stage_monitor` folder next to the show (or in the folder you choose) with `index.html` and `serve_stage.py`. It replaces only files the Stage Monitor wrote, so a folder with another `index.html` in it is refused.
+6. *⤓ Export the page* writes a `stage_monitor` folder next to the show (or in the folder you choose): `index.html`, `serve_stage.py` and **Start Stage Monitor**, the file you double-click at the gig (`.command` on macOS, `.bat` on Windows, `.sh` on Linux). *📂 Show the folder* opens it. An export replaces only files the Stage Monitor wrote, so a folder with another `index.html` in it is refused.
 7. *▶ Serve* shares the folder on the network. The screen shows this computer's addresses and the full address to type on the tablet, for example `http://192.168.2.1:8080/`.
 
 Your choices are kept in `<show>.stage.json` next to the show, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share them. Lists are matched by widget ID: after you change the show, the screen names the lists that are gone and the new ones, and the next export keeps your labels.
@@ -61,7 +61,9 @@ At home, with Swiss Knife: choose the cue lists and export the page. Export agai
 At the gig you need two things running on the computer, and Swiss Knife is not one of them:
 
 1. **QLC+ with web access** and the show loaded, for example `/Applications/QLC+.app/Contents/MacOS/qlcplus5 -w -o "/path/to/show.qxw"`. On QLC+ 5.2 the program is called `qlcplus`; with your own build, `ls /Applications/QLC+.app/Contents/MacOS/` shows the name.
-2. **The page server**: `python3 serve_stage.py` in the exported `stage_monitor` folder, or *▶ Serve* if Swiss Knife happens to be open. The script prints the address to type on the tablet, the computer's own Wi-Fi first.
+2. **The page server**: double-click **Start Stage Monitor** in the exported `stage_monitor` folder. A window opens with the address to type on the tablet (the computer's own Wi-Fi first), says whether QLC+ answers and, if not, the exact command to start it with `-w` and your show. It also lists each device that opens the page. Close the window to stop. *▶ Serve* in Swiss Knife does the same when the app is open.
+
+Start Stage Monitor uses the installed Swiss Knife app, so Python is not needed. Without the app it uses Python 3 (`python3 serve_stage.py` in the folder is the same thing by hand). The first time on a Mac, Terminal may ask to open a file in Documents: allow it.
 
 On the tablet, type the address with **`http://`**, for example `http://192.168.2.1:8080/`. Chrome on Android often tries `https://` by itself and then shows `ERR_SSL_PROTOCOL_ERROR`. The page cannot work over https, because its connection to QLC+ is plain `ws://`. Type `http://` in full, or switch off *Always use secure connections* in Chrome's privacy settings, then add the page to the home screen. When a device asks for https, the script and the Serve screen say so.
 
@@ -113,7 +115,7 @@ The Wi-Fi adapter has to support access-point mode; most laptop adapters do (`iw
 
 ## Asking Claude
 
-When Claude is connected (see [[Connect Claude to Swiss Knife]]), ask it to set up the Stage Monitor for a show. The `stage_monitor` tool lists the cue lists and their steps, changes the settings and exports the page; the ready request *A tablet page for the stage* does the whole job for the setlist. Claude cannot serve the page: press *▶ Serve* in the window or run `serve_stage.py`. See [[Claude Tools]].
+When Claude is connected (see [[Connect Claude to Swiss Knife]]), ask it to set up the Stage Monitor for a show. The `stage_monitor` tool lists the cue lists and their steps, changes the settings and exports the page; the ready request *A tablet page for the stage* does the whole job for the setlist. Claude cannot serve the page: double-click Start Stage Monitor in the folder, or press *▶ Serve* in the window. See [[Claude Tools]].
 
 ## How it works
 
