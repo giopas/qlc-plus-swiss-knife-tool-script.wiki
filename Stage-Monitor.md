@@ -23,13 +23,44 @@ QLC+ documents the web interface in [Web Interface](https://docs.qlcplus.org/v5/
 
 1. Open the show and go to **Stage Monitor** (side menu, 4 · Run the show).
 2. Tick the cue lists to show. Each card says where the CueList sits (page, frame, frame page), which chaser it plays, how many steps it has and which keys or MIDI notes move it. The `#` number is the widget ID the page asks QLC+ about.
-3. For each ticked list, set a label (empty means the CueList's caption), the mode and its place on the page (↑ ↓). Under *Steps*, untick the steps that are not songs and type the name a step should have on the page. A hidden step is left out of the list and of *Next*; if the show lands on one anyway, the page shows it.
-4. On the right: the title, the text size (S to XL), the colours, whether to show the next cue, the time and step numbers, and the ports (QLC+ 9999, the page 8080).
+3. For each ticked list, set a label (empty means the CueList's caption), the mode (*Read-only* or *Control*, see below) and its place on the page (↑ ↓). Under *Steps*, untick the steps that are not songs and type the name a step should have on the page. A hidden step is left out of the list and of *Next*; if the show lands on one anyway, the page shows it.
+4. On the right: the title, the text size (S to XL), the colours, whether to show the next cue, the time, step numbers and step notes, and the ports (QLC+ 9999, the page 8080).
 5. *👁 Preview* opens the page in your browser, connected to the QLC+ on this computer. From the app's own window it opens your default browser; from a browser tab it opens a new tab in that browser.
-6. *⤓ Export the page* writes a `stage_monitor` folder next to the show (or in the folder you choose): `index.html`, `serve_stage.py` and **Start Stage Monitor**, the file you double-click at the gig (`.command` on macOS, `.bat` on Windows, `.sh` on Linux). *📂 Show the folder* opens it. An export replaces only files the Stage Monitor wrote, so a folder with another `index.html` in it is refused.
+6. *⤓ Export the page* writes a `stage_monitor` folder next to the show (or in the folder you choose): `index.html`, `serve_stage.py` and **Start Stage Monitor**, the file you double-click at the gig (`.command` on macOS, `.bat` on Windows, `.sh` on Linux). *📂 Show the folder* opens it. See *Exporting again* below for what happens when the folder already has a page.
 7. *▶ Serve* shares the folder on the network. The screen shows this computer's addresses and the full address to type on the tablet, for example `http://192.168.2.1:8080/`.
 
 Your choices are kept in `<show>.stage.json` next to the show, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share them. Lists are matched by widget ID: after you change the show, the screen names the lists that are gone and the new ones, and the next export keeps your labels.
+
+## Step notes
+
+QLC+ lets you write a note on each step of a CueList (the *Note* column in the CueList). It is a good place for what the player needs to know before a song: the key, a capo, who counts in. With *Show step notes* ticked (the default) the page shows each note in small type under the step's name; untick it for a cleaner page. The notes come from the show, so change them in QLC+ and export again.
+
+## Read-only or Control
+
+Each cue list on the page has a mode. It decides whether the tablet can move the show.
+
+| | Read-only (default) | Control |
+|---|---|---|
+| What the tablet shows | the current and the next cue | the same |
+| What the tablet can do | nothing: taps and swipes only scroll the list | two big buttons at the bottom, *Previous* and *Next* |
+| Who moves the cue list | the pedal, or the operator in QLC+ | the pedal and QLC+ as before, plus anyone holding the tablet |
+| When to use it | the usual case: the pedal is the controller and the tablet is a display | there is no pedal, the pedal fails mid-show, or someone without the pedal has to step through the songs |
+
+In Control mode *Previous* and *Next* do exactly what the pedal or the CueList's own buttons in QLC+ do on that list. They act only after a long press (0.6 s; the button fills while you hold it), so a stray tap or a guitar neck brushing the screen does nothing. They cannot play a different list, stop the show or jump to a step: in QLC+ 5.3.0 selecting a step while the list plays does not change what plays, so the page leaves it out.
+
+Read-only is the safer choice when the tablet stands where people can reach it. Choose Control for one list when you want a backup for the pedal.
+
+## Exporting again
+
+Export again whenever the setlist or the step names change. When the folder already has a page from an earlier export, Swiss Knife lists the files and asks before replacing them. Choose *Cancel* to keep the earlier page.
+
+This is the only place where Swiss Knife writes over files. Everywhere else it writes new files and never replaces one (a changed show is saved as `<name>_v<N+1>.qxw`). The exception is limited:
+
+- only `index.html`, `serve_stage.py` and the Start Stage Monitor files are replaced, and only when the Stage Monitor wrote them itself; a folder with another `index.html` in it is refused;
+- the show and every other file in the folder are never touched;
+- Claude can replace them too, but its tool stops and names the files first, and it calls again only after you said yes.
+
+The settings file `<show>.stage.json` next to the show is also the Stage Monitor's own. Swiss Knife saves it whenever you change a setting on the screen, without asking, because it holds nothing but those settings.
 
 ## Colours
 
@@ -54,7 +85,7 @@ With several lists the page has tabs, and it switches to the list that just move
 
 Set a long screen timeout on the tablet. A page served over plain `http` cannot keep the screen on by itself.
 
-Control mode adds *Previous* and *Next* at the bottom. They act only after a long press (0.6 s; the button fills while you hold it), so a stray tap or a guitar neck does nothing. There is no jump to a step: in QLC+ 5.3.0, selecting a step while the list plays does not change what plays.
+In Control mode *Previous* and *Next* sit at the bottom; hold one for 0.6 s (see *Read-only or Control* above).
 
 ## At home and at the gig
 

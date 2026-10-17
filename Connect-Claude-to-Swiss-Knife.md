@@ -139,7 +139,7 @@ Claude also has a `guide` tool. It answers with the arguments, the answer and an
 
 ## Fewer permission questions
 
-Claude Desktop asks before it uses a tool, and Swiss Knife has many small ones, so you will see a lot of questions at first. Choosing **Always allow** is reasonable, because the limits live in Swiss Knife and not in the question: only your folders, only new files, nothing deleted or overwritten. The one file Claude may replace is a Stage Monitor page (and its settings) that the Stage Monitor wrote itself.
+Claude Desktop asks before it uses a tool, and Swiss Knife has many small ones, so you will see a lot of questions at first. Choosing **Always allow** is reasonable, because the limits live in Swiss Knife and not in the question: only your folders, only new files, nothing deleted or overwritten. The one exception is a page from an earlier [[Stage Monitor]] export: Claude's tool stops and names the files, asks you, and replaces them only after you said yes. Files the Stage Monitor did not write are never replaced.
 
 Each tool also tells Claude whether it only reads or whether it changes the show in progress. Reading tools are the guide, the show list, summary, Doctor check, fixtures, source functions, looks options, Virtual Console pages, compare, Dictionary read and History. Where Claude Desktop lets you set permissions per tool (*Settings › Extensions › QLC+ Swiss Knife*), you can allow the reading group once and keep **Save as a new file** and **Dictionary: save as new file** on *Needs approval*. Those two are the only tools that write to disk.
 
