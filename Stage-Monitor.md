@@ -54,18 +54,38 @@ Set a long screen timeout on the tablet. A page served over plain `http` cannot 
 
 Control mode adds *Previous* and *Next* at the bottom. They act only after a long press (0.6 s; the button fills while you hold it), so a stray tap or a guitar neck does nothing. There is no jump to a step: in QLC+ 5.3.0, selecting a step while the list plays does not change what plays.
 
-## Before the show (macOS)
+## At home and at the gig
 
-The Mac can make its own Wi-Fi network for the tablet, with no router.
+At home, with Swiss Knife: choose the cue lists and export the page. Export again whenever the setlist or the step names change, because the page carries the names it was exported with.
+
+At the gig you need two things running on the computer, and Swiss Knife is not one of them:
+
+1. **QLC+ with web access** and the show loaded, for example `/Applications/QLC+.app/Contents/MacOS/qlcplus5 -w -o "/path/to/show.qxw"`. On QLC+ 5.2 the program is called `qlcplus`; with your own build, `ls /Applications/QLC+.app/Contents/MacOS/` shows the name.
+2. **The page server**: `python3 serve_stage.py` in the exported `stage_monitor` folder, or *▶ Serve* if Swiss Knife happens to be open. The script prints the address to type on the tablet, the computer's own Wi-Fi first.
+
+On the tablet, type the address with **`http://`**, for example `http://192.168.2.1:8080/`. Chrome on Android often tries `https://` by itself and then shows `ERR_SSL_PROTOCOL_ERROR`. The page cannot work over https, because its connection to QLC+ is plain `ws://`. Type `http://` in full, or switch off *Always use secure connections* in Chrome's privacy settings, then add the page to the home screen. When a device asks for https, the script and the Serve screen say so.
+
+To check that everything is listening, run this in Terminal on the Mac:
+
+```
+lsof -nP -iTCP:8080 -sTCP:LISTEN; lsof -nP -iTCP:9999 -sTCP:LISTEN
+```
+
+You should see the page server on 8080 and QLC+ on 9999. If the tablet shows *connection refused*, the page server is not running; a red dot means QLC+ is not running with `-w`.
+
+## The computer's own Wi-Fi (macOS)
+
+The Mac can make a Wi-Fi network for the tablet with no router and no internet.
 
 1. System Settings → General → Sharing → **Internet Sharing** (the ⓘ button).
-2. *Share your connection from*: a wired port (Thunderbolt Bridge or a USB-C Ethernet adapter). *To devices using*: **Wi-Fi**.
-3. Set the network name, a password and, if offered, a 5 GHz channel. Switch Internet Sharing on.
-4. The Mac is usually `192.168.2.1`; the tablet gets an address by itself.
-5. Start QLC+ with web access: `/Applications/QLC+.app/Contents/MacOS/qlcplus5 -w` (QLC+ 5.2: `qlcplus -w`; adapt the path to your build).
-6. The first time, allow incoming connections for QLC+ and for Swiss Knife (or Python) when macOS asks.
+2. *Share your connection from*: a wired port, such as a USB-C Ethernet adapter. It cannot be Wi-Fi, because Wi-Fi is what you are handing out.
+3. *To devices using*: **Wi-Fi**. Under *Wi-Fi Options…* set a name, a password and WPA2 Personal (some Android tablets fail with WPA3).
+4. Switch Internet Sharing on. The Mac becomes `192.168.2.1` and the tablet gets an address by itself.
+5. The first time, allow incoming connections for QLC+ and for Swiss Knife or Python when macOS asks.
 
-Some macOS versions refuse to share from a port with no cable plugged in, so try it at home first; a small USB-powered travel router is the fallback. While it shares, the Mac cannot join the venue's Wi-Fi. To serve the page without Swiss Knife, run `python3 serve_stage.py` in the export folder.
+The port you share from needs a link, though not internet. With an adapter that has nothing on its other end, macOS switches sharing on but does not start the Wi-Fi network. Check in Terminal: `ifconfig bridge100 | grep "inet "` must print `inet 192.168.2.1`. If it prints nothing, plug in a USB-C Ethernet adapter, or give it a cable to anything powered (a switch, a router, an Art-Net node), then switch sharing off and on again. While it shares, the Mac cannot join another Wi-Fi network.
+
+Without Internet Sharing, any network the computer and the tablet both join works the same way: a pocket travel router powered from the Mac's USB port (the most reliable at a gig), the tablet's own hotspot, or a phone hotspot with mobile data off.
 
 ## Linux and Windows
 
