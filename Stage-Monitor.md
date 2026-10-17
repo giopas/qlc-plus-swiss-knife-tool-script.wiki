@@ -23,7 +23,7 @@ There are three ways to put a show on a tablet, and they do different jobs:
 2. Tick the cue lists to show. Each card says where the CueList sits (page, frame, frame page), which chaser it plays, how many steps it has and which keys or MIDI notes move it. The `#` number is the widget ID the page asks QLC+ about.
 3. For each ticked list, set a label (empty means the CueList's caption), the mode and its place on the page (↑ ↓). Under *Steps*, untick the steps that are not songs and type the name a step should have on the page. A hidden step is left out of the list and of *Next*; if the show lands on one anyway, the page shows it.
 4. On the right: the title, the text size (S to XL), the colours, whether to show the next cue, the time and step numbers, and the ports (QLC+ 9999, the page 8080).
-5. *👁 Preview* opens the page here, connected to the QLC+ on this computer.
+5. *👁 Preview* opens the page in your browser (also from the app's own window), connected to the QLC+ on this computer.
 6. *⤓ Export the page* writes a `stage_monitor` folder next to the show (or in the folder you choose) with `index.html` and `serve_stage.py`. It replaces only files the Stage Monitor wrote, so a folder with another `index.html` in it is refused.
 7. *▶ Serve* shares the folder on the network. The screen shows this computer's addresses and the full address to type on the tablet, for example `http://192.168.2.1:8080/`.
 
