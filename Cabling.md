@@ -12,11 +12,27 @@ Open the show and go to **Cabling** (side menu, 4 · Run the show). It has four 
 
 ### 1 · Kit
 
+Two views, switched at the top: **Tonight's kit** (this show) and **My kit** (every show).
+
+**My kit** is what you own. It is kept in Swiss Knife's settings (`~/.qlc_swiss_knife/cabling_kit.json`, the path is shown under the title) and saved as you change it; it can be edited without a show open, and shared as a file through the [[Library|Community-Library]] (*Cabling kit*). Add devices from the presets, your cables by length, and your fixtures:
+
+- **From the QLC+ fixture library on this computer**: type part of the manufacturer or model; the DMX connector and the power come from the QLC+ definition.
+- **From the show in progress**: every model of the show, with how many it has.
+- **From the QLC+ library on GitHub**: when the fixture is not installed; this goes on the internet and asks first.
+- **By hand**: manufacturer, model, connector and how many. *Ask Claude…* gives the request for Claude Desktop when you are not sure.
+
 *Tonight's kit* is a copy of your kit for this show. Add what you bring: pick a preset (an interface, a splitter, a node, a wireless pair, an adapter, a terminator) and correct it, and add your cables by connector, length and count. Set a cable as *Microphone* when it is one: it works for a while, then it does not (C010), so the plan only uses it when nothing else fits.
 
-Presets include the Enttec DMX USB Pro, the Lixada DMX512 splitter 1 → 8 (3-pin in, thru and eight outputs, no termination switch), generic splitters 1 → 4 and 1 → 8, an Art-Net node, a wireless pair, adapters 5-pin ↔ 3-pin, gender changers and terminators. For a splitter or a fixture, say how it terminates: *no switch* (it needs a terminator), *a switch*, *terminates itself*, or *unknown*.
+Presets include the Enttec DMX USB Pro, the Lixada DMX512 splitter 1 → 8 (3-pin in, thru and eight outputs, no termination switch), generic splitters 1 → 4 and 1 → 8, an Art-Net node, a wireless pair, adapters 5-pin ↔ 3-pin, gender changers and terminators. For a splitter or a fixture, say how it terminates. The last device on each DMX line needs a 120 Ω terminator across its data pins, or the signal echoes and fixtures flicker:
 
-*💾 Keep as my kit* makes tonight's kit your kit for every show (venue items stay out). *⟲ Start from my kit* goes back to it.
+- *No switch: needs a terminator plug*: a terminator goes in its free DMX out when it is last (the Lixada, most LED PARs).
+- *Has a termination switch*: set it to ON when it is last.
+- *Terminates by itself (built in)*: it can only be last; in the middle of a chain it is reported (C008).
+- *Not sure*: the plan assumes it needs a terminator plug.
+
+*💾 Keep as my kit* makes tonight's kit your kit for every show (venue items stay out) and says where it is kept. *⟲ Start from my kit* goes back to it.
+
+**Your fixtures** says whose each fixture of the show is. Unless you choose otherwise, it is matched with your kit by manufacturer and model: *Mine (in my kit)*, or *Not in my kit*. Choose *Mine*, *Borrowed* or *Venue* to say otherwise for one fixture.
 
 **Found in the show** lists the fixtures of the show that are not in your kit, by model. Mark them **Venue** (the house rig: cabled and labelled HOUSE, never packed), **Borrowed** (packed, to give back) or **Add to my kit**. *Ask Claude…* opens a window with a request for Claude Desktop, which finds the fixture's connectors, termination and power from its name, a link or a photo of its back panel (see *Claude* below).
 
@@ -30,13 +46,15 @@ The stage from above, audience at the bottom. Pick what to place and click on th
 - **Walkway**: two corners. A cable across it is reported unless you tick *cable ramp*.
 - **+ Fixture found here**: a fixture you find on the day that the show does not have yet. It is cabled like the others and reported (C015) until you patch it in Fixtures.
 
-The red areas are the band floor: every mesh on the stage (members, riser, backline) plus 50 cm. Cables go round it.
+The red areas are the **band floor**: every mesh of [[Stage & Meshes|Stage-and-Meshes]] (members, riser, backline, monitors) plus 50 cm, each labelled with the mesh's name. Cables go round it where they can. Where the band floor covers a stage edge, the cable may still run along the edge, taped, rather than make a long detour; a fixture standing in the band floor is reached from the nearest edge. More than a metre of band floor crossed is reported (C007), so you know where to tape.
 
 On the right, where the computer is:
 
 - **Where I stand**: a wing, behind or in front of the stage. Stage left is the performers' left, the audience's right.
 - **Front of house, with the mixer remote**: when the same laptop runs QLC+ and a digital mixer's remote (a CQ18T, say) where the mix is heard. Give the distance from the stage edge and how the cable goes (along a wall, taped, overhead).
-- **Let the planner choose**: natural for a Raspberry Pi. The planner tries the wings, behind the stage and under the truss.
+- **Let the planner choose**: the planner tries the wings, behind the stage and under the truss, and keeps the spots that need least cable. Natural for a Raspberry Pi, but it works for a laptop too.
+
+*QLC+ runs on* a laptop, a Raspberry Pi or another computer. A Raspberry Pi or another computer needs a power outlet within 3 m (C016); mark the outlets on the stage.
 
 *Slack* is the cable left at each end (0.5 m by default).
 
@@ -77,7 +95,7 @@ Each is a download, a new file. [[Show Paperwork]]'s crew checklist also carries
 | C004 | error | Two universes on one chain |
 | C005 | error | Not enough cables of a length, or a device the plan uses that the kit does not have |
 | C006 | error | A fixture on no chain, a chain from an output that is not in the kit, or two chains from one socket |
-| C007 | warning | A cable across a walkway without a cable ramp |
+| C007 | warning | A cable across a walkway without a cable ramp, or across more than a metre of the band floor |
 | C008 | warning | A fixture that terminates itself in the middle of a chain |
 | C009 | warning | A splitter whose termination is unknown, with its thru unused |
 | C010 | warning | A microphone cable used for DMX |
@@ -86,7 +104,7 @@ Each is a download, a new file. [[Show Paperwork]]'s crew checklist also carries
 | C013 | warning | A fixture with no place on the 3D stage (its route is estimated) |
 | C014 | warning | The universe's output in the show does not match the device that feeds it |
 | C015 | warning | A fixture found on the day, not patched in the show |
-| C016 | warning | The interface more than 5 m of USB from the computer, or a Raspberry Pi with no outlet nearby |
+| C016 | warning | The interface more than 5 m of USB from the computer, or a Raspberry Pi (or another computer) with no outlet within 3 m |
 | C017 | warning | A feed from front of house across the audience by a route not decided |
 | C101 to C105 | info | A connector or thru assumed, what is left in the bag, house cabling not checked, a value from a photo or a guess still to check |
 

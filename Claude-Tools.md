@@ -373,7 +373,7 @@ Plan the DMX cables of the show with the user's kit: which splitter output feeds
 | `sources` | fixture: where each value comes from: `{"connectors": "photo", "power_w": "manual"}` (manual, photo, qxf, guess). |
 | `count` | fixture: how many the user owns. |
 | `confirmed` | fixture: true only after the user said the proposal is right. |
-| `controller` | plan: `{mode: stand | foh | auto, side: stage-left | stage-right | back | front, distance_m, route: wall | taped | overhead | unknown}`. |
+| `controller` | plan: `{mode: stand | foh | auto, side: stage-left | stage-right | back | front, distance_m, route: wall | taped | overhead | unknown, computer: laptop | pi | other}` (auto: the planner chooses where the computer stands; a pi or other computer needs an outlet). |
 | `owners` | plan: `{fixture id: mine | borrowed | venue}` for fixtures not in the kit (a venue's house rig). |
 | `choose` | plan: the key of the alternative to keep (A, B, C). |
 | `export` | check: files to write: plot_pdf, plot_svg, pick_pdf, pick_csv, pick_txt, labels_pdf, labels_txt, loadin_txt. |
