@@ -12,6 +12,7 @@
 | **Naming profile** | How functions are named (the two-letter prefix is one) | By hand, see the last section |
 | **VC style** | Button size, gaps and fonts of a Virtual Console | By hand, see the last section |
 | **Show Profile** | The changes of a show, to do again on another show | History › *↻ Do it again* › save as profile |
+| **Cabling kit** | Your DMX kit: interfaces, splitters, adapters, terminators, cables and your fixtures, listed as *My kit* (venue and borrowed items stay out) | [[Cabling]] › Kit › *💾 Keep as my kit* |
 
 Your controllers (their UIDs belong to your computer), sessions, mesh folders and shows are never shared.
 
@@ -37,7 +38,9 @@ A Show Profile that names a folder of your computer is marked **⚠ has a folder
 
 2. Click **⬇ Install**.
 
-Installed items appear where they are used. Palettes and presets show up in the Look Builder, templates in the VC Editor, naming profiles and VC styles in Quick Start, and profiles in the History and in ⌘K.
+A **Cabling kit** works a little differently, because you have one kit. *Replace mine* on *My kit* makes the shared kit yours; *Keep both*, or a kit under another name, adds to your kit the items you do not have yet (same kind and name) and leaves the others as they are.
+
+Installed items appear where they are used. Palettes and presets show up in the Look Builder, templates in the VC Editor, naming profiles and VC styles in Quick Start, profiles in the History and in ⌘K, and the cabling kit in Cabling.
 
 **📁 Where my items are** shows the folders, all under `~/.qlc_swiss_knife/`.
 

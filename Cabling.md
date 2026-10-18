@@ -50,7 +50,7 @@ On the right, where the computer is:
 | Front of house | one long DMX feed to a splitter on stage; a node on the mixer's network (no DMX cable across the audience) |
 | Planner's choice | the best two or three spots for the computer, the splitter next to it |
 
-A device the kit lacks (a node, a splitter) is still proposed, marked missing, so you see what buying one would give.
+A device the kit lacks (a node, a splitter) is still proposed, marked missing, so you see what buying one would give. Each universe needs an output of its own: with one Enttec and two universes, the second universe gets a second interface, marked missing; an Art-Net node gives each universe one of its outputs.
 
 How a plan is made: fixtures hung in a row at one height make a truss and share one chain; the others are grouped by where they stand (left, centre, right, back, front). Each group gets a splitter output. The order inside a chain is the one that needs least cable. A cable keeps to the stage edges, the back wall and the trusses where it can, goes round the band floor, and climbs a stand to a hung fixture. Cables come from tonight's kit, the longest hops first, each taking the shortest cable that is long enough; when none is, two are joined (C011).
 
@@ -76,7 +76,7 @@ Each is a download, a new file. [[Show Paperwork]]'s crew checklist also carries
 | C003 | error | More devices on an output than it may drive (32) |
 | C004 | error | Two universes on one chain |
 | C005 | error | Not enough cables of a length, or a device the plan uses that the kit does not have |
-| C006 | error | A fixture on no chain, or a chain from an output that is not in the kit |
+| C006 | error | A fixture on no chain, a chain from an output that is not in the kit, or two chains from one socket |
 | C007 | warning | A cable across a walkway without a cable ramp |
 | C008 | warning | A fixture that terminates itself in the middle of a chain |
 | C009 | warning | A splitter whose termination is unknown, with its thru unused |
