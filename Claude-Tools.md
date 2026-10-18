@@ -14,6 +14,8 @@ Claude Desktop can offer these from the Swiss Knife connection. The Dictionary's
 | Check and fix a show | Run the Doctor, explain the findings, fix what is safe and save a new file. |
 | Adapt a show to fewer fixtures | Keep some fixtures, preview what goes, then reduce and save. |
 | A tablet page for the stage | Choose the setlist cue list, set up the Stage Monitor page and export it next to the show. |
+| Plan the DMX cabling for tonight | Kit, where the computer stands, alternatives, then the pick list and labels. |
+| Add a fixture to my kit | From a name, a link or a photo of the back panel: connectors, termination, power. |
 | Buttons for looks that have none | Find the chasers and scenes the setlist uses that have no button and put them on a page. |
 
 ## Usual sequences
@@ -28,8 +30,10 @@ Claude Desktop can offer these from the Swiss Knife connection. The Dictionary's
 - Tonight's setlist: setlist (apply=false) → show the matches → setlist → save_show.
 - Dictionary: dictionary_context → dictionary_set (auto_steps, draft_missing) → dictionary_save.
 - A tablet on stage: stage_monitor (to see the cue lists) → stage_monitor config → stage_monitor export.
+- DMX cables for tonight: cabling kit → cabling plan (show the alternatives) → cabling plan choose → cabling check (export).
+- A fixture for the kit: cabling fixture (proposal, shown to the user) → cabling fixture confirmed=true.
 
-Every change is a History step (show_history, undo). Only save_show and dictionary_save write files, always new ones; stage_monitor writes only its settings and its own page.
+Every change is a History step (show_history, undo). Only save_show and dictionary_save write files, always new ones; stage_monitor writes only its settings and its own page; cabling writes only the kit, the plan next to the show and new export files.
 
 ## The tools
 
@@ -55,6 +59,7 @@ Every change is a History step (show_history, undo). Only save_show and dictiona
 | `edit_vc` | Edit the Virtual Console | Changes | One Virtual Console edit (one History step each). Read `guide` with `edit_vc:<op>` for one operation. |
 | `setlist` | Setlist to chaser | Changes | Turn a setlist into the cue list chaser: songs are matched to the show's functions by name. |
 | `stage_monitor` | Stage Monitor page | Changes | Make the Stage Monitor page: a tablet on stage shows the cue that is playing and the next one, live from QLC+, for a player who steps through the setlist with a pedal and cannot see the laptop. |
+| `cabling` | Cabling: DMX cables | Changes | Plan the DMX cables of the show with the user's kit: which splitter output feeds which fixtures, in what order, which cable goes where, the adapters and terminators, the pick list and the labels. |
 | `compare` | Compare shows | Reads | Compare the show in progress with another .qxw (read only). |
 | `dictionary_context` | Dictionary: read functions | Reads | Read what every function is, to write the Dictionary. |
 | `dictionary_set` | Dictionary: set descriptions | Changes | Store descriptions (in memory; `dictionary_save` writes the file). |
@@ -350,6 +355,37 @@ Answers: `cuelists` [{id, caption, where, chaser, steps, inputs}], `config`, `mi
 ```
 
 The show is never changed. Settings go to <show>.stage.json next to the show. An export replaces a page and server the Stage Monitor wrote only with replace=true, after asking the user; files it did not write are never replaced. The tablet needs QLC+ started with `-w`; at the gig, double-click Start Stage Monitor in the exported folder (or ▶ Serve in the Swiss Knife window).
+
+### `cabling`
+
+Plan the DMX cables of the show with the user's kit: which splitter output feeds which fixtures, in what order, which cable goes where, the adapters and terminators, the pick list and the labels.
+
+| Argument | Meaning |
+|---|---|
+| `action` | `kit`, `fixture`, `plan` or `check`. |
+| `kit` | kit: `{items: [...]}` to keep as the user's kit (leave out to read it and the presets). |
+| `manufacturer` | fixture: the maker. |
+| `model` | fixture: the model. |
+| `connectors` | fixture: DMX connectors, e.g. `["xlr3"]` or `["xlr3", "xlr5"]`. |
+| `thru` | fixture: false when it has no DMX thru. |
+| `termination` | fixture: `none`, `switch`, `auto` (terminates itself) or `unknown`. |
+| `power_w` | fixture: power draw in watts. |
+| `sources` | fixture: where each value comes from: `{"connectors": "photo", "power_w": "manual"}` (manual, photo, qxf, guess). |
+| `count` | fixture: how many the user owns. |
+| `confirmed` | fixture: true only after the user said the proposal is right. |
+| `controller` | plan: `{mode: stand | foh | auto, side: stage-left | stage-right | back | front, distance_m, route: wall | taped | overhead | unknown}`. |
+| `owners` | plan: `{fixture id: mine | borrowed | venue}` for fixtures not in the kit (a venue's house rig). |
+| `choose` | plan: the key of the alternative to keep (A, B, C). |
+| `export` | check: files to write: plot_pdf, plot_svg, pick_pdf, pick_csv, pick_txt, labels_pdf, labels_txt, loadin_txt. |
+| `folder` | check: where to write them (a shared folder; default next to the show). |
+
+Answers: kit: the kit and presets. fixture: the proposal, or what was added. plan: the alternatives (cable, longest hop, crossings, adapters, missing, chains) and `kept` after choose. check: totals, issues (C codes), load-in order, pick list, numbered cables, `written`.
+
+```json
+{"action": "fixture", "manufacturer": "Eurolite", "model": "LED PAR-64 RGB", "connectors": ["xlr3"], "termination": "none", "power_w": 18, "sources": {"connectors": "photo", "power_w": "manual"}}
+```
+
+The show is never changed: the plan is kept in <show>.cabling.json next to it, the kit in Swiss Knife's settings. For a fixture, read the back-panel photo or the manual; mark every value you could not see as `guess`; show the proposal and wait for the user's OK before confirmed=true. The QLC+ definition stays the reference for channels and modes.
 
 ### `compare`
 

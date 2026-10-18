@@ -1,0 +1,101 @@
+# Cabling
+
+Plans the DMX cables of the show with the kit you own: which splitter output feeds which fixtures, in what order, which cable goes where, which adapters and terminators you need, and what is missing. It ends with a cabling plot, a pick list for the bag, a label for each cable and a load-in order for the crew.
+
+Swiss Knife only reads the show. The plan is kept in `<show>.cabling.json` next to it, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share it. Your kit is kept in Swiss Knife's settings and every new plan starts from a copy of it.
+
+The idea of a planner came from a cheap DMX splitter bought to stop running one long daisy chain around the stage: the interface (an Enttec DMX USB Pro) has a 5-pin output, the splitter and the fixtures are 3-pin, and the splitter has no termination switch. Cabling knows none of those products by name. It knows **sockets**: in, out or thru, 3-pin or 5-pin (or RJ45, USB, radio), male or female. That is enough for it to see that a 5-pin plug needs an adapter and that a splitter without a switch needs a terminator on its thru.
+
+## Use it
+
+Open the show and go to **Cabling** (side menu, 4 · Run the show). It has four steps.
+
+### 1 · Kit
+
+*Tonight's kit* is a copy of your kit for this show. Add what you bring: pick a preset (an interface, a splitter, a node, a wireless pair, an adapter, a terminator) and correct it, and add your cables by connector, length and count. Set a cable as *Microphone* when it is one: it works for a while, then it does not (C010), so the plan only uses it when nothing else fits.
+
+Presets include the Enttec DMX USB Pro, the Lixada DMX512 splitter 1 → 8 (3-pin in, thru and eight outputs, no termination switch), generic splitters 1 → 4 and 1 → 8, an Art-Net node, a wireless pair, adapters 5-pin ↔ 3-pin, gender changers and terminators. For a splitter or a fixture, say how it terminates: *no switch* (it needs a terminator), *a switch*, *terminates itself*, or *unknown*.
+
+*💾 Keep as my kit* makes tonight's kit your kit for every show (venue items stay out). *⟲ Start from my kit* goes back to it.
+
+**Found in the show** lists the fixtures of the show that are not in your kit, by model. Mark them **Venue** (the house rig: cabled and labelled HOUSE, never packed), **Borrowed** (packed, to give back) or **Add to my kit**. *Ask Claude…* opens a window with a request for Claude Desktop, which finds the fixture's connectors, termination and power from its name, a link or a photo of its back panel (see *Claude* below).
+
+### 2 · Places
+
+The stage from above, audience at the bottom. Pick what to place and click on the stage:
+
+- **Computer**: where the laptop or the Raspberry Pi stands. Without a click it stands where the setting on the right says.
+- **Splitter**: where the splitter stands. Without a click, the plan chooses.
+- **Power outlet**: for a Raspberry Pi placed by the planner.
+- **Walkway**: two corners. A cable across it is reported unless you tick *cable ramp*.
+- **+ Fixture found here**: a fixture you find on the day that the show does not have yet. It is cabled like the others and reported (C015) until you patch it in Fixtures.
+
+The red areas are the band floor: every mesh on the stage (members, riser, backline) plus 50 cm. Cables go round it.
+
+On the right, where the computer is:
+
+- **Where I stand**: a wing, behind or in front of the stage. Stage left is the performers' left, the audience's right.
+- **Front of house, with the mixer remote**: when the same laptop runs QLC+ and a digital mixer's remote (a CQ18T, say) where the mix is heard. Give the distance from the stage edge and how the cable goes (along a wall, taped, overhead).
+- **Let the planner choose**: natural for a Raspberry Pi. The planner tries the wings, behind the stage and under the truss.
+
+*Slack* is the cable left at each end (0.5 m by default).
+
+### 3 · Plan
+
+*✨ Propose* gives two or three alternatives and keeps the best one. Each card says how much cable, the longest hop, how many crossings and adapters, and what is missing.
+
+| Computer | Alternatives |
+|---|---|
+| Where I stand | the splitter on stage, the splitter at the computer, one daisy chain |
+| Front of house | one long DMX feed to a splitter on stage; a node on the mixer's network (no DMX cable across the audience) |
+| Planner's choice | the best two or three spots for the computer, the splitter next to it |
+
+A device the kit lacks (a node, a splitter) is still proposed, marked missing, so you see what buying one would give.
+
+How a plan is made: fixtures hung in a row at one height make a truss and share one chain; the others are grouped by where they stand (left, centre, right, back, front). Each group gets a splitter output. The order inside a chain is the one that needs least cable. A cable keeps to the stage edges, the back wall and the trusses where it can, goes round the band floor, and climbs a stand to a hung fixture. Cables come from tonight's kit, the longest hops first, each taking the shortest cable that is long enough; when none is, two are joined (C011).
+
+On the right, change any chain by hand: move a fixture up or down, to another chain or off the chain, add a chain from a free output. The cables and the checks follow at once.
+
+### 4 · Check and export
+
+The checks, then what the crew needs:
+
+- **Plot** (PDF or SVG): the stage from above, each chain in its colour, every cable's length, the computer, the splitter, the terminators (red when the kit has none left).
+- **Pick list** (PDF, CSV or a ticket for a thermal printer): what goes in the bag, one spare of each length used, and what to buy.
+- **Labels** (A4 sheets of 3 × 8, or a ticket): one per cable, `#3 · 3 m · OUT 1`, from and to, a stripe in the chain's colour for coloured tape.
+- **Load-in order** (text): the computer and the interface, the adapters, the splitter, then each chain from its output outwards, terminators last, and a PANIC RESET to finish.
+
+Each is a download, a new file. [[Show Paperwork]]'s crew checklist also carries the load-in order, the cables and the plot once the plan is kept next to the show. In the guided route *Get ready for the gig*, Cabling is the step before the paperwork.
+
+## The checks
+
+| Code | | What it finds |
+|---|---|---|
+| C001 | error | A plug that does not fit its socket and no adapter in the kit (a 5-pin output into a 3-pin cable) |
+| C002 | error | More chain ends than terminators in the kit |
+| C003 | error | More devices on an output than it may drive (32) |
+| C004 | error | Two universes on one chain |
+| C005 | error | Not enough cables of a length, or a device the plan uses that the kit does not have |
+| C006 | error | A fixture on no chain, or a chain from an output that is not in the kit |
+| C007 | warning | A cable across a walkway without a cable ramp |
+| C008 | warning | A fixture that terminates itself in the middle of a chain |
+| C009 | warning | A splitter whose termination is unknown, with its thru unused |
+| C010 | warning | A microphone cable used for DMX |
+| C011 | warning | Two cables joined on one hop, or more than 300 m on one chain |
+| C012 | warning | A long daisy chain with no splitter (more than 8 fixtures or 30 m) |
+| C013 | warning | A fixture with no place on the 3D stage (its route is estimated) |
+| C014 | warning | The universe's output in the show does not match the device that feeds it |
+| C015 | warning | A fixture found on the day, not patched in the show |
+| C016 | warning | The interface more than 5 m of USB from the computer, or a Raspberry Pi with no outlet nearby |
+| C017 | warning | A feed from front of house across the audience by a route not decided |
+| C101 to C105 | info | A connector or thru assumed, what is left in the bag, house cabling not checked, a value from a photo or a guess still to check |
+
+## Claude
+
+The `cabling` tool lets Claude Desktop do the same (see [[Claude Tools]]): read and keep your kit, add a fixture model to it, propose the alternatives and keep the one you choose, and check the plan and write the files. Two ready requests start it: *Plan the DMX cabling for tonight* and *Add a fixture to my kit*.
+
+For a fixture, Claude reads its name, a link to its manual or a photo of its back panel and proposes its DMX connectors, termination, power and QLC+ definition, each value with where it comes from (manual, photo, QLC+ definition or guess). Nothing is kept before you say it is right. A value from a photo or a guess stays to check (C105) until you have looked at the fixture. Swiss Knife itself never goes on the internet or asks an AI: Claude Desktop does, through the Swiss Knife connection.
+
+## Not in Cabling
+
+Power (circuits and powerCON chains) is left out for now; the kit model can carry it later. Cables are not drawn in QLC+'s own 3D view.

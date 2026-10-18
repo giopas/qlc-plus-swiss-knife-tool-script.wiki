@@ -63,6 +63,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 | [[Trigger Manager]] | Every keyboard and MIDI binding in one table, with the input device of each universe and a MIDI simulator. Finds clashes and gaps, and shifts MIDI addresses in bulk. |
 | [[Dictionary Manager]] | A description for every function, shown in the other tools. Swiss Knife drafts them from the show, and Claude can write them. |
 | [[Stage Monitor]] | A page for a tablet on stage with the cue playing now and the next one, live from QLC+, for the player who steps through the setlist with a pedal. It can be all black with only the current song lit. |
+| [[Cabling]] | Plans the DMX cables with the kit you own: chains, cables, adapters and terminators, a plot, a pick list and a label per cable for the crew. |
 
 ### 5 · Check and fix
 
