@@ -30,6 +30,10 @@ Presets include the Enttec DMX USB Pro, the Lixada DMX512 splitter 1 → 8 (3-pi
 - *Terminates by itself (built in)*: it can only be last; in the middle of a chain it is reported (C008).
 - *Not sure*: the plan assumes it needs a terminator plug.
 
+For a **splitter**, termination is about its input. The line from the computer ends at the splitter, so when nothing is plugged into its thru, the terminator goes there (unless it has a switch or terminates its input inside). Each output is a new, buffered line, terminated at its last fixture; empty outputs need nothing (a terminator on an empty output only makes its driver work for nothing). Not sure whether a splitter terminates its input inside? With it unplugged, measure between pins 2 and 3 of the thru: about 120 Ω means it does (choose *Terminates by itself*), a much higher reading means it does not (*No switch*).
+
+The Lixada DMX512 1 → 8 preset follows its specification: a 3-pin input, a thru ("1 output directly"), eight independent outputs isolated from the input and from each other, DC 9–12 V, no termination switch.
+
 *💾 Keep as my kit* makes tonight's kit your kit for every show (venue items stay out) and says where it is kept. *⟲ Start from my kit* goes back to it.
 
 **Your fixtures** says whose each fixture of the show is. Unless you choose otherwise, it is matched with your kit by manufacturer and model: *Mine (in my kit)*, or *Not in my kit*. Choose *Mine*, *Borrowed* or *Venue* to say otherwise for one fixture.
