@@ -27,6 +27,8 @@ Two views, switched at the top: **Tonight's kit** (this show) and **My kit** (ev
 
 **Your own device**, under the presets, is for anything no preset fits: an interface, a splitter, an Art-Net / sACN node, a wireless transmitter or receiver. Give its name, its input (USB, network, 3-pin, 5-pin, radio), whether it has a thru, how many outputs and of which connector, the range of a transmitter and how it terminates.
 
+**Wishlist**, under My kit, is what you mean to get. On *Check and export*, each line of *To buy* has **+ wishlist**, and **Put it all on my wishlist** adds them all; you can also type a line yourself (gaffer tape, a second splitter). When you have it, **✓ Got it** puts it in your kit, with its sockets and length when the plan knew them (a cable, an adapter, a terminator, a device it proposed); a line you typed comes off the list, and you add the item with a preset or *Your own device*. The wishlist is kept with your kit, not shared when you export it.
+
 **Lengths in** metres or feet: a setting of My kit. Lengths are typed and shown in that unit everywhere (the kit, the plan, the checks, the plot, the labels, the pick list), and what to buy is rounded to the lengths cables are sold in (1.5, 3, 5, 10, 15, 20 m… or 3, 5, 10, 15, 25, 35, 50 ft…).
 
 *Tonight's kit* is a copy of your kit for this show, made when the plan was first opened. Something added to My kit while the show is open goes into tonight's kit too; anything My kit has that tonight's kit does not (added on another day, say) is shown at the top of Tonight's kit and of the checks, with **Add them to tonight**. Until then the plan does not use it. Add what you bring: pick a preset (an interface, a splitter, a node, a wireless pair, an adapter, a terminator) and correct it, and add your cables by connector, length and count. Set a cable as *Microphone* when it is one: it works for a while, then it does not (C010), so the plan only uses it when nothing else fits.
@@ -58,7 +60,7 @@ The stage from above, audience at the bottom. Pick what to place and click on th
 - **Walkway**: two corners. A cable across it is reported unless you tick *cable ramp*.
 - **+ Fixture found here**: a fixture you find on the day that the show does not have yet. It is cabled like the others and reported (C015) until you patch it in Fixtures.
 
-The red areas are the **band floor**: every mesh of [[Stage & Meshes|Stage-and-Meshes]] (members, riser, backline, monitors) plus 50 cm, each labelled with the mesh's name. Cables go round it where they can. Where the band floor covers a stage edge, the cable may still run along the edge, taped, rather than make a long detour; a fixture standing in the band floor is reached from the nearest edge. More than a metre of band floor crossed is reported (C007), so you know where to tape.
+The red areas are the **band floor**: every mesh of [[Stage & Meshes|Stage-and-Meshes]] (members, riser, backline, monitors) and the space kept round it, each labelled with the mesh's name. Under **The band floor**, on the right, set that space for tonight (50 cm by default; 0 keeps only the mesh itself) and untick a mesh the cables may cross, such as a rug, a low riser or a flat object. Cables go round it where they can. Where the band floor covers a stage edge, the cable may still run along the edge, taped, rather than make a long detour; a fixture standing in the band floor is reached from the nearest edge. More than a metre of band floor crossed is reported (C007), so you know where to tape.
 
 On the right, where the computer is:
 
