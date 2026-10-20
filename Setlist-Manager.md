@@ -62,7 +62,48 @@ A song whose function **lights nothing** gets an **orange dot** and a warning, b
 - **📱 Tablet page…** writes one `.html` file with every setlist. It has big type, a tap on a song ticks it off (the tablet remembers it), set tabs, A− / A+ buttons, light and dark themes, and optionally the QLC+ function names. It needs no app and no network: send it by AirDrop, mail or a cloud drive and open it in the tablet's browser. For a page that follows QLC+ live (the current cue moves when the pedal does), see [[Stage Monitor]].
 
 ### 4. Set timing (optional)
-Each song has its own **Fade In**, **Hold** and **Fade Out** times, which are written into the generated Chaser steps. `Hold = 0` is QLC+'s "infinite / defer to Common speed" value, so the cue waits for your Go. When you select several songs, the timing panel reads `— N songs selected —` and is disabled.
+Each song has its own **In**, **Hold** and **Out** times, written into the generated chaser steps, in milliseconds.
+
+- **In** is how long the look takes to fade up from dark. 0 snaps it on.
+- **Hold** is how long it stays fully on before the next step. The tick **Wait for the pedal (Inf)** makes the hold infinite: the look stays until you step on the pedal or press Go. This is the default. Untick it to type a time. An empty box means 0.
+- **Out** is how long it takes to dim down. 0 snaps it off.
+
+When you select several songs, the timing panel reads `— N songs selected —` and is disabled.
+
+### Tempo per song (optional)
+
+A chaser is a row of looks that change one after another. Each look is a **step**. By default every step lasts the time stored in the chaser, whatever the song does. With a tempo, the steps follow the music.
+
+**BPM** is the speed of the song: beats per minute, the taps of a foot or of the drummer's hi-hat. 120 BPM is 2 beats every second. 60 BPM is 1 beat per second, a slow song.
+
+**Beats** (the field under BPM) is how many of those taps one step lasts. It is a number of beats, not a time. The default is 1: the look changes on every beat.
+
+| Beats | The look changes | Feels like |
+|---|---|---|
+| 0.5 | twice per beat | very busy |
+| 1 | on every beat | the default |
+| 2 | every second beat | calmer |
+| 4 | once per bar of 4/4 | slow, one look per bar |
+
+How long is one step? `60 000 ÷ BPM × Beats`, in milliseconds. At 128 BPM one beat is about 469 ms, so with Beats 1 a step lasts about 469 ms, with Beats 4 about 1 875 ms. At 90 BPM with Beats 1 a step lasts about 667 ms.
+
+**How to use it**
+
+1. Type the speed in the **BPM** field of the song (20 to 400), or write it in the list: `Song name | 128BPM`. Leave it empty and the chaser stays exactly as it is.
+2. If the chaser should change more slowly or faster than once per beat, set **Beats**. Leave it at 1 if you do not know.
+3. A badge beside the song says what the check found: the steps already fit, they do not fit, or the song's function cannot be timed (it is a scene, it follows the QLC+ tempo, or its steps wait for the pedal).
+4. **✓ Apply to the show** rewrites the time of every step of that song's chaser. The proportion between fade and hold is kept, so a soft chaser stays soft.
+
+**What stays safe**
+
+- The original chaser is never changed. The new timing goes into the copy built for that song, so a chaser used by two songs at two tempos gives two copies, each with its own speed.
+- A song without a BPM is built as before.
+- The change is in the show in progress, so it is in the History, can be undone, and the Doctor checks it.
+- A title that starts with a number, such as "99 Luftballons", stays a title: the word BPM is needed unless a bar `|` comes first.
+
+Beats here are not the "beats" of QLC+'s own tempo setting. A chaser that is set to follow the QLC+ tempo is left alone and marked as such.
+
+The idea comes from mjcmatrix (Matt C), [QLC+ wiki](https://github.com/mjcmatrix/qlcplus/wiki).
 
 ### 5. Save Songs
 💾 **Save Songs** stores assignments and timing on the server, and you need it before generating. Switching slots **auto-saves silently**, so nothing is lost when you move around.

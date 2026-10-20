@@ -57,6 +57,14 @@ All of this works on what you see: the model's box as placed, after rotation and
 
 **Example, a band line-up:** select the four musicians, press ▁ On the floor, then backs (same distance from the back), then ⟷ across the stage width with a 500 mm gap to the edge. Finally nudge the drummer ↑ back by 1 m.
 
+## Stage layouts
+
+The **Layouts** tab lists saved layouts of the stage and the band: three built in (Full band, Acoustic, Festival) and your own. **Use** puts a layout on the stage, in place of the meshes now there or next to them, and can take its stage type and size. The position of each item is kept relative to the centre line and the back edge, so a layout fits another stage width; items that reach past the edge are reported. A model your computer does not have is drawn as a block of the same size.
+
+**Save as layout** keeps the visible meshes of the show in progress. Layouts are shared through the Library (kind *Stage layout*). Quick Start can start a show from a layout, the Look Builder aims its places at the members by name, and Cabling takes its band floor from the meshes and can add the walkways of a layout to the plan.
+
+The idea comes from mjcmatrix (Matt C), [QLC+ wiki](https://github.com/mjcmatrix/qlcplus/wiki).
+
 ## Fixture groups
 
 The **Groups** tab makes and edits the show's **fixture groups**. RGB matrices run on a group, the [[Look Builder]] makes looks per group, and the VC can select groups.
