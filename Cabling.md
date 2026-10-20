@@ -21,7 +21,9 @@ Two views, switched at the top: **Tonight's kit** (this show) and **My kit** (ev
 - **From the QLC+ library on GitHub**: when the fixture is not installed; this goes on the internet and asks first.
 - **By hand**: manufacturer, model, connector and how many. *Ask Claude…* gives the request for Claude Desktop when you are not sure.
 
-*Tonight's kit* is a copy of your kit for this show. Add what you bring: pick a preset (an interface, a splitter, a node, a wireless pair, an adapter, a terminator) and correct it, and add your cables by connector, length and count. Set a cable as *Microphone* when it is one: it works for a while, then it does not (C010), so the plan only uses it when nothing else fits.
+**Lengths in** metres or feet: a setting of My kit. Lengths are typed and shown in that unit everywhere (the kit, the plan, the checks, the plot, the labels, the pick list), and what to buy is rounded to the lengths cables are sold in (1.5, 3, 5, 10, 15, 20 m… or 3, 5, 10, 15, 25, 35, 50 ft…).
+
+*Tonight's kit* is a copy of your kit for this show, made when the plan was first opened. Something added to My kit while the show is open goes into tonight's kit too; anything My kit has that tonight's kit does not (added on another day, say) is shown at the top of Tonight's kit and of the checks, with **Add them to tonight**. Until then the plan does not use it. Add what you bring: pick a preset (an interface, a splitter, a node, a wireless pair, an adapter, a terminator) and correct it, and add your cables by connector, length and count. Set a cable as *Microphone* when it is one: it works for a while, then it does not (C010), so the plan only uses it when nothing else fits.
 
 Presets include the Enttec DMX USB Pro, the Lixada DMX512 splitter 1 → 8 (3-pin in, thru and eight outputs, no termination switch), generic splitters 1 → 4 and 1 → 8, an Art-Net node, a wireless pair, adapters 5-pin ↔ 3-pin, gender changers and terminators. For a splitter or a fixture, say how it terminates. The last device on each DMX line needs a 120 Ω terminator across its data pins, or the signal echoes and fixtures flicker:
 
@@ -80,7 +82,7 @@ On the right, change any chain by hand: move a fixture up or down, to another ch
 
 ### 4 · Check and export
 
-The checks, then what the crew needs:
+The checks, then what the crew needs. The buttons under **Export** download each one as a new file:
 
 - **Plot** (PDF or SVG): the stage from above, each chain in its colour, every cable's length, the computer, the splitter, the terminators (red when the kit has none left).
 - **Pick list** (PDF, CSV or a ticket for a thermal printer): what goes in the bag, one spare of each length used, and what to buy.
