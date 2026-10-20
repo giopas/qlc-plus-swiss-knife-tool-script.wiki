@@ -1,5 +1,7 @@
 # Cabling
 
+![Cabling: the kit, the stage, three alternatives and the checks](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/cabling.gif)
+
 Plans the DMX cables of the show with the kit you own: which splitter output feeds which fixtures, in what order, which cable goes where, which adapters and terminators you need, and what is missing. It ends with a cabling plot, a pick list for the bag, a label for each cable and a load-in order for the crew.
 
 Swiss Knife only reads the show. The plan is kept in `<show>.cabling.json` next to it, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share it. Your kit is kept in Swiss Knife's settings and every new plan starts from a copy of it.
@@ -21,11 +23,15 @@ Two views, switched at the top: **Tonight's kit** (this show) and **My kit** (ev
 - **From the QLC+ library on GitHub**: when the fixture is not installed; this goes on the internet and asks first.
 - **By hand**: manufacturer, model, connector and how many. *Ask Claude…* gives the request for Claude Desktop when you are not sure.
 
+**⬇ Export my kit…** saves your kit as a file (`cabling_kit.qsklib.json`, a [[Library|Community-Library]] pack): a copy for another computer, or for a friend with the same gear. **📂 Import a kit…** reads such a file, or a plain kit `.json`, and says what it holds and what you do not have yet; then **Add what I do not have** or **Replace my kit**.
+
+**Your own device**, under the presets, is for anything no preset fits: an interface, a splitter, an Art-Net / sACN node, a wireless transmitter or receiver. Give its name, its input (USB, network, 3-pin, 5-pin, radio), whether it has a thru, how many outputs and of which connector, the range of a transmitter and how it terminates.
+
 **Lengths in** metres or feet: a setting of My kit. Lengths are typed and shown in that unit everywhere (the kit, the plan, the checks, the plot, the labels, the pick list), and what to buy is rounded to the lengths cables are sold in (1.5, 3, 5, 10, 15, 20 m… or 3, 5, 10, 15, 25, 35, 50 ft…).
 
 *Tonight's kit* is a copy of your kit for this show, made when the plan was first opened. Something added to My kit while the show is open goes into tonight's kit too; anything My kit has that tonight's kit does not (added on another day, say) is shown at the top of Tonight's kit and of the checks, with **Add them to tonight**. Until then the plan does not use it. Add what you bring: pick a preset (an interface, a splitter, a node, a wireless pair, an adapter, a terminator) and correct it, and add your cables by connector, length and count. Set a cable as *Microphone* when it is one: it works for a while, then it does not (C010), so the plan only uses it when nothing else fits.
 
-Presets include the Enttec DMX USB Pro, the Lixada DMX512 splitter 1 → 8 (3-pin in, thru and eight outputs, no termination switch), generic splitters 1 → 4 and 1 → 8, an Art-Net node, a wireless pair, adapters 5-pin ↔ 3-pin, gender changers and terminators. For a splitter or a fixture, say how it terminates. The last device on each DMX line needs a 120 Ω terminator across its data pins, or the signal echoes and fixtures flicker:
+Presets include the Enttec DMX USB Pro, Art-Net / sACN nodes for 1, 2 and 4 universes, wired and battery wireless pairs, network cables (RJ45), the Lixada DMX512 splitter 1 → 8 (3-pin in, thru and eight outputs, no termination switch), generic splitters 1 → 4 and 1 → 8, adapters 5-pin ↔ 3-pin, gender changers and terminators. For a splitter or a fixture, say how it terminates. The last device on each DMX line needs a 120 Ω terminator across its data pins, or the signal echoes and fixtures flicker:
 
 - *No switch: needs a terminator plug*: a terminator goes in its free DMX out when it is last (the Lixada, most LED PARs).
 - *Has a termination switch*: set it to ON when it is last.
@@ -47,7 +53,7 @@ The Lixada DMX512 1 → 8 preset follows its specification: a 3-pin input, a thr
 The stage from above, audience at the bottom. Pick what to place and click on the stage:
 
 - **Computer**: where the laptop or the Raspberry Pi stands. Without a click it stands where the setting on the right says.
-- **Splitter**: where the splitter stands. Without a click, the plan chooses.
+- **Device**: where a splitter, a node or a wireless unit stands (pick it in the list next to the button). Without a click, the plan chooses.
 - **Power outlet**: for a Raspberry Pi placed by the planner.
 - **Walkway**: two corners. A cable across it is reported unless you tick *cable ramp*.
 - **+ Fixture found here**: a fixture you find on the day that the show does not have yet. It is cabled like the others and reported (C015) until you patch it in Fixtures.
@@ -62,6 +68,8 @@ On the right, where the computer is:
 
 *QLC+ runs on* a laptop, a Raspberry Pi or another computer. A Raspberry Pi or another computer needs a power outlet within 3 m (C016); mark the outlets on the stage.
 
+**The stage**: tonight's width and depth, when the venue's stage is not the one in the show. The plan uses it and keeps it; the show keeps its own size (to change the show, use [[Stage & Meshes|Stage-and-Meshes]]). *Back to the show's size* undoes it.
+
 *Slack* is the cable left at each end (0.5 m by default).
 
 ### 3 · Plan
@@ -70,9 +78,11 @@ On the right, where the computer is:
 
 | Computer | Alternatives |
 |---|---|
-| Where I stand | the splitter on stage, the splitter at the computer, one daisy chain |
-| Front of house | one long DMX feed to a splitter on stage; a node on the mixer's network (no DMX cable across the audience) |
+| Where I stand | the splitter on stage, the splitter at the computer, one daisy chain, and wireless to the stage when the kit has a pair |
+| Front of house | one long DMX feed to a splitter on stage; a node on the network (no DMX cable across the audience); wireless to the stage (a transmitter at the computer, the receiver by the splitter) |
 | Planner's choice | the best two or three spots for the computer, the splitter next to it |
+
+**Art-Net / sACN.** A node is fed by a network cable from the computer's network port: the plan shows it as a *Network* chain, takes the cable from your kit (network cables are added like DMX cables, with *Network (RJ45)*), and reports one longer than 100 m (C019). In QLC+, set the universe's output to Art-Net or E1.31 (C014 says when the show and the plan disagree). **Wireless.** The transmitter takes DMX from the interface or a splitter output; the receiver gives DMX out on stage. The hop between them is drawn dashed, needs no cable, and is checked against the transmitter's range (C018). A cable is preferred when both do the same.
 
 A device the kit lacks (a node, a splitter) is still proposed, marked missing, so you see what buying one would give. Each universe needs an output of its own: with one Enttec and two universes, the second universe gets a second interface, marked missing; an Art-Net node gives each universe one of its outputs.
 
@@ -112,6 +122,8 @@ Each is a download, a new file. [[Show Paperwork]]'s crew checklist also carries
 | C015 | warning | A fixture found on the day, not patched in the show |
 | C016 | warning | The interface more than 5 m of USB from the computer, or a Raspberry Pi (or another computer) with no outlet within 3 m |
 | C017 | warning | A feed from front of house across the audience by a route not decided |
+| C018 | warning | A wireless hop longer than the transmitter's range |
+| C019 | error | A network cable longer than 100 m (Ethernet) |
 | C101 to C105 | info | A connector or thru assumed, what is left in the bag, house cabling not checked, a value from a photo or a guess still to check |
 
 ## Claude
