@@ -38,6 +38,7 @@ These values come from the 3D stage as you see it in [[Stage and Meshes]]. The p
 - **Show name and date** go in the page header and the file name. Type them on the *For the header* line above the preview; if you leave it blank, the workspace file name and today's date are used. The session remembers them. *(Until 1.9 they were on the Start screen.)*
 - The **stage plot** has a page of its own, with a top and a front view drawn from the 3D positions. Fixtures without a position are left out, so place them in [[Stage and Meshes]] or in QLC+'s 3D view.
 - **Paper** (bottom right, next to *Export PDF…*): A4, A3 or US Letter, landscape or portrait. The session remembers your choice. The CSV export holds `rider.csv`, `checklist.csv` (with an empty *Done* column), `stage_plan.csv` and the show book files as before.
+- **📦 Take the show elsewhere (.zip)…** sits next to the exports. It saves the show with the fixture definitions QLC+ does not ship with, the side files and a short text, for another computer. See [[Workspace Doctor]].
 - You can add a **QXF folder** for decoding DMX values in the show book. The definitions next to the show and the QLC+ library are used anyway.
 
 ## Patch sheet

@@ -132,7 +132,7 @@ No arguments.
 
 Answers: `by_code` counts and up to 30 findings sorted errors first: key, code, severity, location, message, fixable, default (ticked by default).
 
-Pass the `key` of a finding to `doctor_fix`.
+Pass the `key` of a finding to `doctor_fix`. D021 to D023 are about definitions (a mode or channel count that does not match, a scene channel the fixture lacks); I009 names a definition that is not in QLC+'s stock library, so it has to travel: `save_show` with `with_definitions` writes the zip.
 
 ### `doctor_fix`
 
@@ -306,7 +306,7 @@ One Virtual Console edit (one History step each). Read `guide` with `edit_vc:<op
 | `delete_page` | page_id. |
 | `label_panel` | parent_id, lines (texts), columns, title, label_w, label_h: a frame of labels, e.g. a legend. |
 | `auto_arrange` | frame_id, profile (naming profile), columns: lay the buttons out in rows by name prefix. |
-| `screen` | profile_id (macbook, fullhd, tablet, ipad), page_ids, scale: size pages for a screen. |
+| `screen` | Fit pages to a screen. profile_id (the list is at the end) or width + height of your own (touch: true to warn about small buttons); orientation (landscape, portrait); mode: fit (one factor, shapes and text keep their proportions; the usual choice), stretch (width and height separately), page (page size only); page_ids (default: all pages). Answers the size, the factor, widgets outside the page and, on a touch screen, the buttons and sliders too small to tap. Add preview: true to see that without changing the show. Screens: macbook (1650x884), hd (1366x768), fullhd (1920x1080), qhd (2560x1440), uhd (3840x2160), touch7_800 (800x480, touch), touch7_1024 (1024x600, touch), pi_touch2 (1280x720, touch), tablet (1280x800, touch), ipad (1024x768, touch), ipad_mini (1133x744, touch), ipad_10_2 (1080x810, touch), ipad_10_9 (1180x820, touch), ipad_12_9 (1366x1024, touch). Without mode, scale true stretches and false sets the page size only (older recipes). |
 | `apply_template` | name, caption: add a saved VC template as a page. |
 | `setlist_cuelist` | chaser_id, cuelist_id, page_id: show a setlist chaser in a CueList widget. |
 | `fix_ids` | (no arguments): give duplicate widget ids new ones. |
@@ -486,7 +486,8 @@ Save the show in progress as a NEW .qxw with its report and recipe.
 | Argument | Meaning |
 |---|---|
 | `where` | A folder or a .qxw path (default: next to the opened show). |
+| `with_definitions` | true: also write `<show>_to_go.zip` for another computer: the show, the fixture definitions QLC+ does not ship with (saved as QLC+ looks for them), the side files, a short text. |
 
-Answers: `saved`, `report`, `recipe`, the Doctor counts.
+Answers: `saved`, `report`, `recipe`, the Doctor counts; with `with_definitions` also `zip`, `definitions_in_zip`, `definitions_not_found`.
 
 Never overwrites: a taken name becomes _v2, _v3. Setlist cue notes are brought up to date first.

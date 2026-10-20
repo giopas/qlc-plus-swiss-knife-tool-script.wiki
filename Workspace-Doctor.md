@@ -50,6 +50,9 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D018 | warning | A song in the setlist lights nothing (an empty scene, or a chaser / collection with no steps): the stage goes dark on that cue. Not fixed automatically: give the song a look in the Look Builder or the Setlist |
 | D019 | error | A scene or XY pad uses a palette or fixture group that does not exist |
 | D020 | warning | A palette sets nothing on the fixtures of its scene: QLC+ finds no channel or capability it can use. The finding says when [[Wizard Repair]] can add the values these fixtures need. Needs the fixture definitions. |
+| D021 | warning | The fixture's mode is not in its definition. QLC+ opens it as a generic dimmer with the channel count stored in the show, so sliders, channel names and colours are wrong. Needs the fixture definitions. |
+| D022 | warning | The show stores a channel count that differs from the definition's mode. QLC+ uses the definition's, so addresses and scenes may not match. |
+| D023 | warning | A scene sets a channel the fixture does not have. QLC+ ignores those values. |
 | I001 | info | Button with no function (label use); StopAll/Blackout buttons are excluded |
 | I002 | info | VC pages in order |
 | I003 | info | No fixture definition loaded, so channel checks are skipped (QLC+'s built-in *Generic* dimmer needs none) |
@@ -57,6 +60,7 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | I005 | info | Show Wizard functions on no button, folder by folder. They are not unused functions (D016), so removing unused functions leaves them alone. |
 | I006 | info | Page-switch fixtures of a Show Wizard frame: 1-channel dimmers on the Loopback universe. They are not lights. |
 | I007 | info | A Show Wizard effect that QLC+ 5.3.0 never created (its step scenes exist, the chaser does not) |
+| I009 | info | The definition of a fixture is not in QLC+'s stock library (it comes from your user folder or from the show's folder), so it has to travel with the show. Silent on a computer with no QLC+ library, where nothing can be said. See *Taking the show to another computer* below. |
 | I008 | info | What the show holds that QLC+ 5.2.2 ignores: Position3D palettes and the scenes that use them, locked fixtures, XY pads in floor mode or with only a fixture group, speed dials that set the BPM, EFX with dimmer control. The rest of the show works in 5.2.2. See [[Upgrade Older Shows]]. |
 
 **Intentional FX (D006).** A scene is FX when its own name or the name of any function that contains it (transitively) matches *strob, flash, `*`, punk, macro, program, audio, fx*, or when its ID (or a container's) is allow-listed. A value is neutral when it falls in a capability labelled *No function / No flash / Open / Off / DMX mode* or with preset `ShutterOpen`, or labelled *default*; without capabilities only 0 is neutral.
@@ -103,10 +107,23 @@ D013 is not ticked by "Recommended", because it changes how a show plays. Each c
 
 QLC+ 5.3.0 rewrites script commands when it saves a workspace: `stopfunction:6` becomes `Engine.stopFunction(6);`, and `startfunction`, `stoponexit` and `wait` change the same way. The Doctor reads both forms, so it no longer reports a false *unreferenced function* (D016) for the PANIC RESET scene of a file saved by QLC+ 5.3.0. The fixes edit a script in its own style, and new scripts are still written in the old form, which QLC+ 5.2 and 5.3 both open.
 
+## Taking the show to another computer
+
+A `.qxw` names each fixture's manufacturer, model, mode and channel count, but it does not carry the definition. QLC+ looks for it in its stock library, in the user folder, and next to the workspace as `<Manufacturer>-<Model>.qxf`. On another computer a custom definition is missing, and QLC+ opens the fixture as a generic dimmer.
+
+**📦 Take the show elsewhere (.zip)…** (in the footer here and in [[Show Paperwork]]) saves one zip with:
+
+- the show in progress;
+- every definition that is not in QLC+'s stock library, saved under the name QLC+ looks for next to a workspace, so the show loads with no copying;
+- the side files `<show>.stage.json` and `<show>.cabling.json`, if they exist;
+- a short `READ ME.txt` with where definitions go to install them once: `~/Library/Application Support/QLC+/Fixtures` on macOS, `~/.qlcplus/fixtures` on Linux and a Raspberry Pi, `%USERPROFILE%\QLC+\Fixtures` on Windows.
+
+The zip is a new file every time. The same show gives the same zip, byte for byte. Definitions Swiss Knife could not find on this computer are named in the text and left out.
+
 ## Checked against a real QLC+
 
 The repository has a live check (`tools/qlc_check.py`) that opens the golden workspaces in a headless QLC+ 5.2.2, presses every button and checks the result. It runs in CI as an advisory job, and it watches one whole cycle of a look before calling a button dark.
 
 ## Using it from Claude
 
-When Claude is connected to Swiss Knife (see [[Connect Claude to Swiss Knife]]), it can run the Doctor check and the Doctor fixes on a show. Every change is a History step you can undo, the Doctor refuses a result with new errors, and the fixed show is saved as a new file (`_v2`, `_v3`…). Claude receives names, counts and findings, never the raw XML.
+When Claude is connected to Swiss Knife (see [[Connect Claude to Swiss Knife]]), it can run the Doctor check and the Doctor fixes on a show. `save_show` with `with_definitions` also writes the zip for another computer. Every change is a History step you can undo, the Doctor refuses a result with new errors, and the fixed show is saved as a new file (`_v2`, `_v3`…). Claude receives names, counts and findings, never the raw XML.

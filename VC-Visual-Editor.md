@@ -64,8 +64,28 @@ The label panel is under *③ Ready-made blocks* in ＋ Add & wire. Screen size 
 | Tool | What it does |
 |---|---|
 | Label panel | A frame of labels in columns. It holds the naming profile's legend (`A — all fixtures`, `·S — static colour` …) or your own lines |
-| Screen | Sets the page size to MacBook 1650 × 884, Full HD 1920 × 1080, tablet 1280 × 800 or iPad 1024 × 768, for this page or all of them. **scale** moves and resizes every widget in proportion. Without it, the status bar tells you how many widgets now sit outside the page |
+| Screen size | Fits the page, or all pages, to a screen. See *Fitting the console to a screen* below |
 | Templates | **💾 Save page** stores the page's layout, colours and the *names* of its functions (no key/MIDI) in `~/.qlc_swiss_knife/vc_templates/`. **＋ Page** adds a template to the open show as a new page. Each button finds its function by name and type, and the ones this show doesn't have are listed and left unwired |
+
+### Fitting the console to a screen
+
+QLC+ places Virtual Console widgets at fixed pixel positions, so a console made on a laptop overflows a small touchscreen and looks tiny on a big monitor. *Screen size* (▤ Pages) fits it.
+
+1. Pick a **screen**: MacBook, HD laptop, Full HD, QHD, 4K, a 7-inch touchscreen (800 × 480 or 1024 × 600), the Raspberry Pi Touch Display 2 (1280 × 720), a tablet, or an iPad (mini, 10.2″, 10.9″ and Air 11″, 12.9″ and Air 13″). **Your own size…** takes a width and a height. Sizes are the pixels the screen, or the browser on it, reports. Check them on the real device.
+2. Pick **Landscape** or **Portrait**, and **this page** or **all pages**.
+3. Pick how to apply it:
+
+| Way | What it does |
+|---|---|
+| **Fit** (default) | One factor for width and height, so buttons keep their shapes. Everything on the page, text included, is scaled by it and fits the screen. |
+| **Stretch** | Width and height are scaled separately. Squares become rectangles. Text follows the smaller factor. |
+| **Page size only** | Only the page changes. Widgets stay where they are; the status bar tells you how many now sit outside the page. |
+
+Text is kept readable: it never goes below 8 pt (or the size it had, if that was smaller) and never above 28 pt.
+
+**🔍 Check** says what applying would do, on a copy: the size, the factor, the widgets outside the page and, on a touch screen, the **buttons and sliders under 44 px** on their short side, by name. Caption-only buttons that serve as labels are not counted. **Draw the screen's outline over the page** shows the screen as a dashed frame on the canvas before you apply. **Apply size** does it as one step in the [[Show in Progress]]; it is recorded in the recipe, so a [[Show Profiles]] can fit another show to the same screen.
+
+Your own screens can be saved as files in `~/.qlc_swiss_knife/vc_screens/` and shared through the [[Community Library]] (kind *Screen size*): a JSON file with `label`, `w`, `h` (landscape) and `touch`.
 
 Every build step can be undone with ↶ Undo / ⌘Z. Like everything here, it is part of the [[Show in Progress]] and gets saved with **💾 Save as new file…**.
 
@@ -109,7 +129,7 @@ Toggle **Mask** and every widget is colour-coded by how far it strays from its r
 ## Sharing and asking Claude
 
 - Your VC templates can be shared with other users through the [[Community Library]], together with VC styles (button size, gaps and fonts of a console) and your palettes and presets. You see every item before anything is installed. Installed templates appear in this editor.
-- When Claude is connected (see [[Connect Claude to Swiss Knife]]), it can edit the Virtual Console with the same operations you have here: copy, move, new page, copy page, fix duplicate IDs, create, delete, duplicate, wire, rename page, move page, delete page, label panel, auto arrange, screen, apply template and setlist CueList. It can also list the pages and their widgets. Each edit is a History step you can undo, and the result is saved as a new file.
+- When Claude is connected (see [[Connect Claude to Swiss Knife]]), it can edit the Virtual Console with the same operations you have here: copy, move, new page, copy page, fix duplicate IDs, create, delete, duplicate, wire, rename page, move page, delete page, label panel, auto arrange, screen, apply template and setlist CueList. For `screen` it takes the screen or a width and height, the orientation, the way to apply it (fit, stretch, page) and `preview`, which answers what it would do without changing the show. It can also list the pages and their widgets. Each edit is a History step you can undo, and the result is saved as a new file.
 
 ---
 
