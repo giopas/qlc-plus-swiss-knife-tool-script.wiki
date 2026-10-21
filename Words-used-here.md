@@ -60,7 +60,7 @@ The words are grouped by what they are about. Use your browser's search to find 
 | **Submaster** | A slider that scales the brightness of the buttons around it. |
 | **Page** | One screen of the Virtual Console. You switch pages the way you turn a page in a book. |
 | **Cue list** | A list of steps you move through by hand, one press for the next. A setlist is a cue list: one step per song. |
-| **Cue** | One entry of a cue list. On the Stage Monitor it is the line that is playing now. |
+| **Cue** | One entry of a cue list. On the tablet it is the line that is playing now. |
 | **MIDI** | A signal from a controller, a keyboard or a foot pedal. A *binding* tells QLC+ which button or note triggers which widget. |
 | **Binding** | The link between a key or MIDI note and a widget. |
 | **Setlist** | Tonight's songs in order. See [[Setlist Manager]]. |
@@ -87,7 +87,7 @@ The words are grouped by what they are about. Use your browser's search to find 
 | **Workspace Doctor** | The check that reads a show for mistakes and tells you which ones matter. See [[Workspace Doctor]]. |
 | **Library** | A file of things you can share with other users, such as VC templates and your cable kit. Nothing goes over the internet. |
 | **Dictionary** | A short description for each function, shown in the other tools. |
-| **Tablet on stage** | A page for a tablet on stage that shows the cue playing now and the next one, and a card for each song. Its live part used to be called the Stage Monitor. See [[Stage Monitor|Tablet on stage]]. |
+| **Tablet on stage** | A page for a tablet on stage that shows the cue playing now and the next one, and a card for each song. Its live part used to be called the Stage Monitor. See [[Tablet on stage]]. |
 | **Guided route** | A list of steps on the Start screen for a bigger job, such as *Adapt a show to a new venue*. |
 | **Claude** | The AI assistant you can connect to Swiss Knife. It uses the same tools you do, only on the folders you allow, and it saves new files only. |
 

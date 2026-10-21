@@ -65,7 +65,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 | [[Setlist Manager]] | Tonight's songs from a text file, the clipboard or a CSV, matched to functions with fades, in the setlist CueList. Setlist PDFs and a tablet page. |
 | [[Trigger Manager]] | Every keyboard and MIDI binding in one table, with the input device of each universe and a MIDI simulator. Finds clashes and gaps, and shifts MIDI addresses in bulk. |
 | [[Dictionary Manager]] | A description for every function, shown in the other tools. Swiss Knife drafts them from the show, and Claude can write them. |
-| [[Stage Monitor|Tablet on stage]] | Put tonight's setlist on a tablet for the band: the cue playing now and the next one, a card for each song (tuning, tempo, who starts), a Next song banner and a view for each player. Live from QLC+, or one simple page with no network. |
+| [[Tablet on stage]] | Put tonight's setlist on a tablet for the band: the cue playing now and the next one, a card for each song (tuning, tempo, who starts), a Next song banner and a view for each player. Live from QLC+, or one simple page with no network. |
 | [[Cabling]] | Plans the DMX cables with the kit you own: chains, cables, adapters and terminators, a plot, a pick list and a label per cable for the crew. |
 
 ### 5 · Check and fix

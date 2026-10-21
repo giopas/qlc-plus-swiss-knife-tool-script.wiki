@@ -132,7 +132,7 @@ Claude writes only what the names and the structure support. Read the table befo
 
 ## Ready requests and Claude's guide
 
-The connection offers Claude Desktop a few ready requests: *Write the Dictionary of a show*, *Check and fix a show*, *Adapt a show to fewer fixtures*, *Buttons for looks that have none* and *A tablet page for the stage* (the [[Stage Monitor]]). Each asks for the show (and for the smaller venue, the fixtures to keep) and fills in the rest.
+The connection offers Claude Desktop a few ready requests: *Write the Dictionary of a show*, *Check and fix a show*, *Adapt a show to fewer fixtures*, *Buttons for looks that have none* and *A tablet page for the stage* (the [[Tablet on stage]]). Each asks for the show (and for the smaller venue, the fixtures to keep) and fills in the rest.
 
 Claude also has a `guide` tool. It answers with the arguments, the answer and an example for any tool, and with the usual sequences of tools for a job. Claude reads it when it is unsure how to call a tool, so you do not need to explain the tools yourself. The same text is on the wiki page [[Claude Tools]].
 
@@ -147,7 +147,7 @@ Claude also has a `guide` tool. It answers with the arguments, the answer and an
 
 ## Fewer permission questions
 
-Claude Desktop asks before it uses a tool, and Swiss Knife has many small ones, so you will see a lot of questions at first. Choosing **Always allow** is reasonable, because the limits live in Swiss Knife and not in the question: only your folders, only new files, nothing deleted or overwritten. The one exception is a page from an earlier [[Stage Monitor]] export: Claude's tool stops and names the files, asks you, and replaces them only after you said yes. Files the Stage Monitor did not write are never replaced.
+Claude Desktop asks before it uses a tool, and Swiss Knife has many small ones, so you will see a lot of questions at first. Choosing **Always allow** is reasonable, because the limits live in Swiss Knife and not in the question: only your folders, only new files, nothing deleted or overwritten. The one exception is a page from an earlier [[Tablet on stage]] export: Claude's tool stops and names the files, asks you, and replaces them only after you said yes. Files the Stage Monitor did not write are never replaced.
 
 Each tool also tells Claude whether it only reads or whether it changes the show in progress. Reading tools are the guide, the show list, summary, Doctor check, fixtures, source functions, looks options, Virtual Console pages, compare, Dictionary read and History. Where Claude Desktop lets you set permissions per tool (*Settings › Extensions › QLC+ Swiss Knife*), you can allow the reading group once and keep **Save as a new file** and **Dictionary: save as new file** on *Needs approval*. Those two are the only tools that write to disk.
 
