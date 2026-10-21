@@ -58,7 +58,7 @@ Every change is a History step (show_history, undo). Only save_show and dictiona
 | `vc_pages` | Virtual Console pages | Reads | List the Virtual Console pages and their frames (ids you need for `edit_vc`). |
 | `edit_vc` | Edit the Virtual Console | Changes | One Virtual Console edit (one History step each). Read `guide` with `edit_vc:<op>` for one operation. |
 | `setlist` | Setlist to chaser | Changes | Turn a setlist into the cue list chaser: songs are matched to the show's functions by name. |
-| `stage_monitor` | Stage Monitor page | Changes | Make the Stage Monitor page: a tablet on stage shows the cue that is playing and the next one, live from QLC+, for a player who steps through the setlist with a pedal and cannot see the laptop. |
+| `stage_monitor` | Tablet on stage page | Changes | Make the Stage Monitor page: a tablet on stage shows the cue that is playing and the next one, live from QLC+, for a player who steps through the setlist with a pedal and cannot see the laptop. |
 | `cabling` | Cabling: DMX cables | Changes | Plan the DMX cables of the show with the user's kit: which splitter output feeds which fixtures, in what order, which cable goes where, the adapters and terminators, the pick list and the labels. |
 | `compare` | Compare shows | Reads | Compare the show in progress with another .qxw (read only). |
 | `dictionary_context` | Dictionary: read functions | Reads | Read what every function is, to write the Dictionary. |
