@@ -1,10 +1,17 @@
 # Workspace Doctor
 
+> **In one minute.** The Workspace Doctor reads your show for mistakes and says which ones matter. It never changes your file. It can fix most of them, as a step you can undo. Example: before a gig the Doctor pill in the top bar is amber. You open the Doctor, read that some scenes leave channels unset, apply the recommended fix, and the pill turns green.
+
 A health check for QLC+ workspaces (`.qxw`). It never changes your file. Fixes go into the [[Show in Progress]], which you then save as a new file.
+
+## Before you start
+
+- A show open in Swiss Knife, or a file for the command line (`python -m core.doctor Show.qxw`).
+- The Doctor only reads. Fixes go into the show in progress, and you save them as a new file.
 
 ## The Workspace Doctor tab
 
-1. Open your show (📂 Open…) and go to **Workspace Doctor** (side menu → 5 · Check & fix, or click the Doctor pill in the header). It checks the show in progress at once, and **🔍 Check** runs it again. The pill is red, amber or green.
+1. Open your show (Open…) and go to **Workspace Doctor** (side menu → 5 · Check & fix, or click the Doctor pill in the header). It checks the show in progress at once, and **Check** runs it again. The pill is red, amber or green.
 2. Findings are grouped by check (errors red, warnings orange; tick **Show info** for the info ones). Each group says what its fix does, or says *no automatic fix*.
 3. Tick what to fix, per finding or per group. **✓ Recommended** ticks every fix that doesn't delete functions (this is the default). **✓ All** also ticks the removals of empty, unnamed-unused and unused functions (D004, D015, D016). Next to the button, a footer line says what Apply will do, for example *D005 × 801 · D017 × 1*.
 4. **✓ Fix selected in the show** turns the fixes into a step of the [[Show in Progress]], and the Doctor in the header follows. *Export a fixed copy…* saves only a copy instead. You choose where to save (default `<name>_v<N+1>.qxw`), and the **fix report** `<name>_v<N+1>_fix_report.txt` goes next to it, listing every change, what could not be fixed and what is still open. The open workspace stays unchanged, so open the new file to continue.
@@ -111,7 +118,7 @@ QLC+ 5.3.0 rewrites script commands when it saves a workspace: `stopfunction:6` 
 
 A `.qxw` names each fixture's manufacturer, model, mode and channel count, but it does not carry the definition. QLC+ looks for it in its stock library, in the user folder, and next to the workspace as `<Manufacturer>-<Model>.qxf`. On another computer a custom definition is missing, and QLC+ opens the fixture as a generic dimmer.
 
-**📦 Take the show elsewhere (.zip)…** (in the footer here and in [[Show Paperwork]]) saves one zip with:
+**Take the show elsewhere (.zip)…** (in the footer here and in [[Show Paperwork]]) saves one zip with:
 
 - the show in progress;
 - every definition that is not in QLC+'s stock library, saved under the name QLC+ looks for next to a workspace, so the show loads with no copying;
@@ -127,3 +134,13 @@ The repository has a live check (`tools/qlc_check.py`) that opens the golden wor
 ## Using it from Claude
 
 When Claude is connected to Swiss Knife (see [[Connect Claude to Swiss Knife]]), it can run the Doctor check and the Doctor fixes on a show. `save_show` with `with_definitions` also writes the zip for another computer. Every change is a History step you can undo, the Doctor refuses a result with new errors, and the fixed show is saved as a new file (`_v2`, `_v3`…). Claude receives names, counts and findings, never the raw XML.
+
+## If it does not work
+
+- **The pill is red and an export is blocked.** Errors (D001 to D003) stop exports that rebuild a show. Open the group, read what it says, and apply its fix.
+- **A check is skipped for a light (info I003).** The Doctor found no fixture definition for it, so the channel check cannot run. Put the `.qxf` next to the workspace or in QLC+'s fixtures folder.
+- **A fix removed things I wanted.** **Recommended** never removes functions. **All** also removes empty or unused ones (D004, D015, D016). Undo in the History and apply only the recommended fixes.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: scene, chaser, channel, fixture definition, PANIC RESET, highest value wins, Virtual Console.

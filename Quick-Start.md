@@ -1,6 +1,14 @@
 # Quick Start
 
+> **In one minute.** Quick Start builds a new show from the lights you have. You say which lights and how many, drag them onto a stage plan, and it makes the looks, the effects, the groups, a PANIC RESET button and the Virtual Console. Example: a band of five plays a pub with six PAR lights and has no show file yet. In about five minutes there is a show to open in QLC+ and press buttons on.
+
 Generate a ready-to-run QLC+ 5 workspace (`.qxw`) from your fixtures in a few minutes. You load fixture definitions, place the fixtures on the stage, let the tool work out what they can do, preview the Virtual Console and export.
+
+## Before you start
+
+- The make and model of each light, and the mode it is set to on the light itself.
+- A definition file (`.qxf`) for each model. QLC+'s own library has most. Quick Start can also load one from disk, or fetch one from the QLC+ library on GitHub, which is one of the optional uses of the internet.
+- Nothing else. Quick Start makes a new file and does not touch a show you have open.
 
 ## The five steps
 
@@ -89,11 +97,11 @@ After PANIC RESET or BLACKOUT, the Simple Desk / DMX view may still show values 
 
 ## Port from an existing show
 
-After **💾 Save as new file…** has saved the new show, **🎛 Open it as the show** makes it the [[Show in Progress]]. Every tool (Look Builder, VC Editor, Stage & Meshes, Setlist…) then works on it, and the app asks first if the open show has unsaved changes. **➜ Port from an existing show** opens the Function Porter with the new file as the target. Load an existing show as the source and bring its looks, effects and VC buttons into the new rig. Different fixture types are translated by capability (see [Function Porter](Function-Porter)). The result is saved as a new `<name>_v2.qxw`.
+After **Save as new file…** has saved the new show, **Open it as the show** makes it the [[Show in Progress]]. Every tool (Look Builder, VC Editor, Stage & Meshes, Setlist…) then works on it, and the app asks first if the open show has unsaved changes. **➜ Port from an existing show** opens the Function Porter with the new file as the target. Load an existing show as the source and bring its looks, effects and VC buttons into the new rig. Different fixture types are translated by capability (see [Function Porter](Function-Porter)). The result is saved as a new `<name>_v2.qxw`.
 
 ## Save the rig as a profile
 
-Step 5 has **★ Save the rig as a profile**. It stores the rig, its fixture files, the options and the stage, so that [[Show Profiles]] can start a show from nothing. After saving, the profile's folder is shown, with **📂 Open folder**. The **New show** route on Start walks the whole path, from the rig to the final Doctor check.
+Step 5 has **★ Save the rig as a profile**. It stores the rig, its fixture files, the options and the stage, so that [[Show Profiles]] can start a show from nothing. After saving, the profile's folder is shown, with **Open folder**. The **New show** route on Start walks the whole path, from the rig to the final Doctor check.
 
 ## Sessions
 
@@ -104,3 +112,22 @@ A session (`.qsk`) keeps the Quick Start setup, so reopening it brings the rig b
 - Open the result in QLC+ and check the 3D view and the Virtual Console before the show.
 - Developers: `tools/qlc_check.py` opens a workspace in a real QLC+, presses every button, checks that it lights something and that PANIC RESET works, on the DMX output (see `docs/qlc-live-check.md`).
 - To keep your own naming or style, add a JSON file to the profiles folders (see above).
+
+## Example: a pub with six lights
+
+1. In step 1, load the definition of your PAR, pick its mode, set the quantity to 6 and add it to the rig.
+2. In step 2, drag the six lights to where they hang or stand on the plan. Floor lights get the uplight tilt by default.
+3. In step 3, check the groups. By default there is one group per fixture name. Rename one *Front* if you like.
+4. In step 4, keep *Plain names* and the *Default* VC style.
+5. In step 5, name the project *Pub*. You get `Pub_v1.qxw`.
+6. Open it in QLC+. Press **ALL ON**, then **Warm White**, then **PANIC RESET**. The lights should go warm, then dark.
+
+## If it does not work
+
+- **The lights are dark or plain white in QLC+.** QLC+ did not find the definition for a light, or its library lacks the mode you picked, so it treats the light as a plain dimmer. Pick another mode, or copy your `.qxf` into QLC+'s user fixtures folder (macOS: `~/Library/Application Support/QLC+/Fixtures`). The export warns about a mode QLC+ lacks and lists the lights it wrote a file for.
+- **Every button looks the same on one light.** A light with no dimmer, no colour mixing and no named colour slots cannot make a look. Step 5 names these lights.
+- **The export stops with errors.** The Workspace Doctor checks the file first. Errors stop the export and are listed, warnings do not. Fix what it names, then export again.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: DMX, mode, address, patch, fixture group, scene, look, solo frame, Virtual Console, PANIC RESET.

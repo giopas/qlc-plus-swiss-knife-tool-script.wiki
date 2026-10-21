@@ -1,4 +1,6 @@
-# 🔍 ID Browser
+# ID Browser
+
+> **In one minute.** The ID Browser shows every function and every Virtual Console widget in your show as a table you can sort and filter. Example: you look for the one button that plays *Warm White*, type a few letters in the search bar, and see its ID, its frame and the function it runs.
 
 Inspect every function and Virtual Console widget in your workspace at a glance, in sortable, filterable tables with CSV and PDF export.
 
@@ -6,9 +8,14 @@ The tables use the Grid.js library from the internet. **Offline** (at the venue,
 
 ---
 
+## Before you start
+
+- A show open. Before one is open, the page says so.
+- The tables use a library from the internet. Offline, at the venue for instance, they are plain tables that can still be sorted and filtered.
+
 ## Sub-tabs
 
-### ⚙ Functions
+### Functions
 All Engine functions parsed from the workspace:
 
 | Column | Description |
@@ -18,7 +25,7 @@ All Engine functions parsed from the workspace:
 | Name | Function name |
 | Contains / Steps | Steps (Chasers) or member functions (Collections) |
 
-### 🖥 VC Widgets
+### VC Widgets
 All Virtual Console widgets. Every type is captured: Button, Frame, SoloFrame, Slider, Knob, SpeedDial, XYPad, Label, Clock, VUMeter, AudioTrigger, Animation, CueList.
 
 | Column | Description |
@@ -55,3 +62,12 @@ All Virtual Console widgets. Every type is captured: Button, Frame, SoloFrame, S
 **Archiving a show.** Export the Functions PDF alongside the workspace, so you or the next operator can read what's in the file without opening QLC+.
 
 > To edit widget positions visually, use the [[VC Visual Editor]]. The ID Browser is read-only by design.
+
+## If it does not work
+
+- **The table looks plain.** You are offline, so the tables run without the library. They still sort when you click a header and still filter.
+- **The CSV or the PDF has the wrong rows.** They export the view you see, with its filter and sort. Clear the filter first to export everything.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: function, Virtual Console, widget, frame.

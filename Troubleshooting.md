@@ -1,4 +1,6 @@
-# 🛠 Troubleshooting
+# Troubleshooting
+
+> **In one minute.** Common problems and what to do about them, from an app that will not start to a file that will not load. Look for the title that sounds like yours. If nothing fits, the forum and the GitHub issues page are at the end.
 
 Common problems and how to fix them.
 
@@ -76,7 +78,7 @@ Another instance may still be running. Quit it with the sidebar **Quit** button,
 
 ## Trigger Manager "Save" button does nothing / shows an error
 
-*(Up to 1.8)* **Save new version** in the Trigger Manager worked only when you had loaded the workspace by path. Since 1.9 every tool changes the [[Show in Progress]], and **💾 Save as new file…** in the header works in any mode.
+*(Up to 1.8)* **Save new version** in the Trigger Manager worked only when you had loaded the workspace by path. Since 1.9 every tool changes the [[Show in Progress]], and **Save as new file…** in the header works in any mode.
 
 ---
 
@@ -140,7 +142,7 @@ The first packaged versions could not reach GitHub, because the bundled Python h
 
 ## Claude does not connect to Swiss Knife
 
-Open *🔌 Connect to Claude* in the menu. The card shows whether Claude Desktop already has Swiss Knife (it looks for the extension, the settings entry and the launcher log) and when Claude last started it. **Check again** reads this anew, and **Reinstall the connection** repeats the setup. The launcher writes its log to `~/.qlc_swiss_knife/mcp-launcher.log`. Claude can only use the folders you listed, and a path outside them is refused. See [[Connect Claude to Swiss Knife]].
+Open *Connect to Claude* in the menu. The card shows whether Claude Desktop already has Swiss Knife (it looks for the extension, the settings entry and the launcher log) and when Claude last started it. **Check again** reads this anew, and **Reinstall the connection** repeats the setup. The launcher writes its log to `~/.qlc_swiss_knife/mcp-launcher.log`. Claude can only use the folders you listed, and a path outside them is refused. See [[Connect Claude to Swiss Knife]].
 
 ## Claude says there are no shows after an update
 

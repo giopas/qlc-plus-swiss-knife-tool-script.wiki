@@ -1,4 +1,6 @@
-# Stage Monitor
+# Tablet on stage (Stage Monitor)
+
+> **In one minute.** Tablet on stage puts tonight's setlist on a tablet the band can read in the dark. The player with the pedal sees the song playing now and the next one, and every player can see a card for the song: the tuning, the tempo, who starts and how. Example: the drummer counts in four bars, and before the song that needs Drop D the guitarist's tablet shows the tuning change in words and in its own colour.
 
 A page for a tablet on stage. It shows the cue QLC+ is playing now, in big type, and the next one, and it follows QLC+ live. It was made for the player who steps through the setlist with a MIDI pedal and cannot see the laptop: when the order changes during the show, a look down at the tablet says which song the lights are on.
 
@@ -17,7 +19,65 @@ QLC+ itself offers two other ways to follow a show from a tablet. They do other 
 
 QLC+ documents the web interface in [Web Interface](https://docs.qlcplus.org/v5/advanced/web-interface). Its documentation has no page on the client yet; in QLC+ 5 both setups are in the Actions menu under *Network* (*Server setup* and *Client setup*).
 
-## Use it
+## Before you start
+
+- A show with a cue list on its Virtual Console. The Setlist Manager makes one, with a step for each song.
+- For the **Live monitor**: QLC+ running with web access on the computer, and a tablet on the same network. The page itself is shown by a small server that Swiss Knife exports.
+- For the **Simple page**: nothing. It is one file with no network.
+- Swiss Knife reads the show and never changes the `.qxw`. Your choices and the song cards are kept in `<show>.stage.json` next to it.
+
+## Two ways to use it
+
+The screen has two modes, chosen at the top. They do the same job, which is to put the setlist in front of the band on stage, and they suit different nights.
+
+| | Live monitor | Simple page |
+|---|---|---|
+| What it is | A page that follows QLC+ while the show plays | One `.html` file with every song |
+| Needs | QLC+ with web access, the page server and a network | Nothing. Send the file by AirDrop, mail or a cloud drive |
+| Shows | The cue playing now and the next one, the song card, the Next song banner | Every song, big. A tap ticks a song off |
+| Moves with the pedal | Yes, at once | No |
+| Song cards | Yes | Yes, if you tick *with the song cards* when you export |
+| Use it when | A player steps through the setlist with a pedal and cannot see the laptop | You want a safe page that cannot fail, or the network is not allowed |
+
+The Setlist Manager's **Tablet page…** button opens this screen in Simple page mode.
+
+## Song cards
+
+A song card is what a player needs to know before a song starts. You write it on the **Song card** tab: pick a song in the list and fill in the fields.
+
+| Field | What to put there | Example |
+|---|---|---|
+| **Tuning** | The tuning for the song. The list offers the common ones, or type your own | `Drop D` |
+| **Tempo** | Shown from the Setlist's BPM for this song. Type your own number to override it | `128` |
+| **Starts** | Who starts the song and how | `Drums, 4 bars count-in` |
+| **Per player** | A line for each player, up to eight: who, and the pedal or effect setting | `Guitar` and `Delay on, drive off` |
+| **Note** | Anything else, a few words | `Capo 2` |
+
+If the show's Dictionary describes the song's function, **Use the Dictionary text** offers that text as a start. **Clear this card** empties it. The card is kept next to the show and is shared by every version of it, so `Gig_v7.qxw` and `Gig_v8.qxw` use the same cards.
+
+## The Next song banner
+
+When the cue list reaches a new song, the tablet shows that song's card in large type for six seconds. If the tuning is different from the song before, the banner says so in words first, for example *TUNING CHANGE from E standard to Drop D*, and also in its own colour. The words are there because colour alone is not enough in a dark room.
+
+## Views by role
+
+Each player can have a page that shows only what that player needs. A view is an address that ends in `?role=` and a word. Three come with the page:
+
+| View | What it shows | Made for |
+|---|---|---|
+| `?role=commander` | The cue list and the card side by side, with the Previous, Stop and Next buttons | The player with the pedal |
+| `?role=band` | A small cue list and a large card | The rest of the band |
+| `?role=vocals` | The card alone, with the tempo and the note | The singer |
+
+Add `&who=Guitar` to any of them to show only the guitarist's line. On the **Page** tab you can add a view, rename it, choose its layout and fields, or remove it. The tablet opens the one you send it, so nobody sets anything up on the tablet.
+
+## Send it to the tablet
+
+On the **Send to the tablet** tab, export the page and serve it. The tab lists the address and a QR code for each view. Point the tablet's camera at the code and the right page opens. The code is made on the computer, so no network is used to make it.
+
+The old name of the Live monitor was the Stage Monitor, and the sections below keep that name.
+
+## Use the live monitor
 
 ![The Stage Monitor screen in Swiss Knife](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/19-stage-monitor.png)
 
@@ -25,8 +85,8 @@ QLC+ documents the web interface in [Web Interface](https://docs.qlcplus.org/v5/
 2. Tick the cue lists to show. Each card says where the CueList sits (page, frame, frame page), which chaser it plays, how many steps it has and which keys or MIDI notes move it. The `#` number is the widget ID the page asks QLC+ about.
 3. For each ticked list, set a label (empty means the CueList's caption), the mode (*Read-only* or *Control*, see below) and its place on the page (↑ ↓). Under *Steps*, untick the steps that are not songs and type the name a step should have on the page. A hidden step is left out of the list and of *Next*; if the show lands on one anyway, the page shows it.
 4. On the right: the title, the text size (S to XL), the colours, whether to show the next cue, the time, step numbers and step notes, and the ports (QLC+ 9999, the page 8080).
-5. *👁 Preview* opens the page in your browser, connected to the QLC+ on this computer. From the app's own window it opens your default browser; from a browser tab it opens a new tab in that browser.
-6. *⤓ Export the page* writes a `stage_monitor` folder next to the show (or in the folder you choose): `index.html`, `serve_stage.py` and **Start Stage Monitor**, the file you double-click at the gig (`.command` on macOS, `.bat` on Windows, `.sh` on Linux). *📂 Show the folder* opens it. See *Exporting again* below for what happens when the folder already has a page.
+5. *Preview* opens the page in your browser, connected to the QLC+ on this computer. From the app's own window it opens your default browser; from a browser tab it opens a new tab in that browser.
+6. *⤓ Export the page* writes a `stage_monitor` folder next to the show (or in the folder you choose): `index.html`, `serve_stage.py` and **Start Stage Monitor**, the file you double-click at the gig (`.command` on macOS, `.bat` on Windows, `.sh` on Linux). *Show the folder* opens it. See *Exporting again* below for what happens when the folder already has a page.
 7. *▶ Serve* shares the folder on the network. The screen shows this computer's addresses and the full address to type on the tablet, for example `http://192.168.2.1:8080/`.
 
 Your choices are kept in `<show>.stage.json` next to the show, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share them. Lists are matched by widget ID: after you change the show, the screen names the lists that are gone and the new ones, and the next export keeps your labels.
@@ -87,7 +147,7 @@ The two black choices are for shows where a bright tablet would show in the audi
 
 ## On the tablet
 
-The dot in the corner is green when the page is connected, amber while it connects and red when it is not. When the connection drops, the current song greys out and a red note says so; the page tries again after 1 s, 2 s and then every 5 s, so it never shows an old position as if it were live.
+The dot in the corner is green when the page is connected, amber while it connects and red when it is not. When the connection drops, the current song greys out and a red note says so. The page tries again after 1 s, 2 s and then every 5 s, so it never shows an old position as if it were live.
 
 With several lists the page has tabs, and it switches to the list that just moved. When a list is stopped, the step that *Play* would start from has a dashed outline.
 
@@ -134,7 +194,7 @@ The Mac can make a Wi-Fi network for the tablet with no router and no internet.
 
 The port you share from needs a link, though not internet. With an adapter that has nothing on its other end, macOS switches sharing on but does not start the Wi-Fi network. Check in Terminal: `ifconfig bridge100 | grep "inet "` must print `inet 192.168.2.1`. If it prints nothing, plug in a USB-C Ethernet adapter, or give it a cable to anything powered (a switch, a router, an Art-Net node), then switch sharing off and on again. While it shares, the Mac cannot join another Wi-Fi network.
 
-Without Internet Sharing, any network the computer and the tablet both join works the same way: a pocket travel router powered from the Mac's USB port (the most reliable at a gig), the tablet's own hotspot, or a phone hotspot with mobile data off.
+Without Internet Sharing, any network the computer and the tablet both join works the same way. A pocket travel router powered from the Mac's USB port is the most reliable at a gig. The tablet's own hotspot also works, and so does a phone hotspot with mobile data off.
 
 ## Linux and Windows
 
@@ -169,3 +229,13 @@ When Claude is connected (see [[Connect Claude to Swiss Knife]]), ask it to set 
 The page talks to QLC+ over QLC+'s web socket (`ws://<computer>:9999/qlcplusWS`); Swiss Knife does not sit in between. It asks QLC+ for each list's status every 2 seconds, and QLC+ tells it at once when a list moves. QLC+ 5 sends those messages only after its own web page has been drawn once, so the stage page asks for that page (`/vc.json`) every time it connects. The messages are listed in `docs/STAGE_MONITOR_PROTOCOL.md` in the repository, and `tools/stage_probe.html` logs them as they come.
 
 To retake the pictures on this page: `python3 tools/shots.py stage` (no QLC+ needed; `--lang it` for Italian).
+
+## If it does not work
+
+- **The dot is red.** QLC+ is not running with web access. Start it with `-w` (the Start Stage Monitor window shows the exact command for your show), or start the web server from QLC+'s Actions menu under *Network*.
+- **The tablet says *connection refused* or `ERR_SSL_PROTOCOL_ERROR`.** The page server is not running, or the address was opened as `https://`. Type the address with `http://` in full. The page cannot work over `https`.
+- **A song has no card on the page.** Cards belong to a step of a cue list. Check that the song's step still has the same name, and for the Simple page that *with the song cards* was ticked when you exported. Export again after you change the setlist.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: cue list, cue, BPM, binding, Virtual Console, setlist.

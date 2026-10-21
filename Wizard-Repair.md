@@ -1,10 +1,17 @@
 # Wizard Repair
 
+> **In one minute.** Wizard Repair finishes a show made by the Show Wizard of QLC+ 5.3. The wizard builds a whole show in a few steps but leaves some things undone, such as effects that never become chasers and a PANIC RESET that is missing. Example: you let the wizard make a show for your six lights. Wizard Repair lists what is missing, you tick the ones you want, and the show is ready for the gig.
+
 Finish a show made by the **Show Wizard of QLC+ 5.3**. The wizard builds a whole show in a few steps, but it leaves some things undone. Wizard Repair finds them and fixes the ones you tick, in the [[Show in Progress]]. It only adds functions, buttons and flags, and re-lays group grids: nothing is removed, and every repair is one step in the History you can undo.
+
+## Before you start
+
+- A show made by the QLC+ 5.3 Show Wizard, open in Swiss Knife.
+- Wizard Repair only adds functions, buttons and flags, and re-lays group grids. Nothing is removed, and the whole repair is one History step.
 
 ## Use it
 
-1. Open the show the wizard made (📂 Open…) and go to **Wizard Repair** (side menu, 5 · Check & fix). The guided route *Finish a QLC+ wizard show* on the Start screen takes you there after the Doctor.
+1. Open the show the wizard made (Open…) and go to **Wizard Repair** (side menu, 5 · Check & fix). The guided route *Finish a QLC+ wizard show* on the Start screen takes you there after the Doctor.
 2. Each card is one repair, with what it found. A card with *nothing to do* is greyed out.
 3. Tick what you want. The footer says what Apply will do.
 4. **✓ Apply to the show**. Then look at the Virtual Console in the [[VC Visual Editor]] and move or rename what you like.
@@ -43,3 +50,13 @@ Swiss Knife reads the wizard's *palette scenes* (a fixture group and a palette, 
 ## Asking Claude
 
 When Claude is connected (see [[Connect Claude to Swiss Knife]]), ask it to finish a wizard show. The `wizard_repair` tool without steps lists what each repair would do; with steps it applies them. See [[Claude Tools]].
+
+## If it does not work
+
+- **A repair is not ticked.** Two are off by default: locking the fixtures in 2D and 3D, and captions on the gobo buttons. Tick them if you want them.
+- **The locked fixtures can still be dragged in QLC+ 5.2.2.** The lock is a QLC+ 5.3 flag. QLC+ 5.2.2 ignores it.
+- **I want it undone.** Open the History and undo the step.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: scene, chaser, PANIC RESET, Virtual Console, palette, gobo, fixture group.

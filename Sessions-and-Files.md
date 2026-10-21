@@ -1,8 +1,15 @@
-# 📋 Sessions and Files
+# Sessions and Files
+
+> **In one minute.** This page explains how Swiss Knife opens, remembers and saves files: the Start screen, the recent files, session files and the save step. Example: you close the laptop mid-way through adapting a show. A session file brings the setup back, but unsaved edits are not in it, so save them as a new file first.
 
 How the app loads, remembers and saves files: the Start screen, session (`.qsk`) files, recent files and the save pipeline.
 
 ---
+
+## Before you start
+
+- A session file (`.qsk`) remembers your working setup: the show you opened, the dictionary, the setlist files, the Quick Start rig and more. It does not keep unsaved edits, so save those as a new file first.
+- Saving always makes a new file and never overwrites the one you opened.
 
 ## The Start screen
 
@@ -10,7 +17,7 @@ The landing page when the app opens. It has:
 
 - a **personalised greeting** (the name comes from `settings.json`, or your OS username)
 - a **drag and drop zone**: drop a `.qxw` workspace or a `.qsk` session anywhere on the window
-- **📂 Open Workspace / 📋 Open Session** buttons
+- **Open Workspace / Open Session** buttons
 - **Recent files**: the last 5 opened files with relative timestamps, stored locally
 - **Session management**: create (**+ New Session**), open and manage saved sessions
 - a **path field** (only in a plain browser without a native file dialog) to load a file by absolute path (**path mode**)
@@ -33,17 +40,17 @@ Both values are saved in the session file (`.qsk`), so they survive restarts. Al
 
 Four rules apply on every screen:
 
-1. **One open workspace.** Most tools (Setlist, Trigger Manager, Dictionary, Checklist, Tech Rider, Brightness, ID Browser, VC Visual Editor, Show Book) work on the workspace shown in the header strip. Open it from **📂 Open…** in the header (available on every screen), from the **📂 Open workspace…** banner a tool shows when nothing is open, from the Start screen, or by dropping a `.qxw` anywhere on the window. **↻ Reload** in the header re-reads it from disk.
-2. **Every file is picked with 📂 Browse…** (the native Mac/Windows dialog). There are no paste-a-path fields, except in a plain browser without a native dialog. The name of the chosen file appears next to the button and it loads immediately.
+1. **One open workspace.** Most tools (Setlist, Trigger Manager, Dictionary, Checklist, Tech Rider, Brightness, ID Browser, VC Visual Editor, Show Book) work on the workspace shown in the header strip. Open it from **Open…** in the header (available on every screen), from the **Open workspace…** banner a tool shows when nothing is open, from the Start screen, or by dropping a `.qxw` anywhere on the window. **↻ Reload** in the header re-reads it from disk.
+2. **Every file is picked with Browse…** (the native Mac/Windows dialog). There are no paste-a-path fields, except in a plain browser without a native dialog. The name of the chosen file appears next to the button and it loads immediately.
 3. **Two-file tools pick their own files.** The Function Porter has its own Source and Target fields, and **⤵ Open workspace** fills either one with the file open in the header. Loading a file there does **not** change the open workspace.
 4. **Saving never gets stuck.** If the app doesn't know the folder (because the file was dropped or uploaded), *Save new version* opens a Save dialog.
 
-| | Opened with 📂 / Browse / pasted path | Dropped or uploaded |
+| | Opened with / Browse / pasted path | Dropped or uploaded |
 |---|---|---|
 | App knows the file's folder | Yes | No |
 | Trigger Manager *Save new version* | next to the file (`_v<N+1>`) | asks where to save |
-| ↻ Reload from disk | ✅ | ❌ (open it with 📂 instead) |
-| ⤵ Open workspace in Porter | ✅ | ❌ (use Browse…) |
+| ↻ Reload from disk | | (open it with instead) |
+| ⤵ Open workspace in Porter | | (use Browse…) |
 
 ---
 
@@ -98,3 +105,7 @@ Files that Swiss Knife writes for you follow the same `_vN` rule. Quick Start sa
 **Band rotation night.** Three bands share one laptop. Each band's `.qsk` restores its own complete setup between sets in seconds.
 
 **Version swapping.** The FOH engineer sends `show_fixed.qxw`. Use **Change…** on the workspace path and re-save the session. The dictionary and setlists carry over unchanged.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: show in progress, recipe, History.

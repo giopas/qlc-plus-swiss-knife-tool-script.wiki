@@ -1,10 +1,17 @@
-# 🖥 VC Visual Editor
+# VC Visual Editor
+
+> **In one minute.** The VC Visual Editor shows your Virtual Console, the screen of buttons and sliders you play, as a canvas. You can add and wire widgets, tidy the layout, and fit the console to a tablet or a small touchscreen. Example: a console that grew by accident gets its song buttons in a tidy grid, all the same size, ready for a touchscreen.
 
 The editor draws your **Virtual Console as a canvas**, with every widget at its true position, size and colour. You can build on it (add and wire widgets, pages, label panels, screen sizes, templates) and tidy the layout by dragging, aligning, distributing, resizing and sorting, without moving pixels around inside QLC+.
 
-> Pages, new widgets and wiring go straight into the [[Show in Progress]]. Moves, resizes and colours go in with **✓ Apply to the show**, or when you switch tool. **💾 Save as new file…** in the header writes the result, and *Export a copy…* saves a separate file. The source file is never overwritten.
+> Pages, new widgets and wiring go straight into the [[Show in Progress]]. Moves, resizes and colours go in with **✓ Apply to the show**, or when you switch tool. **Save as new file…** in the header writes the result, and *Export a copy…* saves a separate file. The source file is never overwritten.
 
 ---
+
+## Before you start
+
+- A show open. The editor draws its Virtual Console at the true positions and sizes.
+- Pages, new widgets and wiring go straight into the show in progress. Moves, resizes and colours go in with **Apply to the show**, or when you switch tool.
 
 ## Selection and zoom
 
@@ -65,7 +72,7 @@ The label panel is under *③ Ready-made blocks* in ＋ Add & wire. Screen size 
 |---|---|
 | Label panel | A frame of labels in columns. It holds the naming profile's legend (`A — all fixtures`, `·S — static colour` …) or your own lines |
 | Screen size | Fits the page, or all pages, to a screen. See *Fitting the console to a screen* below |
-| Templates | **💾 Save page** stores the page's layout, colours and the *names* of its functions (no key/MIDI) in `~/.qlc_swiss_knife/vc_templates/`. **＋ Page** adds a template to the open show as a new page. Each button finds its function by name and type, and the ones this show doesn't have are listed and left unwired |
+| Templates | **Save page** stores the page's layout, colours and the *names* of its functions (no key/MIDI) in `~/.qlc_swiss_knife/vc_templates/`. **＋ Page** adds a template to the open show as a new page. Each button finds its function by name and type, and the ones this show doesn't have are listed and left unwired |
 
 ### Fitting the console to a screen
 
@@ -83,11 +90,11 @@ QLC+ places Virtual Console widgets at fixed pixel positions, so a console made 
 
 Text is kept readable: it never goes below 8 pt (or the size it had, if that was smaller) and never above 28 pt.
 
-**🔍 Check** says what applying would do, on a copy: the size, the factor, the widgets outside the page and, on a touch screen, the **buttons and sliders under 44 px** on their short side, by name. Caption-only buttons that serve as labels are not counted. **Draw the screen's outline over the page** shows the screen as a dashed frame on the canvas before you apply. **Apply size** does it as one step in the [[Show in Progress]]; it is recorded in the recipe, so a [[Show Profiles]] can fit another show to the same screen.
+**Check** says what applying would do, on a copy: the size, the factor, the widgets outside the page and, on a touch screen, the **buttons and sliders under 44 px** on their short side, by name. Caption-only buttons that serve as labels are not counted. **Draw the screen's outline over the page** shows the screen as a dashed frame on the canvas before you apply. **Apply size** does it as one step in the [[Show in Progress]]; it is recorded in the recipe, so a [[Show Profiles]] can fit another show to the same screen.
 
 Your own screens can be saved as files in `~/.qlc_swiss_knife/vc_screens/` and shared through the [[Community Library]] (kind *Screen size*): a JSON file with `label`, `w`, `h` (landscape) and `touch`.
 
-Every build step can be undone with ↶ Undo / ⌘Z. Like everything here, it is part of the [[Show in Progress]] and gets saved with **💾 Save as new file…**.
+Every build step can be undone with ↶ Undo / ⌘Z. Like everything here, it is part of the [[Show in Progress]] and gets saved with **Save as new file…**.
 
 ## Undo
 
@@ -118,9 +125,9 @@ In the **▤ Pages** tab:
 
 Type a name in the box first, or leave it empty to get "New page" or "<page> (copy)".
 
-> Copies, moves, new pages and position edits are all part of the [[Show in Progress]] until **💾 Save as new file…** writes them. Use ↺ Reload to discard them, or reload the workspace from the Start screen.
+> Copies, moves, new pages and position edits are all part of the [[Show in Progress]] until **Save as new file…** writes them. Use ↺ Reload to discard them, or reload the workspace from the Start screen.
 >
-> A widget ID that is used twice in the workspace can't be copied or moved safely. A yellow warning at the **top of the right panel** then lists the duplicates with a **🩹 Fix duplicate IDs** button. The first widget (in file order) keeps its ID and the others get new ones. Nothing else in the file refers to widget IDs, so the fix is safe.
+> A widget ID that is used twice in the workspace can't be copied or moved safely. A yellow warning at the **top of the right panel** then lists the duplicates with a **Fix duplicate IDs** button. The first widget (in file order) keeps its ID and the others get new ones. Nothing else in the file refers to widget IDs, so the fix is safe.
 
 ## Alignment mask mode
 
@@ -152,4 +159,14 @@ Toggle **Mask** and every widget is colour-coded by how far it strays from its r
 ## Notes
 
 - Widget rendering covers all standard VC widget types (buttons, sliders, frames, labels, cue lists and so on). Exotic layouts may render approximately.
-- Edits happen in memory until you save them with **💾 Save as new file…**. Use ↺ Reload to discard them and re-read the loaded workspace.
+- Edits happen in memory until you save them with **Save as new file…**. Use ↺ Reload to discard them and re-read the loaded workspace.
+
+## If it does not work
+
+- **My moves are not in the saved file.** Click **Apply to the show** first, then **Save as new file…**. **Reload** throws the edits away and reads the loaded show again.
+- **A widget looks a little different from QLC+.** All the usual widget types are drawn. An unusual layout may be drawn approximately. QLC+ is the reference.
+- **Buttons are too small to tap on the tablet.** When you fit the console to a touch screen size, the check lists the buttons and sliders that end up too small, by name. Make them bigger or choose a bigger screen size.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: Virtual Console, widget, frame, solo frame, page, submaster, cue list, binding.

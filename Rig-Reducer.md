@@ -1,10 +1,18 @@
 # Rig Reducer
 
+> **In one minute.** Rig Reducer makes a show for fewer lights. You tick the lights you will have, and everything that used the others is removed, so the looks and buttons that are left still work. Example: the festival show has 14 lights, 6 on the ceiling and 8 on the floor. The pub has only the 8 floor lights, so you keep those and the 6 ceiling lights go, with the scenes that only they used.
+
 Build a show for a **smaller rig** from the big one. You keep the fixtures you'll have and remove the others, and everything that used them is cleaned up. You can also re-patch the kept fixtures. The result goes into the [[Show in Progress]], and the file you opened is never changed.
+
+## Before you start
+
+- Open the big show first.
+- Know which lights you will have, and the new DMX addresses if you will set them again.
+- The file you opened is not changed. The reduced rig becomes a step of the show in progress.
 
 ## Use it
 
-1. Open the big show (📂 Open…) and go to **Rig Reducer** (side menu, 2 · Adapt a show).
+1. Open the big show (Open…) and go to **Rig Reducer** (side menu, 2 · Adapt a show).
 2. Untick the fixtures you won't have. ✓ Keep all and ✗ Keep none let you start from either end.
 3. If you like, edit the **name**, **universe** and **address** of the kept fixtures (as QLC+ shows them, 1-based). For example, re-patch the pub rig to FLS/FRS/FLB/FRB/DR/LG from address 1. The chips above the table count **renamed** and **re-patched** fixtures separately.
 4. **What Apply will do** appears on the right **as you tick**, with no Preview click (*↻ Refresh* recomputes it). It is grouped, and each group folds: fixtures removed, renamed / re-patched, fixture groups, functions, VC widgets, and the Workspace Doctor on the result (only *new* findings, so renaming a fixture doesn't count). The footer sums it up next to the button: *Apply will −6 fixtures · −3 groups · −11 functions · ✓ no new Doctor errors*.
@@ -32,3 +40,13 @@ If the Doctor finds **new errors** in the result, nothing is exported. New warni
 ## Asking Claude
 
 When Claude is connected (see [[Connect Claude to Swiss Knife]]), you can ask it to shrink a rig in plain language. It lists the fixtures, shows a preview of what would be removed, and can rename fixtures as part of the same step. The result is saved as a new file.
+
+## If it does not work
+
+- **Nothing is exported.** The Doctor found a new error in the result. The list on the right names it. Fix that first, or keep the light it needs.
+- **A warning about overlapping addresses (D009) after I re-patched.** Two lights now sit on the same channels. Change one address in the table and the warning goes.
+- **A look or button I wanted has gone.** A function whose lights are all removed is removed too. Keep at least one light it uses, or undo the step in the History.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: fixture, patch, address, universe, scene, chaser, fixture group, Virtual Console, Workspace Doctor.

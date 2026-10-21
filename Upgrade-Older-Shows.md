@@ -1,16 +1,23 @@
 # Upgrade to QLC+ 5.3
 
+> **In one minute.** Upgrade to QLC+ 5.3 gives a show made with QLC+ 5.0 to 5.2 what a new show made in 5.3 has: folders in the function list, palettes, positions for moving heads, and a console page per group. Nothing is converted, and nothing is removed. Example: your old pub show opens in 5.3 as it always did. After the upgrade it also has folders and a page for each group of lights.
+
 Give a show made with **QLC+ 5.0 to 5.2** what QLC+ 5.3 offers. An older show opens in QLC+ 5.3 as it is, so nothing has to be converted. What it lacks is what the 5.3 Show Wizard gives a new show: folders in the function list, palettes, positions on the stage, a page per group with XY pads. This tool adds them, step by step, in the [[Show in Progress]].
 
 It only adds. Nothing is removed, your looks keep every channel, and the whole upgrade is one step in the History you can undo.
 
+## Before you start
+
+- An older show open in Swiss Knife.
+- The upgrade only adds. Your looks keep every channel, and the whole upgrade is one History step.
+
 ## Use it
 
-1. Open the show (📂 Open…) and go to **Upgrade to QLC+ 5.3** (side menu, 5 · Check & fix). The guided route *Upgrade a show to QLC+ 5.3* on the Start screen takes you there after the Doctor.
+1. Open the show (Open…) and go to **Upgrade to QLC+ 5.3** (side menu, 5 · Check & fix). The guided route *Upgrade a show to QLC+ 5.3* on the Start screen takes you there after the Doctor.
 2. Pick the QLC+ the show will run on, **For: QLC+ 5.3** or **QLC+ 5.2.2**. With 5.2.2 the steps only 5.3 understands are greyed out.
 3. Each card is one step, with what it would add. A card with *nothing to do* is greyed out.
 4. Tick what you want. The footer says what Apply will do.
-5. **✓ Apply to the show**. Then look at the new *Groups* page in the [[VC Visual Editor]], and save with 💾 Save as new file….
+5. **✓ Apply to the show**. Then look at the new *Groups* page in the [[VC Visual Editor]], and save with Save as new file….
 
 Palettes and positions need the fixture definitions (`.qxf`), because a palette is added only when at least one of your lights can follow it. When a definition is missing, the card says how many lights have one.
 
@@ -44,3 +51,13 @@ When the same show also has to run on a computer with QLC+ 5.2.2, the [[Workspac
 ## Asking Claude
 
 When Claude is connected (see [[Connect Claude to Swiss Knife]]), ask it to upgrade a show to QLC+ 5.3. The `upgrade_show` tool without steps lists what each step would add; with steps it applies them. See [[Claude Tools]].
+
+## If it does not work
+
+- **I use QLC+ 5.2.2 on stage.** The rest of the show works there. The Doctor lists what 5.2.2 would ignore (I008), such as Position3D palettes, locked fixtures and speed dials that set the BPM.
+- **My folder names are in English.** The upgrade writes English folder names, like the Show Wizard does.
+- **There is no BPM speed dial.** In QLC+ 5.3 the speed dial only drives functions set to follow the beat, and Swiss Knife's chasers run on time.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: palette, moving head, fixture group, Virtual Console, BPM, chaser.

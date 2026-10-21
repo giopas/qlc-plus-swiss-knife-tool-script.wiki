@@ -1,5 +1,7 @@
 # QXW Merger
 
+> **In one minute.** The QXW Merger copied lights, groups of lights and functions from one show into another. It is now part of the [[Function Porter]], which does the same and more. Example: you want the six PARs of the pub show inside your festival show. Open the Porter, tick the PARs in step 2, and apply.
+
 **Since 1.9 the QXW Merger is part of the [[Function Porter]].**
 
 The Porter does what the Merger did (copy fixtures, fixture groups and functions from another workspace) and more. In step 2, tick **Fixtures and groups to copy into the target**, and/or the functions with everything they need. Then **✓ Apply to the show** puts them into the [[Show in Progress]].

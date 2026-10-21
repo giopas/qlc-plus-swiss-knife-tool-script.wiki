@@ -2,6 +2,8 @@
 
 # QLC+ Swiss Knife wiki
 
+> **In one minute.** Swiss Knife is a free app that does the long, fiddly jobs on QLC+ 5 show files. You open a show once, use the tools you need, and save the result as a new file. The file you opened is never changed. Example: a band plays a festival with 14 lights and then a pub with 6, and Swiss Knife turns one show into the other in about 12 minutes. This wiki has a page for every tool, and a page that explains every lighting word: [[Words used here]].
+
 Swiss Knife is a toolkit for QLC+ 5 workspace files (`.qxw`). You open your show once and work on it from one place, in your browser or in a native window. It is tested with QLC+ 5.x (5.2.2 and 5.3.0). This wiki describes every tool, step by step.
 
 > ⚠️ Swiss Knife is young. [Report anything odd on the issues page](https://github.com/giopas/qlc-plus-swiss-knife-tool-script/issues); every report helps.
@@ -15,6 +17,7 @@ Swiss Knife is a toolkit for QLC+ 5 workspace files (`.qxw`). You open your show
 - **Install it.** Download the app for macOS, Windows or Linux and double-click it. [[Installing and updating]] covers the first run of an unsigned app and the update check.
 - **Learn the idea.** [[Show in Progress]] explains how one open show serves every tool, with a History you can undo and a single *Save as new file…*.
 - **Follow an example.** [[Tutorial Big Venue to Pub|From a big-venue show to a pub show in 30 minutes]] walks through the *adapt* route on a real show, with screenshots.
+- **Look up a word.** [[Words used here]] explains each lighting and QLC+ word in one sentence.
 - **Let Claude help.** [[Connect Claude to Swiss Knife]] shows how to connect Claude Desktop or Claude Code, what Claude can reach (only the folders you list and Swiss Knife itself), and what to ask.
 
 ## How the screens work
@@ -62,7 +65,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 | [[Setlist Manager]] | Tonight's songs from a text file, the clipboard or a CSV, matched to functions with fades, in the setlist CueList. Setlist PDFs and a tablet page. |
 | [[Trigger Manager]] | Every keyboard and MIDI binding in one table, with the input device of each universe and a MIDI simulator. Finds clashes and gaps, and shifts MIDI addresses in bulk. |
 | [[Dictionary Manager]] | A description for every function, shown in the other tools. Swiss Knife drafts them from the show, and Claude can write them. |
-| [[Stage Monitor]] | A page for a tablet on stage with the cue playing now and the next one, live from QLC+, for the player who steps through the setlist with a pedal. It can be all black with only the current song lit. |
+| [[Stage Monitor|Tablet on stage]] | Put tonight's setlist on a tablet for the band: the cue playing now and the next one, a card for each song (tuning, tempo, who starts), a Next song banner and a view for each player. Live from QLC+, or one simple page with no network. |
 | [[Cabling]] | Plans the DMX cables with the kit you own: chains, cables, adapters and terminators, a plot, a pick list and a label per cable for the crew. |
 
 ### 5 · Check and fix
@@ -85,6 +88,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 
 ## More pages
 
+- [[Words used here]]: every lighting and QLC+ word in one sentence, from *address* to *universe*.
 - [[Show in Progress]]: one show for every tool, with apply, History, undo and one save with one report.
 - [[Recipe]]: every change since you opened the show, saved next to it. The command line replays it to the same file.
 - [[Show Profiles]]: the changes of one show, done again on another show, in the app or from the command line.
@@ -115,10 +119,10 @@ Launchers are in the `launchers/` folder: `create-macos-app.sh` builds a `.app` 
 
 ## Loading a workspace
 
-On the Start screen, drag a `.qxw` workspace or a `.qsk` session file onto the window, or use **Open Workspace** and **Open Session**. The last five files you opened are listed as recents. **📂 Open…** in the header works from every tool. In a plain browser without a native file dialog, paste the full path into the path field on the Start screen.
+On the Start screen, drag a `.qxw` workspace or a `.qsk` session file onto the window, or use **Open Workspace** and **Open Session**. The last five files you opened are listed as recents. **Open…** in the header works from every tool. In a plain browser without a native file dialog, paste the full path into the path field on the Start screen.
 
 ## File safety
 
-Every tool page has a coloured footer that says what it writes. Tools that change the show in progress change a working copy in memory, and **💾 Save as new file…** writes `<name>_v<N+1>.qxw` with a report. Quick Start and Fixtures create a new `.qxw`. Show Paperwork, the ID Browser and the Dictionary only read the show. No tool overwrites the file you opened.
+Every tool page has a coloured footer that says what it writes. Tools that change the show in progress change a working copy in memory, and **Save as new file…** writes `<name>_v<N+1>.qxw` with a report. Quick Start and Fixtures create a new `.qxw`. Show Paperwork, the ID Browser and the Dictionary only read the show. No tool overwrites the file you opened.
 
 The app listens on `127.0.0.1` only, so other computers on your network cannot reach it.

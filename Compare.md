@@ -1,4 +1,6 @@
-# ⇄ Compare
+# Compare
+
+> **In one minute.** Compare puts the show in progress next to another show and lists what is the same and what differs, by what the shows do and not by their IDs. Example: you rebuilt the pub show with Swiss Knife, and you want to see how it differs from the one you made by hand.
 
 Compare puts the **show in progress** next to another show and lists what is the same and what differs. It looks at what the shows **do**, not at their XML or their IDs. You find it in menu 5 (Check & fix).
 
@@ -7,11 +9,16 @@ Use it to:
 - see what changed since you opened the file (**⤵ Opened file**);
 - compare two versions of a show before a gig.
 
+## Before you start
+
+- Open one show, then choose the other with **Other show…**, or **Opened file** for the file the show came from.
+- Compare only reads. Nothing is changed.
+
 ## How
 
 1. Open the show. It becomes the show in progress.
-2. Go to **Compare** and choose **📂 Other show…** (or *⤵ Opened file*). The comparison runs at once. **⇄ Compare** runs it again after you make more changes.
-3. Read the sections. **📋 Copy report** or **💾 Save report…** gives you the result as a text file.
+2. Go to **Compare** and choose **Other show…** (or *⤵ Opened file*). The comparison runs at once. **⇄ Compare** runs it again after you make more changes.
+3. Read the sections. **Copy report** or **Save report…** gives you the result as a text file.
 
 Neither show is changed.
 
@@ -41,3 +48,13 @@ Each section lists **≠ different**, **+ only in this show** and **− only in 
 - Fixture definitions (`.qxf`) are looked up next to both shows and in QLC+'s library. Without them, looks are compared channel by channel.
 - Fixtures that were renamed but keep the same patch count as *different*. The name is shown on both sides.
 - If you have connected Claude to Swiss Knife, Claude can run the same comparison for you. See [[Connect Claude to Swiss Knife]].
+
+## If it does not work
+
+- **A look is listed as different but seems the same.** A look counts as the same when every fixture gives the same light. Without the fixture definitions, looks are compared channel by channel. Put the `.qxf` files next to both shows.
+- **A renamed fixture shows as different.** A fixture that was renamed but keeps the same patch counts as different. Its name is shown on both sides.
+- **My latest changes are not in the result.** Click **Compare** again. It runs when you choose the other show, and again each time you click it.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: patch, scene, chaser, Virtual Console, setlist, fixture definition.

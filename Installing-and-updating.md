@@ -1,4 +1,6 @@
-# 📦 Installing and updating
+# Installing and updating
+
+> **In one minute.** Swiss Knife is an app you download and open, with no Python and no terminal. When a newer version is out, a badge appears and one click updates and restarts it. Example: on a Mac, you download the `.dmg`, drag the app to Applications, right-click and choose Open once because the app is not signed, and you are in.
 
 *New in 2.8.* Swiss Knife comes as an app you download, with no Python and no terminal. Running from the sources still works and is described in the README.
 
@@ -45,3 +47,7 @@ Your shows are not in the app folder, and your own templates, palettes, profiles
 - *Could not update …*: the message says why (no checksum, mismatch, no download for this computer). Download the release by hand and replace the app.
 - Two Swiss Knives at once: close the older one, because the app uses port 5731.
 - Report the problem on the [forum](https://forum.qlcplus.org/) or as a GitHub issue, and give your system and the version.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: show in progress.

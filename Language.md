@@ -1,4 +1,6 @@
-# 🌐 Language
+# Language
+
+> **In one minute.** The interface speaks English, Italian, French, German, Spanish, Portuguese, Japanese and Chinese. You pick the language at the bottom of the left menu, and the app changes at once. Your shows, the reports and this wiki stay as they are.
 
 *New in 2.7, five more languages in 3.0.2.* The interface speaks English, Italiano, Français, Deutsch, Español, Português, 日本語 (Japanese) and 中文 (Simplified Chinese).
 

@@ -1,20 +1,27 @@
-# ↻ Show Profiles: do it again, on another show
+# Show Profiles: do it again, on another show
+
+> **In one minute.** A Show Profile keeps the changes you made to one show and does them again on another show. Example: you adapted the festival show for the pub: you kept six PARs, fixed the Doctor's findings, made a group, built looks and filled the setlist. Next month it is another venue, and one click does the same changes there.
 
 Say you adapted a show. You kept six PARs, let the Doctor fix it, made a group, built looks, added a page and filled the setlist. Next month it is another venue with another rig, or a friend wants the same for their show. A **profile** keeps those changes and does them again on **any** show.
 
+## Before you start
+
+- A show open to apply the profile to. For a brand new rig, make it with Quick Start first.
+- A profile is made from the History: open it and look for *Do it again*.
+
 ## In the app
 
-Open the **History** (🕘 in the header, or *All ›* under *Changes*) and go to the box titled `↻ Do it again — on this show or another`.
+Open the **History** (in the header, or *All ›* under *Changes*) and go to the box titled `↻ Do it again — on this show or another`.
 
 | Button | What it does |
 |---|---|
-| **📋 Save the recipe…** | saves the [[Recipe]] so far, without saving the show |
+| **Save the recipe…** | saves the [[Recipe]] so far, without saving the show |
 | **★ Save as a profile…** | keeps the changes you made to this show under a name and a description, in `~/.qlc_swiss_knife/profiles/` |
 | **▶ Apply** | applies the profile picked in the list to the show you have open |
 | **From a file…** | loads a `.profile.json` (or a `.recipe.json`) from anywhere |
-| **📂 Open folder** | opens the folder where the profiles are kept |
+| **Open folder** | opens the folder where the profiles are kept |
 
-Applying a profile adds its steps to the **History** like any other tool. You can look at them, **↶ undo** any of them, keep working, and **💾 Save as new file…** when you are happy. Under the buttons, the result lists:
+Applying a profile adds its steps to the **History** like any other tool. You can look at them, **↶ undo** any of them, keep working, and **Save as new file…** when you are happy. Under the buttons, the result lists:
 
 - the steps **left out**, and why (*not in this show: Scene 'Song 22'*);
 - the steps that **failed**, with the tool's own message;
@@ -89,3 +96,13 @@ You can also share profiles through the Library (menu 3, Create). It packs profi
 - An **undo** recorded after a step that was left out may undo another step. The result marks it.
 
 See also: [[Recipe]] · [[Show in Progress]].
+
+## If it does not work
+
+- **A step was left out.** Each step finds what it changes by name, type and place. When it cannot find it in the new show, it says so and moves on. The result lists what it left out.
+- **An undo changed the wrong thing.** An undo recorded after a step that was left out may undo another step. The result marks it, so read it before you save.
+- **Pan and tilt were not translated.** Channels inside a fixture are not translated between different fixture types by a profile. Use the Function Porter for that.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: Show Profile, recipe, History, fixture group.

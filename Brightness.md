@@ -1,8 +1,15 @@
-# 💡 Brightness
+# Brightness
+
+> **In one minute.** Brightness makes one type of light brighter or dimmer in every scene of the show, and leaves the colours alone. You drag a slider for each fixture model. Example: the pub is small and the six PARs dazzle the front row, so you set the PAR slider to 70% and every scene follows.
 
 Adjust the **relative brightness of any fixture type across a whole show file** without rebuilding anything. Drag a slider per fixture model, preview how many values change, and export a new adjusted QXW. The tool touches only the **Master Dimmer channel**. Colour channel values are never modified, so your looks keep their colour balance.
 
 ---
+
+## Before you start
+
+- A show open. Brightness changes only the master dimmer channel of each fixture type.
+- Scale from your master file, and not from an output that is already scaled, so the rounding does not add up.
 
 ## How it works
 
@@ -61,3 +68,13 @@ A live counter shows **how many scenes and channel values will change** before y
 - Scaling works on values and is clamped to the DMX range (0 to 255). Repeated exports from the *same source file* give the same result.
 - Fixtures whose definitions have no dimmer channel (relays, for example) are listed but can't be scaled until you give an offset.
 - Always scale from your master file rather than re-scaling an output that is already scaled, so rounding doesn't compound.
+
+## If it does not work
+
+- **A light cannot be scaled.** Its definition has no dimmer channel, a relay for example. It is listed, but it cannot be scaled until you give it an offset.
+- **The values stop at 255.** Scaling is clamped to the DMX range, 0 to 255, so a light that is already at full cannot go brighter.
+- **I scaled twice and it looks wrong.** Rounding adds up. Go back in the History and scale once from the master file.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: scene, channel, dimmer, fixture definition.

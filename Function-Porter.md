@@ -1,17 +1,25 @@
 # Function Porter
 
+> **In one minute.** Function Porter copies looks, chasers and effects, together with their buttons, from one show into another. The two shows may have different lights. Example: the festival show has the looks the band loves, and the pub has a smaller rig. The Porter maps each festival light to a pub light and carries the looks and buttons across.
+
 Copy looks, chasers and effects from one show file into another, **together with their Virtual Console buttons and frames**. The rigs may differ, for example a 14-fixture festival show going into a 6-fixture pub rig.
 
 The Porter brings the functions **into the [[Show in Progress]]**, as one step you can undo. It also copies **fixtures and fixture groups** from the other show, which is what the old QXW Merger did. The source file is never changed. With another file as the target, the result is a new file `<target>_v<N+1>.qxw`, with a port report next to it.
 
 ---
 
+## Before you start
+
+- Open the show you are bringing things **into**. It is the target, and it is chosen for you.
+- Have the other show ready as a `.qxw` file. It is the source and is never changed.
+- If the lights are different models, the Porter needs both fixture definitions to translate between them.
+
 ## The five steps
 
 The steps are shown at the top of the screen; the footer's button says where it goes (*Next: Map →*). Inside the guided route *Adapt a show to a new venue* they appear on the route's second row, under *Bring functions*, and when you don't need to bring anything, *Not needed? Skip it* moves on to the next step of the route.
 
 ### 1. Load
-Pick the **source** (where the functions are) and the **target**. With a show open, the target is **🎛 The show in progress**, which is chosen for you. **📂 Another file…** ports into a file instead (export only). *⤵ Opened file* uses the file the show was opened from as the source.
+Pick the **source** (where the functions are) and the **target**. With a show open, the target is **The show in progress**, which is chosen for you. **Another file…** ports into a file instead (export only). *⤵ Opened file* uses the file the show was opened from as the source.
 
 Once loaded, each file's rig is drawn from above, like the Fixtures tab with the audience at the bottom, using the positions saved in QLC+'s 3D view. A file with no 3D positions shows a note instead.
 
@@ -30,7 +38,7 @@ Everything the selection needs is **added automatically**: chaser steps, collect
 The footer of steps 2 to 5 says what *Apply will do*: functions and widgets to port, fixtures mapped, errors and warnings.
 
 ### 3. Map fixtures
-Step 3 starts with the mapping. The two stage maps are folded under *🗺 Stage maps*, and you can open them to check the mapping on the stage.
+Step 3 starts with the mapping. The two stage maps are folded under *Stage maps*, and you can open them to check the mapping on the stage.
 
 Each source fixture is sent to one or more target fixtures. The two stage plans at the top are coloured by the mapping. Every target fixture has its own colour, and the source fixtures sent to it share that colour (grey means no target), so you can see at once whether left goes to left.
 
@@ -84,7 +92,7 @@ Some things are **not wired**. Step 4 and the report list them, with what to do:
 3. Step 2: tick its *Ceiling* group under *Fixtures and groups to copy* (functions are optional).
 4. Step 3: check the *plays like* choices (for example Ceiling 1 to 3 → the left ceiling PAR, 4 to 6 → the right one).
 5. Step 4: read the summary.
-6. Press **✓ Apply to the show**, then **💾 Save as new file…**.
+6. Press **✓ Apply to the show**, then **Save as new file…**.
 
 In QLC+, press a few looks. The new lights follow in the same colour.
 
@@ -96,7 +104,7 @@ Step 4 shows errors (they block the export), warnings and a summary. In fan-in m
 - **Place on**: a new page (the default, named *Ported from <source>*) or an existing target page. Widgets keep their size and inner layout and go to the first free spot, top-left first, never overlapping what is there. A continuation page is added when the page is full.
 - **Key / MIDI bindings**: *keep unless already used in the target* (the default), *source wins* (the ported widget takes the binding and the target widget that had it loses it), keep all, or drop all. The report names every binding dropped or moved and the widget that had it.
 - **Key / MIDI input** (the panel under the options): MIDI bindings only respond if the universe they listen on has the controller patched. For each source universe with bindings, the panel shows the device (for example *SINCO*, with its input profile) and lets you choose the **target universe**. The status says what will happen: *same device already patched*, *will be patched* (the source's device, line and input profile are copied to the target universe, under the option *Copy the input patch*), *target has another device* (the bindings are kept and will listen to it) or *won't respond*.
-- **Also copy bindings onto matching existing target widgets**: use this for a Virtual Console you rebuilt. Each source widget's key/MIDI bindings go onto the target widget with the same function (after porting) or the same type and caption (letters and digits only, so *🚨 PANIC RESET* matches *PANIC RESET*). CueList *Next / Previous / Stop* bindings go to the same slot.
+- **Also copy bindings onto matching existing target widgets**: use this for a Virtual Console you rebuilt. Each source widget's key/MIDI bindings go onto the target widget with the same function (after porting) or the same type and caption (letters and digits only, so *PANIC RESET* matches *PANIC RESET*). CueList *Next / Previous / Stop* bindings go to the same slot.
 - **Remove existing items from the target's Virtual Console** (optional, collapsed): tick pages, frames or widgets of the target that you no longer want. They are left out of the new file (the target file itself is never changed) and their space is reused. Their functions stay, and Doctor lists any that are no longer used (D016 warnings).
 
 Rules: every ported widget gets a new ID. A button whose function isn't ported is left out. Label-only buttons stay inside kept frames. Level sliders keep only the channels of ported fixtures and start at 0, because a Level slider left up would hold its channels through every blackout.
@@ -104,9 +112,9 @@ Rules: every ported widget gets a new ID. A button whose function isn't ported i
 ### 5. Apply
 Step 5 shows what will happen: how many functions, fixtures and groups, where the widgets go, and what is removed.
 
-**✓ Apply to the show** adds it all to the show in progress as one step. Nothing is written yet. You can undo it from the History or the Changes list on the left. **💾 Save as new file…** (on the finish screen, and top right in the header) then writes the show, and the port report becomes part of the show's report. The target is read again from the show first, so a change made meanwhile in another tool is kept.
+**✓ Apply to the show** adds it all to the show in progress as one step. Nothing is written yet. You can undo it from the History or the Changes list on the left. **Save as new file…** (on the finish screen, and top right in the header) then writes the show, and the port report becomes part of the show's report. The target is read again from the show first, so a change made meanwhile in another tool is kept.
 
-**Export a copy…** asks where to save `<target>_v<N+1>.qxw` and writes the **port report** (`<name>_port_report.txt`) next to it. The finish screen shows both file names and the folder. You can also use **📋 Copy Report**.
+**Export a copy…** asks where to save `<target>_v<N+1>.qxw` and writes the **port report** (`<name>_port_report.txt`) next to it. The finish screen shows both file names and the folder. You can also use **Copy Report**.
 
 **Doctor** checks the result first. If the port adds an error the target didn't already have, nothing is written and the errors are listed.
 
@@ -128,7 +136,7 @@ For a different 6-fixture rig (2 spots + 4 PARs), use **Fan-in by stage position
 
 ## Example: festival show → a rig of other fixtures
 
-Start in **Quick Start**. Build the new rig (for example 2 × Chauvet Intimidator Spot 110 + 4 × SlimPAR 56), press **💾 Save as new file…**, then **➜ Port from an existing show**. The Porter opens with the new rig as the target. Load *Festival_14fix* as the source and tick *FLOOR* and *CEILING* in step 2. Step 3 maps the 6 ceiling spots to the 2 moving heads and the 8 floor PARs to the 4 SlimPARs, all *translated by capability* (*Dark Red* on the spots becomes the red colour-wheel slot plus a low dimmer, for instance). Export: Doctor 0 errors and 0 warnings, and the Quick Start PANIC RESET also stops the ported looks.
+Start in **Quick Start**. Build the new rig (for example 2 × Chauvet Intimidator Spot 110 + 4 × SlimPAR 56), press **Save as new file…**, then **➜ Port from an existing show**. The Porter opens with the new rig as the target. Load *Festival_14fix* as the source and tick *FLOOR* and *CEILING* in step 2. Step 3 maps the 6 ceiling spots to the 2 moving heads and the 8 floor PARs to the 4 SlimPARs, all *translated by capability* (*Dark Red* on the spots becomes the red colour-wheel slot plus a low dimmer, for instance). Export: Doctor 0 errors and 0 warnings, and the Quick Start PANIC RESET also stops the ported looks.
 
 ## PANIC RESET as a script
 
@@ -143,3 +151,13 @@ If the target has a Quick Start **PANIC RESET** script already, the Porter exten
 - Shows (timeline) are copied but not re-timed.
 
 If you have connected Claude to Swiss Knife, Claude can read a source show and run a port through the same connection. See [[Connect Claude to Swiss Knife]].
+
+## If it does not work
+
+- **Step 4 shows errors and the next button is grey.** A source light with no target is an error. Map it, or tick *Leave out source fixtures with no target*.
+- **A ported look has no pan, zoom or prism.** The translation covers intensity, colour, pan and tilt, shutter and gobo. Prism, zoom, macros and programs go to neutral. Without the two definitions, values are copied channel by channel and you get a warning.
+- **My MIDI buttons do nothing in the new show.** A MIDI binding only works when the controller is patched on the universe it listens on. The panel under the Virtual Console options lets you choose the target universe.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: scene, chaser, fixture, fixture group, mesh, Virtual Console, binding, MIDI, PANIC RESET, highest value wins.

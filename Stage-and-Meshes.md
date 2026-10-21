@@ -1,5 +1,7 @@
 # Stage & Meshes
 
+> **In one minute.** Stage & Meshes shows the 3D stage from above and from the front. You put the band and the set pieces where they stand, aim lights at them, and make groups of lights. Example: the drum riser goes at the back, the singer at the front, and the front lights aim at the singer. A saved stage layout starts the next show with the band already in place.
+
 Place the **3D meshes** of a show (band members, risers, drum kit, truss) on the QLC+ 3D stage by **what you see**: the centre of the model on the stage and the height of its lowest point above the floor. One click puts a model, or all of them, exactly **on the floor**. Every edit goes into the [[Show in Progress]].
 
 The views are on the left. The right side has five tabs:
@@ -12,15 +14,20 @@ The views are on the left. The right side has five tabs:
 | **Stage** | The stage type and size |
 | **Groups** | The show's fixture groups: make one from the selected fixtures, rename, change, delete (see *Fixture groups* below) |
 
+## Before you start
+
+- A show open. Every edit goes straight into the show in progress.
+- You add and patch lights in Quick Start and the Fixture Configurator. Here you move and aim them.
+
 ## Use it
 
-1. Open the show (📂 Open…) and go to **Stage & Meshes** (side menu, 3 · Create).
+1. Open the show (Open…) and go to **Stage & Meshes** (side menu, 3 · Create).
 2. The **plan** (seen from above, back at the top and audience at the bottom) and the **front** view (seen from the audience) show the stage, the fixtures (yellow dots) and the meshes.
 3. The **Meshes** list (tab *Selection*) says for each model whether it stands *on the floor*, *floats* or *sinks*, and by how many mm. **⤓ Put all on the floor** fixes them all.
 4. Click a mesh, in a view or in the list, to edit it:
    - **Centre X** (from the left edge, as seen from the audience), **Centre Z** (from the back edge) and **Bottom** (above the floor, 0 = standing on it), then **Move**, or **⤓ On the floor**.
    - **Rotation** (°) and **Scale** (%, the same on X/Y/Z unless you untick it), then **Apply**. With *keep it on its spot and height* the model stays where it was and on the floor.
-   - Under *Model file, duplicate, remove* you can relink the `.obj` file, ⧉ duplicate (0.5 m to the right), 🗑 remove, and see the raw QLC+ values.
+   - Under *Model file, duplicate, remove* you can relink the `.obj` file, ⧉ duplicate (0.5 m to the right), remove, and see the raw QLC+ values.
 5. **Drag** a mesh in the plan (moves X/Z) or in the front view (moves X and height) in 10 mm steps. With several meshes selected, dragging one moves them all.
 6. **Place** one or several meshes with one click (tab *Place*, see below).
 7. **Add a mesh** (tab *Add*): list your folders of `.obj` models once (for example `~/Documents/QLC+/Meshes`), search, and press **＋ Add**. The mesh goes to the centre of the stage, standing on the floor. You can also paste the full path of an `.obj` file.
@@ -76,7 +83,7 @@ The **Groups** tab makes and edits the show's **fixture groups**. RGB matrices r
   3. Press **＋ Create group**.
   The heads go in one row, **left to right as seen from the audience** (or *as listed*). The new group is highlighted in the list.
 - To **edit** a group, rename it or change its fixtures, then press **✓ Save group**. It keeps its ID, so matrices and VC widgets that use it keep working.
-- **🗑 Delete** is refused while an RGB matrix runs on the group, and the matrices are named.
+- **Delete** is refused while an RGB matrix runs on the group, and the matrices are named.
 - Names must be unique (case does not matter). Spaces, quotes and a trailing `:` `;` `,` `.` are trimmed.
 - Every change goes into the [[Show in Progress]] at once (History: *Stage & Meshes, fixture groups*; ↶ Undo works), and the stage report lists the groups added, changed or removed.
 
@@ -108,8 +115,8 @@ Swiss Knife reads every vertex of the `.obj` to find the model's size and lowest
 
 ## Aim, hide and thumbnails
 
-- **🎯 Aim** (select one or more fixtures): pick a mesh and aim at its centre, its top or the floor under it, or pick *a point* (Z from the back edge, height above the floor), then press **Aim**. Only the **tilt** (XRot) changes. The pan (YRot) and roll stay as they are. 0° is straight down and positive values tilt toward the front. Undo brings the old tilt back.
-- **🙈 Hide / 👁 Show** (select meshes) sets QLC+'s `Hidden` flag. The mesh stays in the show but isn't drawn in the 3D view. Here it is dashed and marked 🙈 in the list.
+- **Aim** (select one or more fixtures): pick a mesh and aim at its centre, its top or the floor under it, or pick *a point* (Z from the back edge, height above the floor), then press **Aim**. Only the **tilt** (XRot) changes. The pan (YRot) and roll stay as they are. 0° is straight down and positive values tilt toward the front. Undo brings the old tilt back.
+- **Hide / Show** (select meshes) sets QLC+'s `Hidden` flag. The mesh stays in the show but isn't drawn in the 3D view. Here it is dashed and marked in the list.
 - **Thumbnails** in *Add* are small front-view drawings of each model in your mesh folders.
 - You can copy meshes to another show in the [[Function Porter]] (step 2).
 
@@ -117,3 +124,13 @@ Swiss Knife reads every vertex of the `.obj` to find the model's size and lowest
 
 - A model whose file isn't found on this computer is listed (⚠) but can't be placed until you relink it. QLC+'s built-in `generic/cube.obj` is known even when QLC+'s mesh folder isn't found.
 - You add and patch fixtures with the [[Fixture Configurator]] and [[Quick Start]]. Here you move and aim them.
+
+## If it does not work
+
+- **A model is listed with a warning and cannot be placed.** Its file is not found on this computer. Relink it first. QLC+'s built-in `generic/cube.obj` is always known.
+- **A mesh floats above or sinks into the floor.** Use the one-click **on the floor** action, which sets the lowest point of the model on the floor.
+- **A layout does not fit my stage.** Positions are kept relative to the centre line and the back edge, so a layout fits another stage width. **Use** can also take the layout's stage type and size.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: mesh, stage layout, fixture group, truss, moving head.

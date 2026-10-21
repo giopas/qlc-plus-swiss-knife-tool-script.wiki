@@ -1,8 +1,16 @@
-# 🔌 Connect Claude to Swiss Knife
+# Connect Claude to Swiss Knife
+
+> **In one minute.** Connect Claude to Swiss Knife once, and you can ask Claude in plain words to work on your shows: open a show, run the Doctor, shrink a rig, build looks, write the Dictionary. Claude uses the same tools you do, on the folders you list, and it saves new files only. Example: *Open Festival_14fix, run the Doctor and fix what is safe, save it as a new file.*
 
 *New in 2.9.* Once Claude is connected, you can ask it in plain language to work on your shows, and it uses the Swiss Knife tools to do it. It can open a show, run the Doctor, shrink a rig, port functions from another show, build looks and chasers, edit the Virtual Console, turn a setlist into a chaser, compare two shows, and write the Dictionary descriptions for your functions. The result is always saved as a new file.
 
 You do not need to know what MCP is. It is the way Claude Desktop (or Claude Code) starts Swiss Knife in the background and asks it to do things. You set it up once.
+
+## Before you start
+
+- Swiss Knife installed and started once.
+- Claude Desktop or Claude Code.
+- The folders you are happy for Claude to use. Anything outside them is refused.
 
 ## What Claude can and cannot reach
 
@@ -19,7 +27,7 @@ You can narrow or end this at any time: change the folders in Claude Desktop und
 ## Set up (Claude Desktop, one click)
 
 1. Install Swiss Knife and start it once, from the place where you keep it (on a Mac, the Applications folder). It leaves a small note for Claude saying where it is, so Claude still finds it after an update or a move.
-2. In Swiss Knife, open **🔌 Connect to Claude** in the left menu and click **⬇ Connect Claude Desktop**.
+2. In Swiss Knife, open **Connect to Claude** in the left menu and click **⬇ Connect Claude Desktop**.
 3. Claude Desktop opens an install window for QLC+ Swiss Knife. Under *Folders with your shows*, add the folder or folders where you keep your shows, then click **Install**.
 4. Open a new chat and ask: *"Which shows do you see in my Swiss Knife folders?"*
 
@@ -31,7 +39,7 @@ To reinstall after a change, remove the extension under *Settings › Extensions
 
 ## Other ways to connect
 
-These are for Claude Code, for running Swiss Knife from the sources, or if you prefer to edit a file. Add the folders in the **🔌 Connect to Claude** card first (**+ Add a folder…**).
+These are for Claude Code, for running Swiss Knife from the sources, or if you prefer to edit a file. Add the folders in the **Connect to Claude** card first (**+ Add a folder…**).
 
 **Claude Desktop with one command.** From the Swiss Knife folder (Mac or Linux), using the same Python you start the app with:
 
@@ -114,11 +122,11 @@ Claude lists the findings, applies the fixes, reports the counts before and afte
 
 The [[Dictionary Manager]] keeps a plain description for each function ("Warm front wash, verses"). Claude can write them. For each function it sees the name, the type, the Virtual Console button that starts it, the chasers and scripts that use it, and what is inside it: the steps of a chaser and the colours they show, the colours of a scene read from the fixture definitions, what a script starts and stops.
 
-The easiest way is the **🤖 Ask Claude…** button in the Dictionary. It opens a window with the request already written for the show you have open; you choose what Claude writes, copy it and paste it in Claude Desktop. You can also write it yourself:
+The easiest way is the **Ask Claude…** button in the Dictionary. It opens a window with the request already written for the show you have open; you choose what Claude writes, copy it and paste it in Claude Desktop. You can also write it yourself:
 
 > Open club_show. Write the Dictionary descriptions for the functions that have a button, let the draft cover the rest, and show me your lines as a table before you store anything.
 
-Claude stores its own lines, asks Swiss Knife for a first draft of everything else (`draft_missing`) and names the helper steps ("Step 3 of Color Fade. Red on the band pair"). You correct what is wrong, say OK, and Claude saves `club_show_dictionary.txt` next to the show, or `_v2` if that name is taken. Load it in the Dictionary with **📂 Load dictionary…**.
+Claude stores its own lines, asks Swiss Knife for a first draft of everything else (`draft_missing`) and names the helper steps ("Step 3 of Color Fade. Red on the band pair"). You correct what is wrong, say OK, and Claude saves `club_show_dictionary.txt` next to the show, or `_v2` if that name is taken. Load it in the Dictionary with **Load dictionary…**.
 
 Claude writes only what the names and the structure support. Read the table before you accept it. You can also say *"just do it, don't ask first"*, or limit it: *"only the chasers"*, *"only the Chorus FX frame"*.
 
@@ -130,7 +138,7 @@ Claude also has a `guide` tool. It answers with the arguments, the answer and an
 
 ## Tips
 
-- Claude works on files and cannot see the Swiss Knife window. Open the saved file with **📂 Open…** and look at the History and the report as usual.
+- Claude works on files and cannot see the Swiss Knife window. Open the saved file with **Open…** and look at the History and the report as usual.
 - Give fixture numbers or ask first: *"List the fixtures of the show with their IDs."*
 - Undo works: *"Undo the last step"* or *"go back to before the looks were added."*
 - Ask for the report: *"What did you change?"* Claude can read the History.
@@ -168,7 +176,7 @@ Every tool, with its arguments and an example, is on [[Claude Tools]]. In short:
 |---|---|
 | Claude says "Server disconnected" or the extension shows *Failed* | Open *Settings › Developer › QLC+ Swiss Knife › View logs*. Swiss Knife's own lines start with `[qsk-mcp]`. The launcher also keeps `~/.qlc_swiss_knife/mcp-launcher.log`, which says what it started and how it ended. Send both with your report. |
 | The extension installs but the server stops at once | Swiss Knife was not found. Start it once from where it is installed so it can leave its note, then restart Claude. On Windows you need the installer or the `.zip`, which include `QLC Swiss Knife MCP.exe`. |
-| Claude says it cannot find a show, or that a path is outside the shared folders | Add the folder under *Settings › Extensions › QLC+ Swiss Knife* (or in the **🔌 Connect to Claude** card for the other ways). Only listed folders and their subfolders are visible. |
+| Claude says it cannot find a show, or that a path is outside the shared folders | Add the folder under *Settings › Extensions › QLC+ Swiss Knife* (or in the **Connect to Claude** card for the other ways). Only listed folders and their subfolders are visible. |
 | Claude says there are no shows, but the files are in your folder | Claude Desktop may still be running an old copy of Swiss Knife, for example after *Update and restart*. Quit Claude Desktop completely (⌘Q on a Mac) and open it again, then ask once more. If Claude now reports a folder it cannot read, allow access under *System Settings › Privacy & Security › Files and Folders*. |
 | It worked, then stopped after moving the app | Start Swiss Knife once from its new place. With the manual config, copy the card's snippet again. |
 | "No show is open" | Ask Claude to open one first. A conversation works on one show at a time. |
@@ -178,3 +186,7 @@ Every tool, with its arguments and an example, is on [[Claude Tools]]. In short:
 | On Windows a black window flashes | That is `QLC Swiss Knife MCP.exe`, the small console program Claude talks to. It closes by itself. |
 
 `python app.py --mcp --selftest` (or `"QLC Swiss Knife" --mcp --selftest`) checks that the server starts and answers. `--folder DIR` shares a folder for one run only.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: Show Profile, recipe, History, Workspace Doctor, Claude.

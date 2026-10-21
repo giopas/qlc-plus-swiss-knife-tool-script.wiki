@@ -1,6 +1,8 @@
-# 🧾 Recipe: replay a show's changes
+# Recipe: replay a show's changes
 
-When you **💾 Save as new file…**, Swiss Knife writes three files side by side:
+> **In one minute.** A recipe is the list of everything you did to a show, saved next to the file. Swiss Knife can replay it later to get exactly the same file again. Example: you rebuilt the pub show by hand in 12 minutes. A month later you replay the recipe on the same festival file and get the same pub show, byte for byte.
+
+When you **Save as new file…**, Swiss Knife writes three files side by side:
 
 | File | What it is |
 |---|---|
@@ -9,6 +11,11 @@ When you **💾 Save as new file…**, Swiss Knife writes three files side by si
 | `Show_v2.recipe.json` | the same steps written **for the computer**: every change made since you opened the show, in order |
 
 The recipe makes a show **repeatable**. The command line replays it on the file you opened and checks that the result is the same file, byte for byte.
+
+## Before you start
+
+- The recipe is written when you click **Save as new file…**, together with the show and one report.
+- You do not have to do anything. If you never use it, it is just a small file.
 
 ## Replay
 
@@ -47,7 +54,7 @@ Steps that name something the other show doesn't have are left out and listed. A
 
 The recipe records every action that changes the show, as the tool sent it: *✓ Apply* in each tool, each Stage & Meshes and VC Editor edit, the Setlist steps, key/MIDI edits, **↶ Undo** and **↷ Redo**. Anything that only reads, previews or exports (Compare, paperwork, *Export a copy…*) is not recorded.
 
-Opening another show starts a new recipe. Saving again later writes a recipe with everything done since the show was opened. **History › ↻ Do it again › 📋 Save the recipe…** saves it at any time, without saving the show.
+Opening another show starts a new recipe. Saving again later writes a recipe with everything done since the show was opened. **History › ↻ Do it again › Save the recipe…** saves it at any time, without saving the show.
 
 When Claude changes a show through the connection described in [[Connect Claude to Swiss Knife]], saving writes the recipe too, next to the new show and its report.
 
@@ -65,3 +72,12 @@ A recipe recorded with another version of Swiss Knife still replays, with a warn
 - To do the same steps on other shows and share them, make a [[Show Profiles|profile]]. A profile holds no paths of your computer and takes files as parameters.
 
 See also: [[Show in Progress]].
+
+## If it does not work
+
+- **There is no recipe next to my file.** A save through a plain browser download, with no folder known, writes no report and no recipe. Use the native window or the *Save* dialog.
+- **I want the same steps on another show.** Make a Show Profile. A profile holds no paths from your computer and takes files as parameters.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: recipe, Show Profile, History.

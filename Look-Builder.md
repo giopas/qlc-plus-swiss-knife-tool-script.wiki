@@ -1,10 +1,17 @@
 # Look & Chaser Builder
 
+> **In one minute.** The Look & Chaser Builder makes ready-made looks, chasers and movement effects for your groups of lights, and puts a button for each on the Virtual Console. You choose from families (colours, gobos, strobes, movement, matrices). A group that cannot do an effect is greyed out. Example: for a concert you click **Concert**, tick your groups, and get colour looks on every group and a circle for the moving heads, on a console page per group.
+
 Build **looks**, **chasers**, **movement effects** and **RGB matrices** for your fixture groups straight into the [[Show in Progress]], with their buttons on the console. Since 3.3.0 the screen works the way the QLC+ 5.3 Show Wizard thinks: groups that say what they can do, effects sorted into the wizard's families, and buttons on a page per group. Every look still sets every channel of its fixtures.
+
+## Before you start
+
+- A show with fixture groups. Make them in Quick Start or in Stage & Meshes. Each group's abilities are read from its fixture definitions.
+- Decide where the buttons go: a page per group, one page, or none.
 
 ## The screen
 
-Open the show (📂 Open…) and go to **Look Builder** (side menu, 3 · Create). The screen has three columns.
+Open the show (Open…) and go to **Look Builder** (side menu, 3 · Create). The screen has three columns.
 
 **Groups.** A card per fixture group, with its fixtures and what they can do, read from their definitions (`.qxf`): *Colour mixing*, *Colour wheel*, *Gobo*, *Strobe*, *Moves*, *Dimmer*, and *Grid* when the group is laid out as a grid for RGB matrices. Each group has a **role**, one of the wizard's nine (Key, Fill, Back, Side, Effect, Strip, Blinder, Hazer, Floor), suggested from its name and fixtures; change it in the card. Tick the groups you want to work on. A group whose fixtures have no definition is greyed out.
 
@@ -27,7 +34,7 @@ Each effect is a card. It says what it makes ("12 looks, 3 colours × 4 groups")
 
 ## Colour looks
 
-Tick **Colour looks** and the **colours** below the Colour family. The palettes are *Warm* (Warm White, Amber, Orange, Red, Pink), *Cold* (Cold White, Light Blue, Cyan, Blue, Lavender) and *Scenic* (Congo, Magenta, Purple, Green, Teal, Yellow). *all* ticks a whole palette, *+ add* a colour of your own, and *★ Save ticked as palette* keeps the ticked colours as a palette of yours (🗑 deletes one). Set the **level** with the slider.
+Tick **Colour looks** and the **colours** below the Colour family. The palettes are *Warm* (Warm White, Amber, Orange, Red, Pink), *Cold* (Cold White, Light Blue, Cyan, Blue, Lavender) and *Scenic* (Congo, Magenta, Purple, Green, Teal, Yellow). *all* ticks a whole palette, *+ add* a colour of your own, and *★ Save ticked as palette* keeps the ticked colours as a palette of yours (deletes one). Set the **level** with the slider.
 
 A colour is written on a fixture like this:
 
@@ -38,7 +45,7 @@ A colour is written on a fixture like this:
 | dimmer + colour wheel | the nearest wheel slot; dimmer = level |
 | dimmer only | dimmer = level × brightness of the colour |
 
-**Every channel is declared.** The shutter is open, pan and tilt are centred (or aimed at a place, below), and gobo, prism, macros and programs sit at their "no function" value. A look therefore never inherits what the one before left on an LTP channel. This is where Swiss Knife differs from the wizard on purpose: the wizard's colour, gobo and position buttons each set one part and are meant to stack; Swiss Knife's are whole states, so the last one you press is exactly what you see.
+**Every channel is declared.** The shutter is open, pan and tilt are centred (or aimed at a place, below), and gobo, prism, macros and programs sit at their "no function" value. A look therefore never inherits what the one before left on an LTP channel (one where the last value set stays). This is where Swiss Knife differs from the wizard on purpose. The wizard's colour, gobo and position buttons each set one part and are meant to stack. Swiss Knife's are whole states, so the last one you press is exactly what you see.
 
 ## Gobo, level and strobe looks
 
@@ -71,7 +78,7 @@ The swing is worked out from each fixture's pan and tilt range, so a 50° circle
 
 The panel shows the basics:
 
-- **Recipe**: the song presets fill the form; *★ Save as recipe* keeps yours (🗑 deletes one of yours). The built-in ones are *Drive (8 steps, 280 ms, cut)*, *Ping-pong 1/8 at 120 BPM*, *Slow build (1/2 at 90 BPM, fade)*, *Left/right hit (1/4, cut)* and *Random sparkle (1/16)*. Yours are saved in `~/.qlc_swiss_knife/look_presets.json`, and the [[Community Library]] can share them.
+- **Recipe**: the song presets fill the form; *★ Save as recipe* keeps yours (deletes one of yours). The built-in ones are *Drive (8 steps, 280 ms, cut)*, *Ping-pong 1/8 at 120 BPM*, *Slow build (1/2 at 90 BPM, fade)*, *Left/right hit (1/4, cut)* and *Random sparkle (1/16)*. Yours are saved in `~/.qlc_swiss_knife/look_presets.json`, and the [[Community Library]] can share them.
 - **Pattern**, one tile each:
 
 | Pattern | Steps (4 fixtures, left to right) |
@@ -118,3 +125,21 @@ Look buttons wear their look's colour. A page that is full says in the report wh
 ## Asking Claude
 
 When Claude is connected (see [[Connect Claude to Swiss Knife]]), describe what you want in plain language: "colour looks in red, blue and amber on every group, gobo looks on the Sharpys, a circle and a fly out on the movers, buttons on a page per group". `looks_options` tells Claude what each group can do and where the musicians stand; `build_looks` checks first and then builds. See [[Claude Tools]].
+
+## Example: a band with four PARs and two moving heads
+
+1. Open the show and go to **Look Builder**. The groups show what they can do: the PARs mix colours, the moving heads move.
+2. Click **Concert** under *Start from*. Swiss Knife ticks the effects the wizard ticks for a concert and gives each to the groups it suits.
+3. Read **Will add** on the right. It lists the looks, chasers, effects and buttons, and the Doctor's verdict.
+4. Click **Add to the show**. It is one step in the History.
+5. Open QLC+ and look at the console page of each group.
+
+## If it does not work
+
+- **An effect card is greyed out.** None of your groups can do it. The card says why, for example *needs a gobo wheel*.
+- **Apply is blocked.** The result would add a Doctor error. **Will add** shows it before you press anything, so read the Doctor line there.
+- **The looks have no buttons.** You chose *No buttons*, so the Doctor lists the functions as *D016 not used*. Choose a page per group, or add buttons in the VC Visual Editor.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: look, chaser, effect, fixture group, gobo, strobe, moving head, pan and tilt, solo frame, palette, Virtual Console.

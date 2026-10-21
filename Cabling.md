@@ -1,12 +1,20 @@
 # Cabling
 
+> **In one minute.** Cabling plans the DMX cables with the kit you own: which splitter output feeds which lights, in what order, which cable goes where, and what is missing. It ends with a plot, a pick list for the bag, a label for each cable and a load-in order for the crew. Example: you find out on Tuesday that you are short of a terminator, and not at load-in on Saturday.
+
 ![Cabling: the kit, the stage, three alternatives and the checks](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/cabling.gif)
 
 Plans the DMX cables of the show with the kit you own: which splitter output feeds which fixtures, in what order, which cable goes where, which adapters and terminators you need, and what is missing. It ends with a cabling plot, a pick list for the bag, a label for each cable and a load-in order for the crew.
 
 Swiss Knife only reads the show. The plan is kept in `<show>.cabling.json` next to it, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share it. Your kit is kept in Swiss Knife's settings and every new plan starts from a copy of it.
 
-The idea of a planner came from a cheap DMX splitter bought to stop running one long daisy chain around the stage: the interface (an Enttec DMX USB Pro) has a 5-pin output, the splitter and the fixtures are 3-pin, and the splitter has no termination switch. Cabling knows none of those products by name. It knows **sockets**: in, out or thru, 3-pin or 5-pin (or RJ45, USB, radio), male or female. That is enough for it to see that a 5-pin plug needs an adapter and that a splitter without a switch needs a terminator on its thru.
+The idea of a planner came from a cheap DMX splitter, bought to stop running one long daisy chain around the stage. The interface (an Enttec DMX USB Pro) has a 5-pin output. The splitter and the fixtures are 3-pin, and the splitter has no termination switch. Cabling knows none of those products by name. It knows **sockets**: in, out or thru, 3-pin or 5-pin (or RJ45, USB, radio), male or female. That is enough for it to see that a 5-pin plug needs an adapter and that a splitter without a switch needs a terminator on its thru.
+
+## Before you start
+
+- A show open. Cabling only reads it.
+- Your kit: the interface, splitters, adapters, terminators and cables you own. You enter it once and every plan starts from a copy.
+- The lights placed on the 3D stage, so the lengths of cable can be worked out.
 
 ## Use it
 
@@ -23,15 +31,15 @@ Two views, switched at the top: **Tonight's kit** (this show) and **My kit** (ev
 - **From the QLC+ library on GitHub**: when the fixture is not installed; this goes on the internet and asks first.
 - **By hand**: manufacturer, model, connector and how many. *Ask Claude…* gives the request for Claude Desktop when you are not sure.
 
-**⬇ Export my kit…** saves your kit as a file (`cabling_kit.qsklib.json`, a [[Library|Community-Library]] pack): a copy for another computer, or for a friend with the same gear. **📂 Import a kit…** reads such a file, or a plain kit `.json`, and says what it holds and what you do not have yet; then **Add what I do not have** or **Replace my kit**.
+**⬇ Export my kit…** saves your kit as a file (`cabling_kit.qsklib.json`, a [[Library|Community-Library]] pack): a copy for another computer, or for a friend with the same gear. **Import a kit…** reads such a file, or a plain kit `.json`, and says what it holds and what you do not have yet; then **Add what I do not have** or **Replace my kit**.
 
 **Your own device**, under the presets, is for anything no preset fits: an interface, a splitter, an Art-Net / sACN node, a wireless transmitter or receiver. Give its name, its input (USB, network, 3-pin, 5-pin, radio), whether it has a thru, how many outputs and of which connector, the range of a transmitter and how it terminates.
 
-**Wishlist**, under My kit, is what you mean to get. On *Check and export*, each line of *To buy* has **+ wishlist**, and **Put it all on my wishlist** adds them all; you can also type a line yourself (gaffer tape, a second splitter). When you have it, **✓ Got it** puts it in your kit, with its sockets and length when the plan knew them (a cable, an adapter, a terminator, a device it proposed); a line you typed comes off the list, and you add the item with a preset or *Your own device*. The wishlist is kept with your kit, not shared when you export it.
+**Wishlist**, under My kit, is what you mean to get. On *Check and export*, each line of *To buy* has **+ wishlist**, and **Put it all on my wishlist** adds them all; you can also type a line yourself (gaffer tape, a second splitter). When you have it, **✓ Got it** puts it in your kit, with its sockets and length when the plan knew them (a cable, an adapter, a terminator, a device it proposed). A line you typed comes off the list. You then add the item with a preset or *Your own device*. The wishlist is kept with your kit, not shared when you export it.
 
-**Lengths in** metres or feet: a setting of My kit. Lengths are typed and shown in that unit everywhere (the kit, the plan, the checks, the plot, the labels, the pick list), and what to buy is rounded to the lengths cables are sold in (1.5, 3, 5, 10, 15, 20 m… or 3, 5, 10, 15, 25, 35, 50 ft…).
+**Lengths in** metres or feet: a setting of My kit. Lengths are typed and shown in that unit everywhere: the kit, the plan, the checks, the plot, the labels and the pick list. What to buy is rounded to the lengths cables are sold in (1.5, 3, 5, 10, 15, 20 m… or 3, 5, 10, 15, 25, 35, 50 ft…).
 
-*Tonight's kit* is a copy of your kit for this show, made when the plan was first opened. Something added to My kit while the show is open goes into tonight's kit too; anything My kit has that tonight's kit does not (added on another day, say) is shown at the top of Tonight's kit and of the checks, with **Add them to tonight**. Until then the plan does not use it. Add what you bring: pick a preset (an interface, a splitter, a node, a wireless pair, an adapter, a terminator) and correct it, and add your cables by connector, length and count. Set a cable as *Microphone* when it is one: it works for a while, then it does not (C010), so the plan only uses it when nothing else fits.
+*Tonight's kit* is a copy of your kit for this show, made when the plan was first opened. Something added to My kit while the show is open goes into tonight's kit too. Anything My kit has that tonight's kit does not (added on another day, say) is shown at the top of Tonight's kit and of the checks, with **Add them to tonight**. Until then the plan does not use it. Add what you bring: pick a preset (an interface, a splitter, a node, a wireless pair, an adapter, a terminator) and correct it, and add your cables by connector, length and count. Set a cable as *Microphone* when it is one: it works for a while, then it does not (C010), so the plan only uses it when nothing else fits.
 
 Presets include the Enttec DMX USB Pro, Art-Net / sACN nodes for 1, 2 and 4 universes, wired and battery wireless pairs, network cables (RJ45), the Lixada DMX512 splitter 1 → 8 (3-pin in, thru and eight outputs, no termination switch), generic splitters 1 → 4 and 1 → 8, adapters 5-pin ↔ 3-pin, gender changers and terminators. For a splitter or a fixture, say how it terminates. The last device on each DMX line needs a 120 Ω terminator across its data pins, or the signal echoes and fixtures flicker:
 
@@ -44,7 +52,7 @@ For a **splitter**, termination is about its input. The line from the computer e
 
 The Lixada DMX512 1 → 8 preset follows its specification: a 3-pin input, a thru ("1 output directly"), eight independent outputs isolated from the input and from each other, DC 9–12 V, no termination switch.
 
-*💾 Keep as my kit* makes tonight's kit your kit for every show (venue items stay out) and says where it is kept. *⟲ Start from my kit* goes back to it.
+*Keep as my kit* makes tonight's kit your kit for every show (venue items stay out) and says where it is kept. *⟲ Start from my kit* goes back to it.
 
 **Your fixtures** says whose each fixture of the show is. Unless you choose otherwise, it is matched with your kit by manufacturer and model: *Mine (in my kit)*, or *Not in my kit*. Choose *Mine*, *Borrowed* or *Venue* to say otherwise for one fixture.
 
@@ -76,7 +84,7 @@ On the right, where the computer is:
 
 ### 3 · Plan
 
-*✨ Propose* gives two or three alternatives and keeps the best one. Each card says how much cable, the longest hop, how many crossings and adapters, and what is missing.
+*Propose* gives two or three alternatives and keeps the best one. Each card says how much cable, the longest hop, how many crossings and adapters, and what is missing.
 
 | Computer | Alternatives |
 |---|---|
@@ -137,3 +145,13 @@ For a fixture, Claude reads its name, a link to its manual or a photo of its bac
 ## Not in Cabling
 
 Power (circuits and powerCON chains) is left out for now; the kit model can carry it later. Cables are not drawn in QLC+'s own 3D view.
+
+## If it does not work
+
+- **C001: a plug does not fit its socket.** Your interface has a 5-pin output and the lights have 3-pin sockets. Add a 5-pin to 3-pin adapter to the kit, or buy one.
+- **C002: more chain ends than terminators.** Every chain needs a terminator on its last light. Add terminators to the kit or shorten the number of chains.
+- **C013: a light has no place on the 3D stage.** Its route is only estimated. Place it in Stage & Meshes and plan again.
+
+## Words used here
+
+New to a word? [[Words used here]] explains each one in a sentence. On this page: DMX, DMX universe, DMX splitter, terminator, truss, plot.
