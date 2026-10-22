@@ -13,7 +13,7 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
 
 1. Open the show, then **Song Builder** in the side menu (group 4, Run the show).
 2. Give the Show a name (it is the name of the Show the tool makes, usually the song's). Choose **Lengths in**: *Seconds*, *Bars* or *Beats*. It is one choice for the whole song (you do not mix them). For bars and beats fill in the **BPM** (and the beats per bar, 4 by default).
-3. **Music** (optional): pick a sound function already in the show, or type the path of a file. The length of a `.wav` and most `.mp3` files is read from the file; otherwise type it (for example `3:45`). The music is one track and is never cut.
+3. **Music** (optional): leave it on *no music* for a song with no track, pick a sound function already in the show, or choose *music file by path* and type the path. The length of a `.wav` and most `.mp3` files is read from the file; otherwise type it (for example `3:45`). The music is one track and is never cut.
 4. One row for each part of the song:
    - **Part**: its name. Rows with the same name share a track, as in a hand-made Show.
    - **Look**: click the box and pick a scene or chaser from the same list as in the Setlist (search, type filter, button and description).
@@ -24,7 +24,7 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
    - **Repeat**: how many times the part runs, back to back. (Not with *to the end* or *until*.)
    - **⧉**: copies the row just below it, handy for a second verse or the refrain. Change what differs.
    - **Starts**: when the part starts, as a time, or as a bar or beat number (counted from 1) in a song that counts in bars or beats.
-   - **Fade in / Fade out**: for a scene. The tool makes a copy of the scene with that fade.
+   - **Fade in / Fade out**: for a scene. The tool makes a copy of the scene with that fade. An **empty** box keeps the scene's own fade (a scene can carry one, for example 1 second); type **0** when you want no fade at all.
    - **Beats/step**: for a chaser. The tool makes a copy of the chaser whose steps last that many beats at the song's BPM, and which loops for the length of the part.
 5. The **coloured bar** under the table is there from the start and follows every key you type: one segment per part, in the colour of its track, and the music below on the same scale. A **hatched area labelled *Free*** is what the music still has left (the time, or bars or beats, that no part covers). A hatched grey segment is a part that is not finished yet (no look, or a length that is not a length); the line under the bar says why. Lights that run past the music are hatched on the music bar. **Preview** also shows when each part starts, the total length and warnings (the music is shorter or longer than the parts, a fade longer than its part, a music file not found).
 6. **Build the Show** adds the Show to the show in progress. It is a step in the History, so Undo works.
