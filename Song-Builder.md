@@ -2,6 +2,8 @@
 
 Build a song's **Show** from a table, as a list of parts, and not by dragging boxes on a timeline. The result is one Show with the whole song, music included. In the Setlist that Show is one cue for the song, so the cue-per-section problem does not arise.
 
+![The Song Builder with the demo song: parts, lengths in bars, and the coloured bar](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/25-song-builder.png)
+
 ## When to use it
 
 - A song with a click or a backing track, where the lights must follow the song's parts (intro, verse, chorus…).
@@ -30,6 +32,10 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
 6. **Build the Show** adds the Show to the show in progress. It is a step in the History, so Undo works.
 7. Build again after a change: the tool **replaces** the Show it made and the copies it made for it. Pick the song in *Built before* to open its table again.
 8. In the Setlist, assign the built Show to the song. Leave the cue on **Wait for the pedal**.
+
+## Try it on the demo
+
+`tests/corpus/SongBuilder_demo.qxw` (with `SongBuilder_demo.wav` next to it) is a QLC+ 5.3 show with two songs already built: *Demo Song* with a short music file and *Demo Instrumental* with none. Open it in Swiss Knife, go to Song Builder and pick a song in *Shows built here*. More test shows are on [[Test Shows]].
 
 ## What it does not do
 
