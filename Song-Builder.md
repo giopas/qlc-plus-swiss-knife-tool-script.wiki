@@ -19,6 +19,7 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
    - **Look**: click the box and pick a scene or chaser from the same list as in the Setlist (search, type filter, button and description).
    - **Length**: a number in the unit you chose (`8` bars, `16` beats, or `8s` / `0:08` in seconds). Two more ways to say it:
      - **to the end**: runs up to the end of the music. Only the last part can use it, and it needs the music's length.
+     - **⇥** (button beside the box): writes the number that makes this part end exactly where the music ends, in your unit.
      - **until 1:20** (or `until bar 17`, `until beat 33`): stops at that point *counted from the start of the song*, not from the start of the part. The point must be after where the part starts.
    - **Repeat**: how many times the part runs, back to back. (Not with *to the end* or *until*.)
    - **⧉**: copies the row just below it, handy for a second verse or the refrain. Change what differs.
