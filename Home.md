@@ -62,6 +62,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 
 | Tool | What it does |
 |---|---|
+| [[Song Builder]] | Builds a song's Show from a table of parts (a look, a length and a repeat each) with one music track that is never cut. |
 | [[Setlist Manager]] | Tonight's songs from a text file, the clipboard or a CSV, matched to functions with fades, in the setlist CueList. Setlist PDFs and a tablet page. |
 | [[Trigger Manager]] | Every keyboard and MIDI binding in one table, with the input device of each universe and a MIDI simulator. Finds clashes and gaps, and shifts MIDI addresses in bulk. |
 | [[Dictionary Manager]] | A description for every function, shown in the other tools. Swiss Knife drafts them from the show, and Claude can write them. |

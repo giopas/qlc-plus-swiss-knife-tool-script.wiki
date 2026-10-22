@@ -1,0 +1,44 @@
+# Song Builder
+
+Build a song's **Show** from a table, as a list of parts, and not by dragging boxes on a timeline. The result is one Show with the whole song, music included. In the Setlist that Show is one cue for the song, so the cue-per-section problem does not arise.
+
+## When to use it
+
+- A song with a click or a backing track, where the lights must follow the song's parts (intro, verse, chorus…).
+- You already have the looks (scenes and chasers) and want to string them together with lengths, repeats and fades.
+
+For fine hand work (moving a single item by a fraction of a second) QLC+'s own Show Manager stays the better tool.
+
+## How to use it
+
+1. Open the show, then **Song Builder** in the side menu (group 4, Run the show).
+2. Give the Show a name (it is the name of the Show the tool makes, usually the song's). Choose **Lengths in**: *Seconds*, *Bars* or *Beats*. It is one choice for the whole song (you do not mix them). For bars and beats fill in the **BPM** (and the beats per bar, 4 by default).
+3. **Music** (optional): pick a sound function already in the show, or type the path of a file. The length of a `.wav` and most `.mp3` files is read from the file; otherwise type it (for example `3:45`). The music is one track and is never cut.
+4. One row for each part of the song:
+   - **Part**: its name. Rows with the same name share a track, as in a hand-made Show.
+   - **Look**: click the box and pick a scene or chaser from the same list as in the Setlist (search, type filter, button and description).
+   - **Length**: a number in the unit you chose (`8` bars, `16` beats, or `8s` / `0:08` in seconds). Two more ways to say it:
+     - **to the end**: runs up to the end of the music. Only the last part can use it, and it needs the music's length.
+     - **until 1:20** (or `until bar 17`, `until beat 33`): stops at that point *counted from the start of the song*, not from the start of the part. The point must be after where the part starts.
+   - **Repeat**: how many times the part runs, back to back. (Not with *to the end* or *until*.)
+   - **⧉**: copies the row just below it, handy for a second verse or the refrain. Change what differs.
+   - **Starts**: when the part starts, as a time, or as a bar or beat number (counted from 1) in a song that counts in bars or beats.
+   - **Fade in / Fade out**: for a scene. The tool makes a copy of the scene with that fade.
+   - **Beats/step**: for a chaser. The tool makes a copy of the chaser whose steps last that many beats at the song's BPM, and which loops for the length of the part.
+5. The **coloured bar** under the table is there from the start and follows every key you type: one segment per part, in the colour of its track, and the music below on the same scale. A **hatched area labelled *Free*** is what the music still has left (the time, or bars or beats, that no part covers). A hatched grey segment is a part that is not finished yet (no look, or a length that is not a length); the line under the bar says why. Lights that run past the music are hatched on the music bar. **Preview** also shows when each part starts, the total length and warnings (the music is shorter or longer than the parts, a fade longer than its part, a music file not found).
+6. **Build the Show** adds the Show to the show in progress. It is a step in the History, so Undo works.
+7. Build again after a change: the tool **replaces** the Show it made and the copies it made for it. Pick the song in *Built before* to open its table again.
+8. In the Setlist, assign the built Show to the song. Leave the cue on **Wait for the pedal**.
+
+## What it does not do
+
+- It does not cut a music file. QLC+ always plays a sound from its start.
+- It has no timeline to drag. Parts follow each other in the order of the table.
+- A scene's own copy is used only when a fade is set; without fades the Show points to your original scene.
+
+## If it does not work
+
+- **"a part has no look".** Pick the scene or chaser from the list that opens when you type in the Look box.
+- **"needs a tempo".** A song that counts in bars or beats needs the BPM at the top.
+- **"to the end" says it needs the length of the music.** Pick a music file (or type its length) first.
+- **The music file is "not found".** The path is for this computer. If the show moves to another computer, put the file there and rebuild.

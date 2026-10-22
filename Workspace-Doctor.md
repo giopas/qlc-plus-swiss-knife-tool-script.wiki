@@ -60,6 +60,8 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D021 | warning | The fixture's mode is not in its definition. QLC+ opens it as a generic dimmer with the channel count stored in the show, so sliders, channel names and colours are wrong. Needs the fixture definitions. |
 | D022 | warning | The show stores a channel count that differs from the definition's mode. QLC+ uses the definition's, so addresses and scenes may not match. |
 | D023 | warning | A scene sets a channel the fixture does not have. QLC+ ignores those values. |
+| D024 | warning | A sound or video file a show plays is not on this computer (or the function has no file). The show plays in silence. Relative paths are looked up next to the show. |
+| D025 | warning | A cue lasts less time than the Show it plays, so QLC+ moves on and cuts the Show off. Set the cue to wait for the pedal. |
 | I001 | info | Button with no function (label use); StopAll/Blackout buttons are excluded |
 | I002 | info | VC pages in order |
 | I003 | info | No fixture definition loaded, so channel checks are skipped (QLC+'s built-in *Generic* dimmer needs none) |
