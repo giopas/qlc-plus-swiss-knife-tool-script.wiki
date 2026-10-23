@@ -13,6 +13,8 @@ It only adds. Nothing is removed, your looks keep every channel, and the whole u
 
 ## Use it
 
+The [[VC Visual Editor]] sends you here by itself when you add a knob, XY pad, speed dial or clock to a show saved before QLC+ 5.3: it shows a note with **Review the upgrade**. That only opens this screen; nothing is written until you tick steps and press Apply.
+
 1. Open the show (Open…) and go to **Upgrade to QLC+ 5.3** (side menu, 5 · Check & fix). The guided route *Upgrade a show to QLC+ 5.3* on the Start screen takes you there after the Doctor.
 2. Pick the QLC+ the show will run on, **For: QLC+ 5.3** or **QLC+ 5.2.2**. With 5.2.2 the steps only 5.3 understands are greyed out.
 3. Each card is one step, with what it would add. A card with *nothing to do* is greyed out.

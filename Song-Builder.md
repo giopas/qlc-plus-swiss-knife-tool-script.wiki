@@ -35,14 +35,16 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
 
 ## Make a click track
 
-**Make a click track** (next to the music box) writes a plain sound file with a click on every beat and a higher, louder click on the first beat of each bar. It uses the song's **BPM** and **beats per bar**, and it is as long as the parts add up to. Fill in the BPM and give the parts their lengths first.
+**Make a click track** (next to the music box) writes a plain sound file with a click on every beat and a different, louder click on the first beat of each bar. Pick the **sound** in the box beside it: **Beep** (a clean tone, the default), **Wood block** or **Soft tick** (a short, quiet noise). In all three the first beat of the bar is higher or fuller, and louder, so you hear where the bar starts. It uses the song's **BPM** and **beats per bar**, and it is as long as the parts add up to. Fill in the BPM and give the parts their lengths first.
 
 - The file is saved **next to the saved show**, as `<song name> click <BPM> BPM.wav`. If that name is taken, the next free one is used (`… 2.wav`). An existing file is never replaced.
 - It becomes the music of the song at once, so the bar below the table shows the music and the parts ending together.
 - It is a `.wav` file with one channel, so any player and QLC+ can use it. A click track is at most 20 minutes long.
 - Nothing in the show changes until you build the Show. Because the path is on this computer, put the file next to the show when you move it, as with any music file.
 
-Claude can do the same: `song_builder` with `click` set to true makes the file and answers with its path, which you then pass as the music.
+A click track is mostly useful to try the lights against a known tempo, or as a guide track for a band that wants one on a separate output; many bands take the click from the drummer's own gear instead, and then you do not need it.
+
+Claude can do the same: `song_builder` with `click` set to true (and `sound` set to `beep`, `wood` or `tick`) makes the file and answers with its path, which you then pass as the music.
 
 ## Try it on the demo
 

@@ -5,6 +5,7 @@ The repository carries real, cleaned-up show files in `tests/corpus/` to play wi
 | File | QLC+ version | Good for trying |
 |---|---|---|
 | `SongBuilder_demo.qxw` (+ `.wav`) | 5.3.0 | [[Song Builder]]: two songs already built, one with music and one without; Shows in the [[Setlist Manager]]. |
+| `VC_widgets_qlc530.qxw` | 5.3.0 | [[VC Visual Editor]]: a knob, an XY pad, a speed dial and a clock as QLC+ 5.3.0 saves them; the reference the editor's new widgets are checked against. |
 | `Wizard530_small.qxw`, `Wizard530_video.qxw` | 5.3.0 | Made with the Show Wizard of QLC+ 5.3.0: palettes, layers, page-switch lights, Wizard Repair, Rig Reducer, Function Porter. |
 | `QuickStart_club_qlc530.qxw` | 5.3.0 | What Quick Start writes for a club rig. |
 | `Pub_6fix.qxw` | 5.2.2 | A clean 6-light pub show with a setlist cue list: [[Workspace Doctor]], [[Setlist Manager]]. |

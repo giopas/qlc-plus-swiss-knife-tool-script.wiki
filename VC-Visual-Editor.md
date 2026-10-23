@@ -53,13 +53,15 @@ For the selected widgets you can edit **X / Y / W / H**, font size, **bold**, ba
 
 Everything here lives in the **＋ Add & wire** and **▤ Pages** tabs.
 
-**Build.** Pick a widget type (Button, Frame, SoloFrame, Slider, Label, CueList), type a caption and press **＋ Add**. The widget goes into the selected frame, or onto the page, at the first free spot. If the frame is full it lands on the frame's top-left corner, and you move it from there.
+**Build.** Pick a widget type (Button, Frame, SoloFrame, Slider, Label, CueList, Knob, XYPad, SpeedDial, Clock), type a caption and press **＋ Add**. The widget goes into the selected frame, or onto the page, at the first free spot. If the frame is full it lands on the frame's top-left corner, and you move it from there.
 
 **Functions.** The list holds every function of the show. You can search it and filter by type. With a naming profile such as *two-letter prefix* you can also filter by **group letter** and **effect letter** (`AS · Red` is group A, effect S). There are two ways to wire:
 - Select a button, CueList or slider and pick its function under **Function** in the properties (✕ unwires), or double-click a function in the list.
 - Drag a function onto the canvas. Dropped on a button, CueList or slider, it wires that widget. Dropped on a frame or an empty part of the page, it creates a new button for the function there (hold ⌥ Alt to get a CueList for a chaser).
 
 A CueList only runs chasers. A slider wired to a function becomes a *playback* slider; unwired, it is a submaster.
+
+**Knob, XY pad, speed dial and clock.** These four are written exactly as QLC+ 5.3.0 saves them (the reference is a file made in QLC+ 5.3.0 with one of each). A knob is a slider shown as a dial; the XY pad starts in the middle and aims at the stage centre; the speed dial and the clock have no settings to fill in here. Set what they control in QLC+ itself, as for any widget the editor does not wire. **In a show saved before QLC+ 5.3**, adding one of them shows a note: the widgets were checked against QLC+ 5.3 only, with **Review the upgrade** (opens *Upgrade to QLC+ 5.3*, which shows its steps and writes nothing until you click) and **Not now**. Nothing is converted behind your back.
 
 **▶ Setlist cue list.** This highlighted box sits at the top of *＋ Add & wire*. It tells you how many CueLists the show has (*This show has no CueList yet* on a Quick Start show). Pick what the CueList **plays**: **＋ a new, empty setlist chaser** (the default) or an existing chaser. Then press the button. With a CueList selected it reads **Wire “…”** and re-wires that one. Otherwise **＋ Add a CueList on this page** adds one where it doesn't cover other widgets (720 × 420, smaller if the page is full). The [[Setlist Manager]] then shows its slot, so you can fill it with tonight's songs. A selected CueList also has **▶ Use for a new setlist** under *Function* in ✥ Selection. Until the songs are in, the [[Workspace Doctor]] warns that the chaser is empty (D004, D014).
 
