@@ -19,6 +19,7 @@ The editor draws your **Virtual Console as a canvas**, with every widget at its 
 - **Shift+click** or **⌘+click** adds a widget to the selection or removes it.
 - **Drag** from anywhere to box-select (hold Shift/⌘ to add to the selection). A short click on a frame still selects the frame.
 - **Drag a selected widget** to move the selection. Positions snap to the grid set under *Snap to grid*; untick *while moving* for 1 px moves.
+- **The grid step** is the **Grid** box in the toolbar (the same number as *Snap to grid* at the bottom of the Selection tab). The two boxes next to *Mask ±* are something else: the alignment limits of the Mask view. The grid is drawn while you drag.
 - **Drag a handle** to resize. A single selected widget or frame shows eight small squares, one on each corner and each side. Dragging one moves the edges it stands on: a corner changes the width and the height, a side changes one of them. The edges **always land on the grid**, whatever the *while moving* box says. The grid step is the number under *Snap to grid* (1 to 50 px): a bigger step is coarser, a smaller one finer. A widget cannot get smaller than 10 px (or one grid step, if that is bigger) and is not dragged out of its frame. One drag is one step for ↶ Undo. If you make a frame smaller than the widgets inside it, the status bar says how many now reach outside.
 - **Delete** / **Backspace** deletes the selection, **⌘D** duplicates it.
 - **⌘A** selects every widget on the page, **Esc** clears the selection.
