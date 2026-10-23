@@ -18,7 +18,8 @@ The editor draws your **Virtual Console as a canvas**, with every widget at its 
 - **Click** selects one widget.
 - **Shift+click** or **⌘+click** adds a widget to the selection or removes it.
 - **Drag** from anywhere to box-select (hold Shift/⌘ to add to the selection). A short click on a frame still selects the frame.
-- **Drag a selected widget** to move the selection. Positions snap to the grid set under *Snap to grid*; untick *while dragging* for 1 px moves.
+- **Drag a selected widget** to move the selection. Positions snap to the grid set under *Snap to grid*; untick *while moving* for 1 px moves.
+- **Drag a handle** to resize. A single selected widget or frame shows eight small squares, one on each corner and each side. Dragging one moves the edges it stands on: a corner changes the width and the height, a side changes one of them. The edges **always land on the grid**, whatever the *while moving* box says. The grid step is the number under *Snap to grid* (1 to 50 px): a bigger step is coarser, a smaller one finer. A widget cannot get smaller than 10 px (or one grid step, if that is bigger) and is not dragged out of its frame. One drag is one step for ↶ Undo. If you make a frame smaller than the widgets inside it, the status bar says how many now reach outside.
 - **Delete** / **Backspace** deletes the selection, **⌘D** duplicates it.
 - **⌘A** selects every widget on the page, **Esc** clears the selection.
 - **Pinch** or **⌘/Ctrl + scroll** zooms around the mouse pointer. Plain scroll moves around the page.
@@ -38,7 +39,7 @@ For the selected widgets you can edit **X / Y / W / H**, font size, **bold**, ba
 | fit to text | Resizes each widget to fit its caption |
 | ▦ Arrange in grid | Sets columns, X/Y gaps and order (position, A to Z, natural `#`, colour hue, widget ID) |
 | ↕ Sort | Swaps places among siblings and keeps the slots (A to Z, natural, colour, ID) |
-| ⊞ Snap selection | Snaps to a pixel grid. With *while dragging* ticked, moves snap too |
+| ⊞ Snap selection | Snaps to a pixel grid. With *while moving* ticked, moves snap too. Resizing by the handles always snaps |
 
 ## The right panel: three tabs
 
@@ -72,7 +73,23 @@ The label panel is under *③ Ready-made blocks* in ＋ Add & wire. Screen size 
 |---|---|
 | Label panel | A frame of labels in columns. It holds the naming profile's legend (`A — all fixtures`, `·S — static colour` …) or your own lines |
 | Screen size | Fits the page, or all pages, to a screen. See *Fitting the console to a screen* below |
-| Templates | **Save page** stores the page's layout, colours and the *names* of its functions (no key/MIDI) in `~/.qlc_swiss_knife/vc_templates/`. **＋ Page** adds a template to the open show as a new page. Each button finds its function by name and type, and the ones this show doesn't have are listed and left unwired |
+| Templates | **Save page** stores the page's layout, colours and the *names* of its functions in `~/.qlc_swiss_knife/vc_templates/`. Keys and MIDI are left out unless you tick *keep keys and MIDI inputs* (see below). **＋ Page** adds a template to the open show as a new page. Each button finds its function by name and type, and the ones this show doesn't have are listed and left unwired |
+
+### Templates with keys and MIDI inputs
+
+A page of song buttons is much more useful when the buttons keep the keys and MIDI notes you press for them. Tick **keep keys and MIDI inputs** before **Save this page**, and every widget keeps its key and its MIDI input (universe and channel).
+
+When you add such a template, a panel opens first and lists every key and MIDI input of the page:
+
+| Mark | Meaning |
+|---|---|
+| ✓ *from the template* | The page gets it as saved. |
+| ✎ *set again: already used by …* | Another widget of this show already uses that key or input, so the new page does **not** get it. Set it again, for example in the [[Trigger Manager]]. |
+| ✎ *set again: used twice in the template* | Two widgets of the template share it. The first keeps it. |
+
+The check is the one the Trigger Manager does: a key, or a universe and channel, may belong to one widget only. Adding a template can therefore never create a clash. Press **Add the page with N bindings**, or **Add it without keys and MIDI** to leave them all out.
+
+One thing a template cannot carry is the **controller**. A MIDI input is only a universe and a channel; which device feeds that universe belongs to the show's input settings. If this show has no input device on that universe, the panel says so: the inputs are there but listen to nothing until a controller is patched. Templates saved without the box ticked work as before, with no keys and no MIDI.
 
 ### Fitting the console to a screen
 
@@ -136,7 +153,7 @@ Toggle **Mask** and every widget is colour-coded by how far it strays from its r
 ## Sharing and asking Claude
 
 - Your VC templates can be shared with other users through the [[Community Library]], together with VC styles (button size, gaps and fonts of a console) and your palettes and presets. You see every item before anything is installed. Installed templates appear in this editor.
-- When Claude is connected (see [[Connect Claude to Swiss Knife]]), it can edit the Virtual Console with the same operations you have here: copy, move, new page, copy page, fix duplicate IDs, create, delete, duplicate, wire, rename page, move page, delete page, label panel, auto arrange, screen, apply template and setlist CueList. For `screen` it takes the screen or a width and height, the orientation, the way to apply it (fit, stretch, page) and `preview`, which answers what it would do without changing the show. It can also list the pages and their widgets. Each edit is a History step you can undo, and the result is saved as a new file.
+- When Claude is connected (see [[Connect Claude to Swiss Knife]]), it can edit the Virtual Console with the same operations you have here: copy, move, new page, copy page, fix duplicate IDs, create, delete, duplicate, wire, rename page, move page, delete page, label panel, auto arrange, screen, apply template and setlist CueList. For `apply_template` it takes `bindings` (`keep` or `drop`) and `preview`, and the answer lists which keys and MIDI inputs were taken and which must be set again. For `screen` it takes the screen or a width and height, the orientation, the way to apply it (fit, stretch, page) and `preview`, which answers what it would do without changing the show. It can also list the pages and their widgets. Each edit is a History step you can undo, and the result is saved as a new file.
 
 ---
 

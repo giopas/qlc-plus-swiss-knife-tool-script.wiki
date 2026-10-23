@@ -311,7 +311,7 @@ One Virtual Console edit (one History step each). Read `guide` with `edit_vc:<op
 | `label_panel` | parent_id, lines (texts), columns, title, label_w, label_h: a frame of labels, e.g. a legend. |
 | `auto_arrange` | frame_id, profile (naming profile), columns: lay the buttons out in rows by name prefix. |
 | `screen` | Fit pages to a screen. profile_id (the list is at the end) or width + height of your own (touch: true to warn about small buttons); orientation (landscape, portrait); mode: fit (one factor, shapes and text keep their proportions; the usual choice), stretch (width and height separately), page (page size only); page_ids (default: all pages). Answers the size, the factor, widgets outside the page and, on a touch screen, the buttons and sliders too small to tap. Add preview: true to see that without changing the show. Screens: macbook (1650x884), hd (1366x768), fullhd (1920x1080), qhd (2560x1440), uhd (3840x2160), touch7_800 (800x480, touch), touch7_1024 (1024x600, touch), pi_touch2 (1280x720, touch), tablet (1280x800, touch), ipad (1024x768, touch), ipad_mini (1133x744, touch), ipad_10_2 (1080x810, touch), ipad_10_9 (1180x820, touch), ipad_12_9 (1366x1024, touch). Without mode, scale true stretches and false sets the page size only (older recipes). |
-| `apply_template` | name, caption: add a saved VC template as a page. |
+| `apply_template` | name, caption, bindings: add a saved VC template as a page. A template saved with its keys and MIDI inputs brings them (bindings keep, the default for it) except those the show already uses (Trigger Manager's check): it never makes a clash. Those come back in `bindings` with status clash/repeat/dropped = set them again; `kept` are taken from the template; `universes` says whether the MIDI universe has an input device in this show. bindings drop leaves all out. Add preview: true to see this without changing the show. |
 | `setlist_cuelist` | chaser_id, cuelist_id, page_id: show a setlist chaser in a CueList widget. |
 | `fix_ids` | (no arguments): give duplicate widget ids new ones. |
 
@@ -353,8 +353,9 @@ Build a song's Show from a table of parts (intro, verse, chorus…) with one mus
 | `parts` | [{name, function_id, length, repeat, fade_in, fade_out, beats}] in order. function_id is a scene or chaser. Same name = same track. `beats` = beats per step of a chaser. |
 | `show_id` | Rebuild this Show instead of making a new one. |
 | `apply` | false: only show the starts, the free time and warnings. |
+| `click` | true: make a click track instead (needs `bpm` and `parts` with lengths): a new .wav next to the show, as long as the parts. Then call again with music {path} set to the file it returns. |
 
-Answers: Preview: parts with start_ms, end_ms and any issue, length_ms, music_ms, free_ms, warnings. Build: the Show's id and name, and what was written.
+Answers: Preview: parts with start_ms, end_ms and any issue, length_ms, music_ms, free_ms, warnings. Build: the Show's id and name, and what was written. Click: the new file's path, name and length.
 
 length is a number in the unit, `to the end` (last part only; needs the music's length) or `until 1:20` / `until bar 17` (a point counted from the start of the song). Show the preview first. The music is never cut and QLC+ always plays it from its start. A fade makes a copy of the scene.
 

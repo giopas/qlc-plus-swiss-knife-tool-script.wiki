@@ -195,14 +195,10 @@ A cue can run a QLC+ **Show** (a timeline from the Show Manager, with lights and
 
 - The cue should **wait for the pedal** (the default). The Show then plays to its end and the next press moves on. A cue with a time shorter than the Show cuts it off; the song shows an orange pill ("Show 90 s · cut off after 30 s") and the Doctor says D025.
 - The pill shows the Show's length. A Show with nothing on its timeline says "empty Show".
+- The **Picture** button next to the tag draws the Show as coloured bars (a row for each track, a bar for each item, sound files marked when they are not found). It is only a picture; see [[Song Builder]].
+- To cut a song into several cues, make one cue for each section by hand in the cue list. A Show is one cue.
 - **Edit the original Show, not the copy.** Apply makes a copy of each Show for its cue and rebuilds the copies every time. Something you add to a copy inside QLC+ is lost on the next Apply, and Apply tells you when that happens.
 - A sound file is stored as a path. If you move the show to another computer, the Doctor (D024) warns when the file is not there, and *Take the show elsewhere* lists the files to copy by hand.
-
-### Split a Show into sections
-
-Select a Show in the function list (or a song that has one) and click **Split Show…**. Name each section and give its start: a time (`1:32`, `92.5s`) or a bar or beat (`bar 17`, `beat 65`) at a BPM. The first section starts at 0:00. You get one new Show per section, named *Song - Section*, and the original stays. Assign each new Show to its own song row, so every section is a cue.
-
-An item is never cut: QLC+ plays an item from its start, so a cut would restart a sound in the wrong place. An item that runs past a cut stays whole in the section where it starts, and the preview and History say so.
 
 ## If it does not work
 

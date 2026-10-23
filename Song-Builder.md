@@ -15,7 +15,7 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
 
 1. Open the show, then **Song Builder** in the side menu (group 4, Run the show).
 2. Give the Show a name (it is the name of the Show the tool makes, usually the song's). Choose **Lengths in**: *Seconds*, *Bars* or *Beats*. It is one choice for the whole song (you do not mix them). For bars and beats fill in the **BPM** (and the beats per bar, 4 by default).
-3. **Music** (optional): leave it on *no music* for a song with no track, pick a sound function already in the show, or choose *music file by path* and type the path. The length of a `.wav` and most `.mp3` files is read from the file; otherwise type it (for example `3:45`). The music is one track and is never cut.
+3. **Music** (optional): leave it on *no music* for a song with no track, pick a sound function already in the show, or choose *music file by path* and type the path. The length of a `.wav` and most `.mp3` files is read from the file; otherwise type it (for example `3:45`). The music is one track and is never cut. No recording yet, or a band that plays to a click? Press **Make a click track** (see below).
 4. One row for each part of the song:
    - **Part**: its name. Rows with the same name share a track, as in a hand-made Show.
    - **Look**: click the box and pick a scene or chaser from the same list as in the Setlist (search, type filter, button and description).
@@ -33,9 +33,27 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
 7. Build again after a change: the tool **replaces** the Show it made and the copies it made for it. Pick the song in *Built before* to open its table again.
 8. In the Setlist, assign the built Show to the song. Leave the cue on **Wait for the pedal**.
 
+## Make a click track
+
+**Make a click track** (next to the music box) writes a plain sound file with a click on every beat and a higher, louder click on the first beat of each bar. It uses the song's **BPM** and **beats per bar**, and it is as long as the parts add up to. Fill in the BPM and give the parts their lengths first.
+
+- The file is saved **next to the saved show**, as `<song name> click <BPM> BPM.wav`. If that name is taken, the next free one is used (`… 2.wav`). An existing file is never replaced.
+- It becomes the music of the song at once, so the bar below the table shows the music and the parts ending together.
+- It is a `.wav` file with one channel, so any player and QLC+ can use it. A click track is at most 20 minutes long.
+- Nothing in the show changes until you build the Show. Because the path is on this computer, put the file next to the show when you move it, as with any music file.
+
+Claude can do the same: `song_builder` with `click` set to true makes the file and answers with its path, which you then pass as the music.
+
 ## Try it on the demo
 
 `tests/corpus/SongBuilder_demo.qxw` (with `SongBuilder_demo.wav` next to it) is a QLC+ 5.3 show with two songs already built: *Demo Song* with a short music file and *Demo Instrumental* with none. Open it in Swiss Knife, go to Song Builder and pick a song in *Shows built here*. More test shows are on [[Test Shows]].
+
+## See any Show as a picture
+
+Any Show of the open file, not only the ones this tool built, can be shown as the same coloured bars: one row for each track and one bar for each item, with the sound and video items marked when their file is not found. It is only a picture, with nothing to drag. QLC+'s own Show Manager stays the place for fine work.
+
+- In the [[Setlist Manager]], a song that plays a Show has a **Picture** button next to its Show tag.
+- In the [[Workspace Doctor]], a finding about a Show (an empty Show, a cue shorter than its Show) has a **Picture** button.
 
 ## What it does not do
 
