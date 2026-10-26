@@ -30,7 +30,7 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
    - **Beats/step**: for a chaser. The tool makes a copy of the chaser whose steps last that many beats at the song's BPM, and which loops for the length of the part.
 5. The **coloured bar** under the table is there from the start and follows every key you type: one segment per part, in the colour of its track, and the music below on the same scale. A **hatched area labelled *Free*** is what the music still has left (the time, or bars or beats, that no part covers). A hatched grey segment is a part that is not finished yet (no look, or a length that is not a length); the line under the bar says why. Lights that run past the music are hatched on the music bar. **Preview** also shows when each part starts, the total length and warnings (the music is shorter or longer than the parts, a fade longer than its part, a music file not found).
 6. **Build the Show** adds the Show to the show in progress. It is a step in the History, so Undo works.
-7. Build again after a change: the tool **replaces** the Show it made and the copies it made for it. Pick the song in *Built before* to open its table again.
+7. Build again after a change: the tool **replaces** the Show it made and the copies it made for it. Pick the song in *Built before* to open its table again. If the Setlist already plays a copy of that Show, the copy is updated too, so the Setlist always plays the latest build (before 3.10.0 the copy was left pointing at lights that had been deleted, and played without them).
 8. In the Setlist, assign the built Show to the song. Leave the cue on **Wait for the pedal**.
 
 ## Make a click track
@@ -45,6 +45,15 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
 A click track is mostly useful to try the lights against a known tempo, or as a guide track for a band that wants one on a separate output; many bands take the click from the drummer's own gear instead, and then you do not need it.
 
 Claude can do the same: `song_builder` with `click` set to true (and `sound` set to `beep`, `wood` or `tick`) makes the file and answers with its path, which you then pass as the music.
+
+## Play it in QLC+ (a quick test)
+
+1. Save the show and open it in QLC+ (5.2.2 or 5.3).
+2. Click **Show Manager** at the top, then click the song's name (the one with the little clapperboard) in the list on the right.
+3. Press the grey **▶** above the timeline. You hear the clicks and the coloured bars light up in turn: the lights change on the beat where each part starts, and everything ends together with the click.
+4. Press **■** to stop. In the Virtual Console, the Setlist's cue list plays the same song with its ▶ button.
+
+No sound? Check the Mac's or PC's volume and **Input/Output → Audio** in QLC+, and check that the click file is still where the show says it is (the show remembers its place on this computer).
 
 ## Try it on the demo
 
