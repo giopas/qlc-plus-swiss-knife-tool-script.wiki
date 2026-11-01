@@ -78,7 +78,7 @@ The pages, buttons and their wiring stay as they were. Drag, align or resize any
 
 This step is optional for the show itself, but it helps the paperwork and QLC+'s 3D view (**Skip this step** at the top right moves on without it). On the **Stage** tab, enter the pub's stage size in metres (for example 5 × 3.5 × 3) and click **Apply**. Then use **Place** to push the band meshes back onto the stage, on the floor, lined up. Meshes whose model file isn't found are listed but not drawn.
 
-## 8 · Setlist
+## 8 · Setlist Manager
 
 ![Setlist: 34 songs matched; Song 12 flagged as dark](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/tutorial/07-setlist.png)
 
@@ -96,7 +96,7 @@ Click **Check** again. **0 errors** is the goal. What usually remains:
 - **D012 Input bindings but no input device**: the festival's MIDI controller isn't patched. Patch it in QLC+ if the pub has one.
 - **D018**: a setlist song that lights nothing, until you fix it in step 8.
 
-Then click **Finish the route** and **Save as new file…** (top right). Next to the `.qxw` you get **one report** with every step. It says what each tool did, including what the Stage, VC Editor and Setlist steps changed, and gives the Doctor's result after each tool that rebuilt the show.
+Then click **Finish the route** and **Save as new file…** (top right). Next to the `.qxw` you get **one report** with every step. It says what each tool did, including what the Stage, VC Editor and Setlist Manager steps changed, and gives the Doctor's result after each tool that rebuilt the show.
 
 ---
 

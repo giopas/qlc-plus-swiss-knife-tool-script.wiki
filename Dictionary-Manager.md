@@ -1,8 +1,8 @@
 # Dictionary Manager
 
-> **In one minute.** The Dictionary gives each function a plain description, such as *Warm front wash, verses*, so that a name like `S14 blue v2` still means something six months later. The descriptions show in the Setlist, the Trigger Manager and the ID Browser. Example: you press **Draft descriptions**, and Swiss Knife writes a first line for every function from the show's colours and steps.
+> **In one minute.** The Dictionary gives each function a plain description, such as *Warm front wash, verses*, so that a name like `S14 blue v2` still means something six months later. The descriptions show in the Setlist Manager, the Trigger Manager and the ID Browser. Example: you press **Draft descriptions**, and Swiss Knife writes a first line for every function from the show's colours and steps.
 
-The Dictionary gives each QLC+ function a plain description, such as *Warm front wash, verses*. The description shows up in the Setlist function list, the Trigger Manager and the ID Browser, so a cryptic name like `S14 blue v2` still means something six months later.
+The Dictionary gives each QLC+ function a plain description, such as *Warm front wash, verses*. The description shows up in the Setlist Manager function list, the Trigger Manager and the ID Browser, so a cryptic name like `S14 blue v2` still means something six months later.
 
 The descriptions live in their own `.txt` file, never in the `.qxw`. Your show stays as it is, and you can keep one dictionary per show.
 
@@ -83,7 +83,7 @@ Claude Desktop can also offer the same request from the connection, as *Write th
 
 ## Examples
 
-**A 200-function show before the season.** Press **Draft descriptions** to fill everything, then spend an evening rewriting the lines for the functions you actually call from the console. The Setlist list shows them from then on, and wrong matches become easy to spot.
+**A 200-function show before the season.** Press **Draft descriptions** to fill everything, then spend an evening rewriting the lines for the functions you actually call from the console. The Setlist Manager list shows them from then on, and wrong matches become easy to spot.
 
 **One VC frame at a time.** Pick `Chorus FX` in the Frame filter and only the functions wired to buttons in that frame remain. Describe them, then move to the next frame.
 

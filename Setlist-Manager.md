@@ -61,7 +61,7 @@ The number in brackets is the original function, the one you assigned, and not t
 
 If the show has no cue list yet (a Quick Start show, for example), the slot list says so and offers **▶ ＋ Add a setlist CueList**. That adds a CueList to the first Virtual Console page, playing a new, empty chaser called *Setlist*, and its slot appears at once. To choose the page or the position yourself, use the [[VC Visual Editor]] (*＋ Add & wire* › **▶ Setlist cue list**, at the top).
 
-A song with **no function assigned** can't become a cue. On Apply, the Setlist tells you which songs it left out, and the show report lists them.
+A song with **no function assigned** can't become a cue. On Apply, the Setlist Manager tells you which songs it left out, and the show report lists them.
 
 A song whose function **lights nothing** gets an **orange dot** and a warning, because the stage would go dark on that song. This happens with an empty scene, or with a chaser or collection that has no steps. Assign another function, or give the song a look in the [[Look Builder]]. The [[Workspace Doctor]] reports the same case as **D018** on the cue list.
 
@@ -197,8 +197,8 @@ A cue can run a QLC+ **Show** (a timeline from the Show Manager, with lights and
 - The pill shows the Show's length. A Show with nothing on its timeline says "empty Show".
 - The **Picture** button next to the tag draws the Show as coloured bars (a row for each track, a bar for each item, sound files marked when they are not found). It is only a picture; see [[Song Builder]].
 - To cut a song into several cues, make one cue for each section by hand in the cue list. A Show is one cue.
-- **One entry for each function.** In the list of QLC+ functions, each scene, chaser or Show appears once. The copies the Setlist makes for its cues are not listed beside the originals (since 3.10.0); a ✦ beside an original says it has a copy.
-- **Built a song again in the Song Builder?** The Setlist's copy of that Show follows the new build by itself (since 3.10.0), so the cue plays the latest version.
+- **One entry for each function.** In the list of QLC+ functions, each scene, chaser or Show appears once. The copies the Setlist Manager makes for its cues are not listed beside the originals (since 3.10.0); a ✦ beside an original says it has a copy.
+- **Built a song again in the Song Builder?** The Setlist Manager's copy of that Show follows the new build by itself (since 3.10.0), so the cue plays the latest version.
 - **Edit the original Show, not the copy.** Apply makes a copy of each Show for its cue and rebuilds the copies every time. Something you add to a copy inside QLC+ is lost on the next Apply, and Apply tells you when that happens.
 - A sound file is stored as a path. If you move the show to another computer, the Doctor (D024) warns when the file is not there, and *Take the show elsewhere* lists the files to copy by hand.
 

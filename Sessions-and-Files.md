@@ -34,13 +34,13 @@ These two fields live in **[[Show Paperwork]]** (*For the header*), where they a
 - **Show Name** appears in PDF headers and is used to build export filenames (for example `Festival_14fix_v39_Checklist.pdf`). If you leave it blank, the name is derived from the workspace filename.
 - **Event Date** is printed on PDF exports (setlists, checklists, blueprints, tech riders). It defaults to today's date if empty.
 
-Both values are saved in the session file (`.qsk`), so they survive restarts. All tools share them, and the Setlist PDFs use them too.
+Both values are saved in the session file (`.qsk`), so they survive restarts. All tools share them, and the Setlist Manager PDFs use them too.
 
 ### How opening files works
 
 Four rules apply on every screen:
 
-1. **One open workspace.** Most tools (Setlist, Trigger Manager, Dictionary, Checklist, Tech Rider, Brightness, ID Browser, VC Visual Editor, Show Book) work on the workspace shown in the header strip. Open it from **Open…** in the header (available on every screen), from the **Open workspace…** banner a tool shows when nothing is open, from the Start screen, or by dropping a `.qxw` anywhere on the window. **↻ Reload** in the header re-reads it from disk.
+1. **One open workspace.** Most tools (Setlist Manager, Trigger Manager, Dictionary, Checklist, Tech Rider, Brightness, ID Browser, VC Visual Editor, Show Book) work on the workspace shown in the header strip. Open it from **Open…** in the header (available on every screen), from the **Open workspace…** banner a tool shows when nothing is open, from the Start screen, or by dropping a `.qxw` anywhere on the window. **↻ Reload** in the header re-reads it from disk.
 2. **Every file is picked with Browse…** (the native Mac/Windows dialog). There are no paste-a-path fields, except in a plain browser without a native dialog. The name of the chosen file appears next to the button and it loads immediately.
 3. **Two-file tools pick their own files.** The Function Porter has its own Source and Target fields, and **⤵ Open workspace** fills either one with the file open in the header. Loading a file there does **not** change the open workspace.
 4. **Saving never gets stuck.** If the app doesn't know the folder (because the file was dropped or uploaded), *Save new version* opens a Save dialog.
@@ -68,7 +68,7 @@ A session file stores **all the file paths and metadata of your working setup**.
 - the PDF paper sizes
 - the **Quick Start setup**: the rig, its fixture files, groups, naming and style options, the stage size and the project name
 
-Unsaved edits inside the workspace (VC editor, Trigger Manager, Setlist) are **not** saved. Save those as a new `.qxw` first.
+Unsaved edits inside the workspace (VC editor, Trigger Manager, Setlist Manager) are **not** saved. Save those as a new `.qxw` first.
 
 Open the `.qsk` (with the button, by drag and drop, or from the recents) and everything reloads: assignments, timing, descriptions and dimmer configs are back where you left them, and Quick Start shows the rig as you left it.
 

@@ -54,7 +54,7 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D015 | info | Unnamed function (`[NNN] Scene - Unassigned`) |
 | D016 | warning | Function not used by any function or VC widget (a script that only *stops* it doesn't count). The original of a setlist copy counts as used. |
 | D017 | warning | PANIC RESET is a plain Scene: a scene at 0 can't darken looks that are still running (dimmer/colour are HTP) |
-| D018 | warning | A song in the setlist lights nothing (an empty scene, or a chaser / collection with no steps): the stage goes dark on that cue. Not fixed automatically: give the song a look in the Look Builder or the Setlist |
+| D018 | warning | A song in the setlist lights nothing (an empty scene, or a chaser / collection with no steps): the stage goes dark on that cue. Not fixed automatically: give the song a look in the Look Builder or the Setlist Manager |
 | D019 | error | A scene or XY pad uses a palette or fixture group that does not exist |
 | D020 | warning | A palette sets nothing on the fixtures of its scene: QLC+ finds no channel or capability it can use. The finding says when [[Wizard Repair]] can add the values these fixtures need. Needs the fixture definitions. |
 | D021 | warning | The fixture's mode is not in its definition. QLC+ opens it as a generic dimmer with the channel count stored in the show, so sliders, channel names and colours are wrong. Needs the fixture definitions. |

@@ -13,14 +13,14 @@
 
 1. **Open a show** with Open…, the Start screen, or by dropping a `.qxw`. It becomes the show in progress, a working copy in memory. **The file you opened is never written.**
 2. **Use any tool, in any order, as often as you need.** Each tool changes the same show:
-   - Tools that build a result have **✓ Apply to the show**: Workspace Doctor (*Fix selected in the show*), Rig Reducer, Look Builder (*Add to the show*), Brightness, Setlist and VC Editor.
+   - Tools that build a result have **✓ Apply to the show**: Workspace Doctor (*Fix selected in the show*), Rig Reducer, Look Builder (*Add to the show*), Brightness, Setlist Manager and VC Editor.
    - Tools you edit in directly put every edit straight into the show: Trigger Manager, Stage & Meshes, and the VC Editor pages, new widgets and wiring.
 
    The next tool starts from the result. You can reduce the rig, build looks for the fixtures you kept, then place them on the stage, with no saving and re-opening in between.
 3. **The header** always shows the state of the show as small labelled cards: the file name, **fixtures**, **functions**, **VC widgets**, **unsaved changes** (amber; click for the History) and the **Doctor** on the show as it is now (*errors · warnings*, in red, amber or green; click to open the Doctor). Next to them are **Go to… ⌘K**, **↶ Undo**, **History** and **Save as new file…**.
 4. **History** sits on the left, under the menu. It lists the last steps, each with a **↶** to undo it (see *History* below).
 5. **Orange dots** in the side menu mark the tools that changed the show since it was opened or last saved. Hover for the number of changes. The dots go away when those changes are undone or saved.
-6. **Save as new file…** writes the show to a new `.qxw` (default `<name>_v<N+1>.qxw`). Next to it you get **one report**, `<name>_v<N+1>_report.txt`, with every step and each tool's own report, and a `<name>_v<N+1>.recipe.json` that the command line can replay to the same file ([[Recipe]]). Tools that edit the show in place (Stage groups and stage edits, VC Editor, Setlist, Trigger Manager) add a short list of what they changed: fixtures, moved on the stage, groups, functions, VC pages and widgets, whether added, removed, renamed or changed. You can keep working after saving, and the next save suggests the next version.
+6. **Save as new file…** writes the show to a new `.qxw` (default `<name>_v<N+1>.qxw`). Next to it you get **one report**, `<name>_v<N+1>_report.txt`, with every step and each tool's own report, and a `<name>_v<N+1>.recipe.json` that the command line can replay to the same file ([[Recipe]]). Tools that edit the show in place (Stage groups and stage edits, VC Editor, Setlist Manager, Trigger Manager) add a short list of what they changed: fixtures, moved on the stage, groups, functions, VC pages and widgets, whether added, removed, renamed or changed. You can keep working after saving, and the next save suggests the next version.
 
 ## History
 
@@ -53,11 +53,11 @@ Some jobs take several tools in a row. On the Start screen, under *Guided routes
 
 | Route | Steps |
 |---|---|
-| **Adapt a show to a new venue** | Keep the rig (Rig Reducer) → Clean up (Doctor) → Bring functions (Function Porter, skip if not needed) → Groups (Stage & Meshes › Groups) → Looks (Look Builder) → Console (VC Editor) → Stage (Stage & Meshes) → Setlist → Final check (Doctor) |
-| **Get ready for the gig** | Setlist → Keys & MIDI (Trigger Manager) → Check (Doctor) → Paperwork (Show Paperwork) |
-| **New show** | The rig → Groups → Looks → VC Editor → Stage → Setlist → Show Book → Doctor |
+| **Adapt a show to a new venue** | Keep the rig (Rig Reducer) → Clean up (Doctor) → Bring functions (Function Porter, skip if not needed) → Groups (Stage & Meshes › Groups) → Looks (Look Builder) → Console (VC Editor) → Stage (Stage & Meshes) → Setlist Manager → Final check (Doctor) |
+| **Get ready for the gig** | Setlist Manager → Keys & MIDI (Trigger Manager) → Check (Doctor) → Paperwork (Show Paperwork) |
+| **New show** | The rig → Groups → Looks → VC Editor → Stage → Setlist Manager → Show Book → Doctor |
 | **Upgrade a show to QLC+ 5.3** | Check (Doctor) → Upgrade ([[Upgrade Older Shows|Upgrade to QLC+ 5.3]]) → Console (VC Editor) → Final check (Doctor) |
-| **Finish a QLC+ wizard show** | Check (Doctor) → Repair ([[Wizard Repair]]) → Console (VC Editor) → Setlist → Paperwork (Show Paperwork) → Final check (Doctor) |
+| **Finish a QLC+ wizard show** | Check (Doctor) → Repair ([[Wizard Repair]]) → Console (VC Editor) → Setlist Manager → Paperwork (Show Paperwork) → Final check (Doctor) |
 
 Since 3.4.0 the top of the screen shows where you are, and the footer moves you on.
 

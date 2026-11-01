@@ -48,7 +48,7 @@ A song card is what a player needs to know before a song starts. You write it on
 | Field | What to put there | Example |
 |---|---|---|
 | **Tuning** | The tuning for the song. The list offers the common ones, or type your own | `Drop D` |
-| **Tempo** | Shown from the Setlist's BPM for this song. Type your own number to override it | `128` |
+| **Tempo** | Shown from the Setlist Manager's BPM for this song. Type your own number to override it | `128` |
 | **Starts** | Who starts the song and how | `Drums, 4 bars count-in` |
 | **Per player** | A line for each player, up to eight: who, and the pedal or effect setting | `Guitar` and `Delay on, drive off` |
 | **Note** | Anything else, a few words | `Capo 2` |

@@ -63,7 +63,7 @@ The words are grouped by what they are about. Use your browser's search to find 
 | **Cue** | One entry of a cue list. On the tablet it is the line that is playing now. |
 | **MIDI** | A signal from a controller, a keyboard or a foot pedal. A *binding* tells QLC+ which button or note triggers which widget. |
 | **Binding** | The link between a key or MIDI note and a widget. |
-| **Setlist** | Tonight's songs in order. See [[Setlist Manager]]. |
+| **Setlist** | Tonight's songs in order. The tool that builds it is the [[Setlist Manager]]. |
 
 ## The stage
 

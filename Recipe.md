@@ -52,7 +52,7 @@ Steps that name something the other show doesn't have are left out and listed. A
 
 ## What is recorded
 
-The recipe records every action that changes the show, as the tool sent it: *✓ Apply* in each tool, each Stage & Meshes and VC Editor edit, the Setlist steps, key/MIDI edits, **↶ Undo** and **↷ Redo**. Anything that only reads, previews or exports (Compare, paperwork, *Export a copy…*) is not recorded.
+The recipe records every action that changes the show, as the tool sent it: *✓ Apply* in each tool, each Stage & Meshes and VC Editor edit, the Setlist Manager steps, key/MIDI edits, **↶ Undo** and **↷ Redo**. Anything that only reads, previews or exports (Compare, paperwork, *Export a copy…*) is not recorded.
 
 Opening another show starts a new recipe. Saving again later writes a recipe with everything done since the show was opened. **History › ↻ Do it again › Save the recipe…** saves it at any time, without saving the show.
 

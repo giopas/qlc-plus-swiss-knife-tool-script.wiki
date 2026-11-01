@@ -1,6 +1,6 @@
 # Song Builder
 
-Build a song's **Show** from a table, as a list of parts, and not by dragging boxes on a timeline. The result is one Show with the whole song, music included. In the Setlist that Show is one cue for the song, so the cue-per-section problem does not arise.
+Build a song's **Show** from a table, as a list of parts, and not by dragging boxes on a timeline. The result is one Show with the whole song, music included. In the Setlist Manager that Show is one cue for the song, so the cue-per-section problem does not arise.
 
 ![The Song Builder with the demo song: parts, lengths in bars, and the coloured bar](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/25-song-builder.png)
 
@@ -18,7 +18,7 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
 3. **Music** (optional): leave it on *no music* for a song with no track, pick a sound function already in the show, or choose *music file by path* and type the path. The length of a `.wav` and most `.mp3` files is read from the file; otherwise type it (for example `3:45`). The music is one track and is never cut. No recording yet, or a band that plays to a click? Press **Make a click track** (see below).
 4. One row for each part of the song:
    - **Part**: its name. Rows with the same name share a track, as in a hand-made Show.
-   - **Look**: click the box and pick a scene or chaser from the same list as in the Setlist (search, type filter, button and description).
+   - **Look**: click the box and pick a scene or chaser from the same list as in the Setlist Manager (search, type filter, button and description).
    - **Length**: a number in the unit you chose (`8` bars, `16` beats, or `8s` / `0:08` in seconds). Two more ways to say it:
      - **to the end**: runs up to the end of the music. Only the last part can use it, and it needs the music's length.
      - **⇥** (button beside the box): writes the number that makes this part end exactly where the music ends, in your unit.
@@ -30,8 +30,8 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
    - **Beats/step**: for a chaser. The tool makes a copy of the chaser whose steps last that many beats at the song's BPM, and which loops for the length of the part.
 5. The **coloured bar** under the table is there from the start and follows every key you type: one segment per part, in the colour of its track, and the music below on the same scale. A **hatched area labelled *Free*** is what the music still has left (the time, or bars or beats, that no part covers). A hatched grey segment is a part that is not finished yet (no look, or a length that is not a length); the line under the bar says why. Lights that run past the music are hatched on the music bar. **Preview** also shows when each part starts, the total length and warnings (the music is shorter or longer than the parts, a fade longer than its part, a music file not found).
 6. **Build the Show** adds the Show to the show in progress. It is a step in the History, so Undo works.
-7. Build again after a change: the tool **replaces** the Show it made and the copies it made for it. Pick the song in *Built before* to open its table again. If the Setlist already plays a copy of that Show, the copy is updated too, so the Setlist always plays the latest build (before 3.10.0 the copy was left pointing at lights that had been deleted, and played without them).
-8. In the Setlist, assign the built Show to the song. Leave the cue on **Wait for the pedal**.
+7. Build again after a change: the tool **replaces** the Show it made and the copies it made for it. Pick the song in *Built before* to open its table again. If the Setlist Manager already plays a copy of that Show, the copy is updated too, so the Setlist Manager always plays the latest build (before 3.10.0 the copy was left pointing at lights that had been deleted, and played without them).
+8. In the Setlist Manager, assign the built Show to the song. Leave the cue on **Wait for the pedal**.
 
 ## Make a click track
 
@@ -51,7 +51,7 @@ Claude can do the same: `song_builder` with `click` set to true (and `sound` set
 1. Save the show and open it in QLC+ (5.2.2 or 5.3).
 2. Click **Show Manager** at the top, then click the song's name (the one with the little clapperboard) in the list on the right.
 3. Press the grey **▶** above the timeline. You hear the clicks and the coloured bars light up in turn: the lights change on the beat where each part starts, and everything ends together with the click.
-4. Press **■** to stop. In the Virtual Console, the Setlist's cue list plays the same song with its ▶ button.
+4. Press **■** to stop. In the Virtual Console, the setlist cue list plays the same song with its ▶ button.
 
 No sound? Check the Mac's or PC's volume and **Input/Output → Audio** in QLC+, and check that the click file is still where the show says it is (the show remembers its place on this computer).
 
