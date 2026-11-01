@@ -197,6 +197,7 @@ A cue can run a QLC+ **Show** (a timeline from the Show Manager, with lights and
 - The pill shows the Show's length. A Show with nothing on its timeline says "empty Show".
 - The **Picture** button next to the tag draws the Show as coloured bars (a row for each track, a bar for each item, sound files marked when they are not found). It is only a picture; see [[Song Builder]].
 - To cut a song into several cues, make one cue for each section by hand in the cue list. A Show is one cue.
+- **One entry for each Show.** In the list of QLC+ functions, a Show appears once. The copy the Setlist makes for its cue is not listed beside the original (since 3.10.0).
 - **Built a song again in the Song Builder?** The Setlist's copy of that Show follows the new build by itself (since 3.10.0), so the cue plays the latest version.
 - **Edit the original Show, not the copy.** Apply makes a copy of each Show for its cue and rebuilds the copies every time. Something you add to a copy inside QLC+ is lost on the next Apply, and Apply tells you when that happens.
 - A sound file is stored as a path. If you move the show to another computer, the Doctor (D024) warns when the file is not there, and *Take the show elsewhere* lists the files to copy by hand.
