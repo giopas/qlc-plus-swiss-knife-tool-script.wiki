@@ -50,7 +50,7 @@ A **Cabling kit** works a little differently, because you have one kit. *Replace
 
 Installed items appear where they are used. Palettes and presets show up in the Look Builder, templates and screen sizes in the VC Editor, naming profiles and VC styles in Quick Start, profiles in the History and in ⌘K, and the cabling kit in Cabling.
 
-**Where my items are** shows the folders, all under `~/.qlc_swiss_knife/`.
+**Where my items are** shows the folders and files, all under `~/.qlc_swiss_knife/`, among them *My kit* (`cabling_kit.json`), your Cabling kit.
 
 ## Safety
 

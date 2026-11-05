@@ -31,6 +31,10 @@ The function pool sits in a drawer on the right. On wide windows (1500 px and up
 ### 1. Load your workspace
 Open a `.qxw` with Open… in the header, from the Start screen, or by drag and drop. Every CueList found gets its own slot tab, linked automatically by position, and the VC CueList caption is shown for orientation.
 
+The first CueList opens by itself, **with the songs it already plays**. Each step of its chaser becomes a song row with its fades and hold. A step that plays a copy made by an earlier *Apply* is matched to the original function, so you see the same matches as when you made it. Nothing in the show changes until you press *Apply* again. A CueList whose chaser is empty starts with an empty list.
+
+**Rename a CueList.** Press ✎ beside it, type the new name and press *Rename* (or Enter). Tick *rename its chaser too* to give the chaser it plays the same name; the box is ticked when the two names are the same already. When another function has that name, the chaser keeps its own. A rename is one step of the History.
+
 ### 2. Build your setlist
 - Type song names directly into the song table.
 - **Paste a plain-text setlist**, one song per line.

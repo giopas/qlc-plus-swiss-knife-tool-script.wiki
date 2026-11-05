@@ -100,6 +100,25 @@ How a plan is made: fixtures hung in a row at one height make a truss and share 
 
 On the right, change any chain by hand: move a fixture up or down, to another chain or off the chain, add a chain from a free output. The cables and the checks follow at once.
 
+**Change it by hand.** Click a fixture on the plan (or its name in a chain) to see where it gets DMX now, and to change it: *after* another fixture, *first* on an output of the interface or a splitter, or *by radio* through a wireless receiver of tonight's kit. For a radio link the receiver is placed beside the fixture and, when no chain sends to it yet, a chain from a free interface output goes to the transmitter and the receiver. *Off the chain* takes it off. The same panel says where **its cable** comes from:
+
+| Mark | What it means | Where it shows |
+|---|---|---|
+| cable from my kit | The planner picks one from tonight's kit (the default) | *In the bag* |
+| cable to buy | You buy it: no cable of your kit is used for that hop | *To buy*, and *to buy* on the plot |
+| borrowed cable | Someone lends it | *Borrowed* on the pick list, *(borrowed)* on the plot |
+| venue cable | The venue has it | *From the venue* on the pick list, *(venue)* on the plot |
+
+A borrowed or venue cable is not taken from your kit, so your own cables stay free for the other hops.
+
+**Your preferred plan.** Press ☆ on an alternative to mark it as preferred (★ and *PREFERRED*). It is kept with the plan next to the show, and *Propose* picks it first the next time. Press ★ again to unmark it.
+
+**Show the meshes (band floor)** on the Places and Plan steps hides or shows the red band floor. Hidden or not, the cables still go round it.
+
+**The terminator** (T) sits inside the last fixture of a chain, drawn on top, so a fixture never hides it.
+
+**Describe it to Claude.** Under the plan, write in your own words how the fixtures should be wired, for example *the four PARs on the left in a row from splitter output 1, the two moving heads by the wireless receiver, the venue's cable to the bar*. *Make the request for Claude* turns it into a request to copy into Claude Desktop. Claude reads the fixtures and the outputs, says in two lines what it will wire, and keeps the plan next to the show. When the same show is open in the Swiss Knife window, the Cabling page shows Claude's plan by itself a few seconds later.
+
 ### 4 · Check and export
 
 The checks, then what the crew needs. The buttons under **Export** download each one as a new file:
@@ -141,6 +160,8 @@ Each is a download, a new file. [[Show Paperwork]]'s crew checklist also carries
 The `cabling` tool lets Claude Desktop do the same (see [[Claude Tools]]): read and keep your kit, add a fixture model to it, propose the alternatives and keep the one you choose, and check the plan and write the files. Two ready requests start it: *Plan the DMX cabling for tonight* and *Add a fixture to my kit*.
 
 For a fixture, Claude reads its name, a link to its manual or a photo of its back panel and proposes its DMX connectors, termination, power and QLC+ definition, each value with where it comes from (manual, photo, QLC+ definition or guess). Nothing is kept before you say it is right. A value from a photo or a guess stays to check (C105) until you have looked at the fixture. Swiss Knife itself never goes on the internet or asks an AI: Claude Desktop does, through the Swiss Knife connection.
+
+Claude can also wire the plan from your words with `cabling` *action=wire*: first it asks for the fixtures and outputs, then it sends the chains in cable order, and the cable marks (to buy, borrowed, venue) if you gave any. When Claude keeps one of the alternatives, it becomes the preferred one.
 
 ## Not in Cabling
 

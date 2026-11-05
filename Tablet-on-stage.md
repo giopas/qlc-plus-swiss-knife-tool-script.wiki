@@ -69,7 +69,11 @@ Each player can have a page that shows only what that player needs. A view is an
 | `?role=band` | A small cue list and a large card | The rest of the band |
 | `?role=vocals` | The card alone, with the tempo and the note | The singer |
 
-Add `&who=Guitar` to any of them to show only the guitarist's line. On the **Page** tab you can add a view, rename it, choose its layout and fields, or remove it. The tablet opens the one you send it, so nobody sets anything up on the tablet.
+Add `&who=Guitar` to any of them to show only the guitarist's line. On the **Page** tab you can add a view, rename it, choose its layout and fields, or remove it. Each view shows its name and the word its address ends with: the page address followed by `?role=` and that word. The tablet opens the one you send it, so nobody sets anything up on the tablet.
+
+**Use views by role** (on the **Page** tab) switches them on or off. Off, every tablet shows the same plain page, even when its address ends with `?role=`, and *Send to the tablet* lists only the page address. Your views are kept, greyed, for when you switch them on again.
+
+**Name shown on the tablet.** In the list of cues, the last column changes the name the tablet shows for a step, for example a shorter title. Leave it empty and the tablet shows the name of the cue. QLC+ is not changed.
 
 ## Send it to the tablet
 

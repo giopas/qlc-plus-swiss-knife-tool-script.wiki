@@ -47,6 +47,16 @@ Select meshes by clicking one (in the list or in a view). **Shift/⌘-click** ad
 | | ⟷ across the stage width · across the depth | Equal gaps across the whole stage (edges included, inside the gap to the edge), for example a band line-up. |
 | Nudge | ← → ↑ back ↓ front ▲ up ▼ down, *step* | Moves by the step (default 100 mm). **Arrow keys** do the same (← → left/right, ↑ ↓ back/front, PgUp/PgDn up/down). With **Shift** the move is a tenth of the step. |
 
+### What the two views show
+
+The bar above the plan changes only the drawing, never the show:
+
+- **Meshes** and **Fixtures** show or hide each kind in both views.
+- **On top** says which kind is drawn over the other. Choose *Fixtures* to click a fixture that sits inside a truss or behind a riser, *Meshes* to grab the mesh instead.
+- **Where they point** draws a rough beam from every fixture, or only from the selected ones, or none. The beam follows the fixture's tilt, pan and roll and the lens of its definition (25° when the definition gives none). On the plan you also see the spot where it lands on the floor; a beam that does not reach the floor is drawn 4 m long. The dashed line is the middle of the beam. It is a guide for aiming, not a light simulation: QLC+'s 3D view is the place to check the real look.
+
+The fixture list shows the rotation of each fixture (↻ tilt/pan/roll) when it is not zero. Your choices are remembered on this computer.
+
 ### Meshes and fixtures together
 
 Fixtures are drawn at their body size (from their `.qxf` dimensions, or 300 mm when the file doesn't say). You can select them in the views or in the *Fixtures* list under the meshes, then drag, nudge and place them with every tool above. Click one fixture to move it by its centre and height. Its tilt and pan stay as they are.

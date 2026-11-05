@@ -170,6 +170,18 @@ Every tool, with its arguments and an example, is on [[Claude Tools]]. In short:
 | `show_history`, `undo`, `redo` | The steps so far, and going back |
 | `save_show` | A new `.qxw` in a shared folder, with report and recipe |
 
+## Is this computer online?
+
+The dot beside **Connect to Claude** and **Check now**, and in the Connect to Claude card, says whether Claude can be reached:
+
+| Dot | Means |
+|---|---|
+| green | claude.ai answers: Claude works |
+| orange | this network answers, but claude.ai does not, or only slowly (a venue Wi-Fi with a login page, a firewall): Claude may not work |
+| red | this computer is offline |
+
+Claude Desktop needs the internet even when the connection to Swiss Knife is in place: the Swiss Knife part runs on your computer, Claude does not. The check only opens a connection to claude.ai and github.com and closes it; nothing is sent. Click the dot to check again. When the update check fails because the computer is offline, it says so.
+
 ## If something does not work
 
 | What you see | What to do |
