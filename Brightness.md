@@ -1,6 +1,6 @@
 # Brightness
 
-> **In one minute.** Brightness makes one type of light brighter or dimmer in every scene of the show, and leaves the colours alone. You drag a slider for each fixture model. Example: the pub is small and the six PARs dazzle the front row, so you set the PAR slider to 70% and every scene follows.
+> **In one minute.** Brightness makes one type of light brighter or dimmer in every scene of the show, and leaves the colours alone. You drag a slider for each fixture model, or for each fixture group of the show. Example: the pub is small and the six PARs dazzle the front row, so you set the PAR slider to 70% and every scene follows.
 
 Adjust the **relative brightness of any fixture type across a whole show file** without rebuilding anything. Drag a slider per fixture model, preview how many values change, and export a new adjusted QXW. The tool touches only the **Master Dimmer channel**. Colour channel values are never modified, so your looks keep their colour balance.
 
@@ -29,7 +29,7 @@ The tool groups every fixture in the workspace by **model and mode**. For each g
 ## Workflow
 
 ### 1. Load a workspace
-Fixture groups appear automatically, one row per model/mode.
+The fixtures appear automatically, one card per fixture type (model and mode). Choose **Sliders by fixture group** to get one card per fixture group of the show instead, plus a card for the fixtures in no group. A fixture can be in several groups: it keeps the value you set last. You make groups in [[Stage and Meshes]] › Groups.
 
 ### 2. Check the dimmer channel
 The tool finds the Master Dimmer offset by parsing the fixture's **QXF definition** from the standard QLC+ install paths (macOS app bundle, Linux system install, user fixture directories). If it can't find a QXF, you can:
@@ -40,14 +40,29 @@ The tool finds the Master Dimmer offset by parsing the fixture's **QXF definitio
 
 Per-fixture QXF overrides are remembered in session files (`.qsk`).
 
-### 3. Read the baseline indicators
-Each group shows a coloured **⟂ X%** pill: the actual peak dimmer value now stored in the workspace's scenes (green = full power, red = heavily dimmed). With several groups, a **−X%** offset marks groups that are already dimmed relative to the brightest one. That tells you at a glance whether an earlier scaling session left the rig unbalanced, even though all sliders start at 100%.
+### 3. Was it changed before? How much room is left?
+
+The sliders always start at 100%: they say what you change now, not what was done before. Two things tell you the rest.
+
+**Brightest scene and room.** Each card says how bright its brightest scene is, read from the scenes of the show:
+
+- *Brightest scene: 75% of full* and *Room to go brighter: up to 134%*: you can raise it to 134% before its brightest scene is at full.
+- *No room to go brighter*: the brightest scenes are already at full. Above 100%, they stay at full while the dimmer scenes catch up, so some scenes end up looking alike.
+
+Each fixture shows the same under its name (*max 75%*). This is read from the show itself, so it is right whatever happened before, in Swiss Knife or in QLC+.
+
+**Earlier changes.** The box above the cards lists the Brightness changes Swiss Knife made to this show, for example *SangAKlang_v7.qxw: Eurolite LED 4C-12: 75%*. Swiss Knife reads them from the recipe saved next to each version. The recipe of v7 says it was made from v6, the recipe of v6 says v5, and so on. Each card and fixture then says *Changed before: 75%*. The box also says:
+
+- where the list stops (a file with no recipe, or a file that is not in the folder);
+- when the open file was changed after Swiss Knife saved it, in QLC+ for example: changes made there are not listed.
+
+A change exported with *Export a copy…* has no recipe, so it is not listed. Use *Apply to the show* and *Save as new file…* to keep the history.
 
 ### 4. Set the sliders
 Drag the per-group sliders (0 to 200%). **Linked-group mode** (the default) moves all fixtures of the same model and mode together. Untick "Link group" to control each fixture separately.
 
 ### 5. Preview and export
-A live counter shows **how many scenes and channel values will change** before you commit, and the footer next to the button sums it up. **✓ Apply to the show** scales the scenes of the show in progress, and *Export a copy…* writes a separate file through a Save dialog. The *How it works* line under the toolbar opens a short help.
+A live counter shows **how many scenes and channel values will change** before you commit, and the footer next to the button sums it up. It warns when values would go above full (they stay at 100%) or when lit values would go dark. **✓ Apply to the show** scales the scenes of the show in progress, and *Export a copy…* writes a separate file through a Save dialog. The *How it works* line under the toolbar opens a short help.
 
 ---
 
@@ -57,7 +72,9 @@ A live counter shows **how many scenes and channel values will change** before y
 
 **Replacing fixtures with brighter ones.** You swapped 100 W LED spots for 200 W ones. Instead of touching every scene, scale that model to 50% and everything sits back at its intended level.
 
-**Fixing an unbalanced rig.** The ⟂ pills show your front wash at ⟂ 100% but the back truss at ⟂ 55% / −45%, leftovers from an earlier session. Boost the back group to about 180% to bring it level.
+**Fixing an unbalanced rig.** The front wash says *Brightest scene: 100%* and the back truss *Brightest scene: 55%*, a leftover from an earlier session. Raise the back truss to about 180% (its room says up to 185%) to bring it level.
+
+**Did I already dim it?** You open `Gig_v8.qxw` and do not remember. The box says *Gig_v5.qxw: PAR 70%*. Leave the PARs alone.
 
 **Rehearsal file for a small room.** Export a version with everything at 30% for programming rehearsals, and keep the 100% master for the show.
 
@@ -74,6 +91,7 @@ A live counter shows **how many scenes and channel values will change** before y
 - **A light cannot be scaled.** Its definition has no dimmer channel, a relay for example. It is listed, but it cannot be scaled until you give it an offset.
 - **The values stop at 255.** Scaling is clamped to the DMX range, 0 to 255, so a light that is already at full cannot go brighter.
 - **I scaled twice and it looks wrong.** Rounding adds up. Go back in the History and scale once from the master file.
+- **The box says no earlier change, but I know I made one.** It was exported with *Export a copy…*. Or a version in between has no recipe, or is in another folder. The brightest scene of each card is still right.
 
 ## Words used here
 
