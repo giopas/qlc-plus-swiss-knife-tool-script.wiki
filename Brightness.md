@@ -49,7 +49,7 @@ The sliders always start at 100%: they say what you change now, not what was don
 - *Brightest scene: 75% of full* and *Room to go brighter: up to 134%*: you can raise it to 134% before its brightest scene is at full.
 - *No room to go brighter*: the brightest scenes are already at full. Above 100%, they stay at full while the dimmer scenes catch up, so some scenes end up looking alike.
 
-Each fixture shows the same under its name (*max 75%*). This is read from the show itself, so it is right whatever happened before, in Swiss Knife or in QLC+.
+Each card also says where its scenes **usually** stop: *Usually up to 90%* means nine lit scenes in ten stay at or below 90%, and only a few go higher. That is often a limit someone chose long ago. Each fixture shows the same under its name (*max 100%, usually 90%*). This is read from the show itself, so it is right whatever happened before, in Swiss Knife or in QLC+.
 
 **Earlier changes.** The box above the cards lists the Brightness changes Swiss Knife made to this show, for example *SangAKlang_v7.qxw: Eurolite LED 4C-12: 75%*. Swiss Knife reads them from the recipe saved next to each version. The recipe of v7 says it was made from v6, the recipe of v6 says v5, and so on. Each card and fixture then says *Changed before: 75%*. The box also says:
 
@@ -58,10 +58,24 @@ Each fixture shows the same under its name (*max 75%*). This is read from the sh
 
 A change exported with *Export a copy…* has no recipe, so it is not listed. Use *Apply to the show* and *Save as new file…* to keep the history.
 
-### 4. Set the sliders
+### 4. Set a level for the brightest scene
+
+Sometimes you do not want *a bit dimmer*: you want *the brightest scene at 75%*, whatever was done before. Each card has **Brightest scene to __%**, and the bar above the cards does the same for every card at once:
+
+| Button | What it does | Example with 90% |
+|---|---|---|
+| **Scale** | Moves the slider so the brightest scene lands at that level. Every scene changes in proportion, so the differences between scenes stay. | Brightest 100% → 90%, a 50% scene → 45% |
+| **Limit** | Only the scenes above the level come down to it. The dimmer scenes stay as they are. | Brightest 100% → 90%, a 50% scene stays 50% |
+| **✕ limit** | Removes the limit. | |
+
+The card then says *After your change: brightest scene 90%* and, with a limit, *Limit now: 90%*. A limit is kept in the recipe like a slider change, so the history box shows it later (*limit 90%*). **↺ 100%** and **Reset All** also remove the limits.
+
+Because both buttons work from what is in the show now, they give the same result however many times the show was scaled before.
+
+### 5. Set the sliders
 Drag the per-group sliders (0 to 200%). **Linked-group mode** (the default) moves all fixtures of the same model and mode together. Untick "Link group" to control each fixture separately.
 
-### 5. Preview and export
+### 6. Preview and export
 A live counter shows **how many scenes and channel values will change** before you commit, and the footer next to the button sums it up. It warns when values would go above full (they stay at 100%) or when lit values would go dark. **✓ Apply to the show** scales the scenes of the show in progress, and *Export a copy…* writes a separate file through a Save dialog. The *How it works* line under the toolbar opens a short help.
 
 ---
