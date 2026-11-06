@@ -45,7 +45,7 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D006 | warning | Strobe (Shutter) or internal-program (Effect) channel at a non-neutral value in a scene that is not intentional FX |
 | D007 | warning | Same scene on a VC button and in a chaser step (latch conflict) |
 | D008 | warning | No PANIC RESET function, or it is not on a VC button (a VC button with the action *Stop All* or *Blackout* counts as a panic button) |
-| D009 | warning | DMX address overlap |
+| D009 | warning | DMX address overlap. A fixture that runs on into the next universe is checked there too, with its channels placed as QLC+ 5.3.1 places them. |
 | D010 | info | The only page with a CueList (the setlist) is not page 1 (QLC+ opens on page 1) |
 | D011 | warning | Widget sticks out of its page or frame by more than 8 px (partly hidden) |
 | D012 | warning | VC input bindings on a universe whose input device is not patched (saved as None). The finding names the widgets; it is fine when the controller is only plugged in at the venue. |
@@ -62,6 +62,8 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | D023 | warning | A scene sets a channel the fixture does not have. QLC+ ignores those values. |
 | D024 | warning | A sound or video file a show plays is not on this computer (or the function has no file). The show plays in silence. Relative paths are looked up next to the show. |
 | D025 | warning | A cue lasts less time than the Show it plays, so QLC+ moves on and cuts the Show off. Set the cue to wait for the pedal. A finding about a Show (D004, D025) has a **Picture** button that draws the Show as bars. |
+| D026 | warning | A fixture runs past channel 512 of its universe and is not set to continue in the next one. QLC+ moves it to address 1 when it opens the show, where it may overlap other fixtures. Give it a lower address, or set it to cross universes in QLC+. |
+| D027 | warning | A fixture crosses universes with the setting saved by QLC+ 5.3.0 or older. QLC+ 5.3.1 reads it as *whole heads only* and puts some channels on other addresses. Reported only when the addresses really change. |
 | I001 | info | Button with no function (label use); StopAll/Blackout buttons are excluded |
 | I002 | info | VC pages in order |
 | I003 | info | No fixture definition loaded, so channel checks are skipped (QLC+'s built-in *Generic* dimmer needs none) |
@@ -94,6 +96,7 @@ Findings are deterministic: checks run in ID order, items in document order.
 | D016 | Remove the unused function. | no (removes) |
 | D017 | Wrap the scene in a *PANIC RESET* script with the scene's name: stop every function, start the scene (renamed `… (state)`), stop itself; the scene's buttons now run the script. | yes |
 | D019 | Remove the reference to the missing palette or group (the scene keeps its own values). | yes |
+| D027 | Write *Fill*: the channels run straight on, as in QLC+ 5.3.0. Every QLC+ 5 reads it, so the fixture keeps its addresses in every version. | yes |
 
 Fixes run in code order, items in document order; new IDs are `max + 1`, so the same input and selection give the same file. The report lists every change, what was selected but could not be fixed, and what is still open after the fix. Removals can make other functions unused: run the Doctor again on the result.
 
@@ -111,6 +114,10 @@ Some fixes can be done more than one way. Open the group (D003, D004, D013, D015
 
 
 D013 is not ticked by "Recommended", because it changes how a show plays. Each choice is opt-in, the result goes into a new file, and the report lists it. Command line: `--fix --codes D013 --timing 120bpm`, `--d004 merge|remove`, `--d003 rewire`, `--d015 rename`.
+
+## Shows saved by QLC+ 5.3.1
+
+QLC+ 5.3.1 saves the Virtual Console pages without a number of their own. Swiss Knife gives each page one when it opens the show, the same one every time, so the Doctor, the Pages screen and every tool that works on a page behave as with an older show. QLC+ 5.3.1 ignores the number when it reads the file, and QLC+ 5.2.2 and 5.3.0 need it.
 
 ## QLC+ 5.3 script commands
 

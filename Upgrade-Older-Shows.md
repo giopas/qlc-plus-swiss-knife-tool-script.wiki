@@ -16,7 +16,7 @@ It only adds. Nothing is removed, your looks keep every channel, and the whole u
 The [[VC Visual Editor]] sends you here by itself when you add a knob, XY pad, speed dial or clock to a show saved before QLC+ 5.3: it shows a note with **Review the upgrade**. That only opens this screen; nothing is written until you tick steps and press Apply.
 
 1. Open the show (Open…) and go to **Upgrade to QLC+ 5.3** (side menu, 5 · Check & fix). The guided route *Upgrade a show to QLC+ 5.3* on the Start screen takes you there after the Doctor.
-2. Pick the QLC+ the show will run on, **For: QLC+ 5.3** or **QLC+ 5.2.2**. With 5.2.2 the steps only 5.3 understands are greyed out.
+2. Pick the QLC+ the show will run on, **For: QLC+ 5.3.1 (latest)** or **QLC+ 5.2.2**. With 5.2.2 the steps only 5.3 understands are greyed out. A show saved by QLC+ 5.3.0 counts as 5.3: the steps are the same.
 3. Each card is one step, with what it would add. A card with *nothing to do* is greyed out.
 4. Tick what you want. The footer says what Apply will do.
 5. **✓ Apply to the show**. Then look at the new *Groups* page in the [[VC Visual Editor]], and save with Save as new file….
@@ -37,8 +37,18 @@ A show made by the QLC+ 5.3 Show Wizard already has all of this. The tool says s
 | A page per group | A new Virtual Console page, *Groups*, with one frame and a page for each group. You pick the page in the frame's header, so no Loopback universe is needed. Each page has an intensity slider, the group's looks in a solo frame (one at a time), its effects, PANIC RESET when the show has one, and an XY pad when the group holds moving heads. A scene a chaser plays never gets a button, so the Doctor's D007 has nothing to report. When a page is full the report says what did not fit. | no | 5.2.2 and 5.3 |
 | Hide the page-switch fixtures | The 1-channel dimmers that switch frame pages are hidden in the 2D and 3D views. | yes | 5.2.2 and 5.3 |
 | Lock the fixtures in 2D and 3D | Placed fixtures can't be dragged by mistake. | no | 5.3 only (5.2.2 ignores the flag) |
+| Cross-universe fixtures for QLC+ 5.3.1 | A fixture that runs on into the next universe, such as a long pixel bar, keeps the addresses it has today. QLC+ 5.3.1 reads the old setting as *whole heads only* and would move some channels. The step writes *Fill*, the setting that keeps them. Only fixtures whose addresses would change are listed (the Doctor's D027). | yes | every QLC+ 5 |
 
 **The XY pads** list their moving heads one by one. In QLC+ 5.3 they aim at a point on the stage floor, starting at the stage centre. In QLC+ 5.2.2 they work as plain pan and tilt pads, so the page still does something useful there. On a page whose group mixes moving heads with other lights, such as an *All Fixtures* group, the pad holds only the moving heads.
+
+## QLC+ 5.3.1
+
+Swiss Knife follows QLC+ up to version **5.3.1**. Two things changed in the files of that version, and Swiss Knife handles both:
+
+- **Pages have no number in the file.** Swiss Knife gives each page one when it opens the show, so every tool finds its pages as before. Nothing to tick.
+- **Fixtures that cross universes have a setting with two choices**, *Pixel* (whole heads only) and *Fill* (straight on). The step above writes *Fill* where the old setting would now give other addresses.
+
+When a show was saved by a QLC+ newer than 5.3.1, the screen says so at the top. The steps still work; check the result in QLC+.
 
 ## What it doesn't do
 
