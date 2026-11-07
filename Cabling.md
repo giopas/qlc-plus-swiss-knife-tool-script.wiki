@@ -115,6 +115,10 @@ On the right, change any chain by hand: move a fixture up or down, to another ch
 
 *Off the chain* takes the fixture off.
 
+**Approve the plan you want.** When the plan is right, press **Approve this plan** over it. Swiss Knife keeps a copy of it, with the date, next to the show. The bar then says *Approved plan*. If you change it later (pick an alternative, move a fixture), the bar says *Changed since you approved it* and offers *Approve the changes* or *Back to the approved plan*. *Remove the approval* forgets it.
+
+**Propose again to check.** Your decisions stay when the planner proposes again: fixtures you sent by radio stay by radio in every alternative, and the planner cables the others round them. With an approved plan, each alternative also says how it compares with it: more or less cable, errors and warnings. Try one, and if it is not better, go back to the approved plan.
+
 The same panel says where **its cable** comes from:
 
 | Mark | What it means | Where it shows |
