@@ -104,9 +104,16 @@ On the right, change any chain by hand: move a fixture up or down, to another ch
 
 - *after* another fixture;
 - *first* on an output of the interface or a splitter;
-- *by radio*, through a wireless receiver of tonight's kit.
+- *by radio, a receiver of its own*: the fixture gets DMX from a wireless receiver standing next to it.
 
-For a radio link, the receiver is placed next to the fixture. If nothing sends to the receiver yet, a new chain goes from a free interface output to the transmitter. *Off the chain* takes the fixture off.
+**Fixtures by radio.** The first time you send a fixture by radio, the wireless transmitter goes on a free output of the splitter (or of the interface when no splitter is fed yet) and stands next to it, as the chain *Radio transmitter*. Each fixture you send by radio then gets a chain *Radio* of its own: the transmitter, a receiver by the fixture (on its truss when the fixture hangs), the fixture. One transmitter reaches every receiver, so two lights on opposite sides of the stage need no cable between them.
+
+- On the plot, such a fixture has a dashed violet ring and the word *radio*. Its chain shows a *radio* tag, and its panel says which receiver feeds it. Receivers are drawn as small *RX* boxes, the transmitter as *TX*.
+- The chains the fixture left are walked again: the cables are picked anew and the fixture now last on each chain gets the terminator. The fixture by radio gets its own terminator, at the end of its short chain. A transmitter with no thru ends its line itself and needs none.
+- You need one receiver for each fixture by radio. When tonight's kit has fewer, the rest go on the shopping list (C005). The pick list counts them and the load-in order says where each one goes.
+- Send another fixture *after* a fixture by radio to share its receiver with a short cable. When the last fixture leaves a radio chain, the chain goes, and the transmitter's chain goes too once nothing is sent by radio.
+
+*Off the chain* takes the fixture off.
 
 The same panel says where **its cable** comes from:
 
@@ -131,7 +138,7 @@ A borrowed or venue cable does not come from your kit. Your own cables stay free
 
 The checks, then what the crew needs. The buttons under **Export** download each one as a new file:
 
-- **Plot** (PDF or SVG): the stage from above, each chain in its colour, every cable's length, the computer, the splitter, the terminators (red when the kit has none left).
+- **Plot** (PDF or SVG): the stage from above, each chain in its colour, every cable's length, the computer, the splitter, the terminators (red when the kit has none left). Each length sits on a small white tag in its chain's colour: on the cable when there is room, otherwise beside it with a thin line and a dot pointing back to the cable. Tags never cover each other, fixture names move above or beside a fixture when something is in the way, and every word has a white outline so it stays readable over lines and the band floor. The same drawing is shown on the Plan step.
 - **Pick list** (PDF, CSV or a ticket for a thermal printer): what goes in the bag, one spare of each length used, and what to buy.
 - **Labels** (A4 sheets of 3 × 8, or a ticket): one per cable, `#3 · 3 m · OUT 1`, from and to, a stripe in the chain's colour for coloured tape.
 - **Load-in order** (text): the computer and the interface, the adapters, the splitter, then each chain from its output outwards, terminators last, and a PANIC RESET to finish.
