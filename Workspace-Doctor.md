@@ -74,7 +74,7 @@ Fixture definitions (`.qxf`) next to the workspace are always loaded; add more w
 | I009 | info | The definition of a fixture is not in QLC+'s stock library (it comes from your user folder or from the show's folder), so it has to travel with the show. Silent on a computer with no QLC+ library, where nothing can be said. See *Taking the show to another computer* below. |
 | I008 | info | What the show holds that QLC+ 5.2.2 ignores: Position3D palettes and the scenes that use them, locked fixtures, XY pads in floor mode or with only a fixture group, speed dials that set the BPM, EFX with dimmer control. The rest of the show works in 5.2.2. See [[Upgrade Older Shows]]. |
 
-**Intentional FX (D006).** A scene is FX when its own name or the name of any function that contains it (transitively) matches *strob, flash, `*`, punk, macro, program, audio, fx*, or when its ID (or a container's) is allow-listed. A value is neutral when it falls in a capability labelled *No function / No flash / Open / Off / DMX mode* or with preset `ShutterOpen`, or labelled *default*; without capabilities only 0 is neutral.
+**Intentional FX (D006).** A scene is FX when its own name or the name of any function that contains it (transitively) matches *strob, flash, `*`, punk, macro, program, audio, sound, reactive, fx*, or when its ID (or a container's) is allow-listed. A value is neutral when it falls in a capability labelled *No function / No flash / Open / Off / DMX mode* or with preset `ShutterOpen`, or labelled *default*; without capabilities only 0 is neutral.
 
 Findings are deterministic: checks run in ID order, items in document order.
 
@@ -96,6 +96,7 @@ Findings are deterministic: checks run in ID order, items in document order.
 | D016 | Remove the unused function. | no (removes) |
 | D017 | Wrap the scene in a *PANIC RESET* script with the scene's name: stop every function, start the scene (renamed `… (state)`), stop itself; the scene's buttons now run the script. | yes |
 | D019 | Remove the reference to the missing palette or group (the scene keeps its own values). | yes |
+| D026 | Let the fixture continue in the next universe (*Fill*), so it keeps its address instead of QLC+ moving it to address 1. It changes what sits in the next universe, so check D009 afterwards. | no |
 | D027 | Write *Fill*: the channels run straight on, as in QLC+ 5.3.0. Every QLC+ 5 reads it, so the fixture keeps its addresses in every version. | yes |
 
 Fixes run in code order, items in document order; new IDs are `max + 1`, so the same input and selection give the same file. The report lists every change, what was selected but could not be fixed, and what is still open after the fix. Removals can make other functions unused: run the Doctor again on the result.

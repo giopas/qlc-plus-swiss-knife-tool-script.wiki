@@ -48,6 +48,10 @@ Swiss Knife follows QLC+ up to version **5.3.1**. Two things changed in the file
 - **Pages have no number in the file.** Swiss Knife gives each page one when it opens the show, so every tool finds its pages as before. Nothing to tick.
 - **Fixtures that cross universes have a setting with two choices**, *Pixel* (whole heads only) and *Fill* (straight on). The step above writes *Fill* where the old setting would now give other addresses.
 
+When nothing in the show reads differently in QLC+ 5.3.1, the screen says **Ready for QLC+ 5.3.1** at the top. A fixture that runs past channel 512 is listed under the cross-universe step and fixed in the [[Workspace Doctor]] (D026), because that choice changes the next universe.
+
+The file keeps its page numbers and its version line. QLC+ 5.3.1 ignores the page numbers, QLC+ 5.2.2 and 5.3.0 need them, and QLC+ writes its own version the first time you save the show there.
+
 When a show was saved by a QLC+ newer than 5.3.1, the screen says so at the top. The steps still work; check the result in QLC+.
 
 ## What it doesn't do
