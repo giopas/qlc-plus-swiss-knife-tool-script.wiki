@@ -53,7 +53,7 @@ The bar above the plan changes only the drawing, never the show:
 
 - **Meshes** and **Fixtures** show or hide each kind in both views.
 - **On top** says which kind is drawn over the other. Choose *Fixtures* to click a fixture that sits inside a truss or behind a riser, *Meshes* to grab the mesh instead.
-- **Where they point** draws a rough beam from every fixture, or only from the selected ones, or none. The beam follows the fixture's tilt, pan and roll and the lens of its definition (25° when the definition gives none). On the plan you also see the spot where it lands on the floor; a beam that does not reach the floor is drawn 4 m long. The dashed line is the middle of the beam. It is a guide for aiming, not a light simulation: QLC+'s 3D view is the place to check the real look.
+- **Where they point** draws a rough beam from every fixture, or only from the selected ones, or none. The beam follows the fixture's tilt, pan and roll, turned the way QLC+ turns them in its 3D view, and the lens of its definition (25° when the definition gives none). On the plan you also see the spot where it lands on the floor; a beam that does not reach the floor is drawn 4 m long. The dashed line is the middle of the beam. It is a guide for aiming, not a light simulation: QLC+'s 3D view is the place to check the real look.
 
 The fixture list shows the rotation of each fixture (↻ tilt/pan/roll) when it is not zero. Your choices are remembered on this computer.
 

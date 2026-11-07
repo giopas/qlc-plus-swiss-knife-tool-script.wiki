@@ -86,6 +86,8 @@ On the right, where the computer is:
 
 *Propose* gives two or three alternatives and keeps the best one. Each card says how much cable, the longest hop, how many crossings and adapters, and what is missing.
 
+The plot shows the stage's width over its back edge and its depth on one side. The bar over the plot says the stage size too, with a link to [[Stage and Meshes]] to change it there (that changes the show in progress). A stage size set for tonight only is marked *(tonight)*.
+
 | Computer | Alternatives |
 |---|---|
 | Where I stand | the splitter on stage, the splitter at the computer, one daisy chain, and wireless to the stage when the kit has a pair |
