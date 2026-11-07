@@ -15,7 +15,7 @@ For fine hand work (moving a single item by a fraction of a second) QLC+'s own S
 
 1. Open the show, then **Song Builder** in the side menu (group 4, Run the show).
 2. Give the Show a name (it is the name of the Show the tool makes, usually the song's). Choose **Lengths in**: *Seconds*, *Bars* or *Beats*. It is one choice for the whole song (you do not mix them). For bars and beats fill in the **BPM** (and the beats per bar, 4 by default).
-3. **Music** (optional): leave it on *no music* for a song with no track, pick a sound function already in the show, or choose *music file by path* and type the path. The length of a `.wav` and most `.mp3` files is read from the file; otherwise type it (for example `3:45`). The music is one track and is never cut. No recording yet, or a band that plays to a click? Press **Make a click track** (see below).
+3. **Music** (optional): leave it on *no music* for a song with no track, pick a sound function already in the show, or choose *music file by path* and press **Browse…** to pick the file (or type its path). A file in the show's folder is written as its name only, the way QLC+ does it, so the show and its music can move together; a name on its own is looked for next to the show. The length of a `.wav` and most `.mp3` files is read from the file; otherwise type it (for example `3:45`). The music is one track and is never cut. No recording yet, or a band that plays to a click? Press **Make a click track** (see below).
 4. One row for each part of the song:
    - **Part**: its name. Rows with the same name share a track, as in a hand-made Show.
    - **Look**: click the box and pick a scene or chaser from the same list as in the Setlist Manager (search, type filter, button and description).
