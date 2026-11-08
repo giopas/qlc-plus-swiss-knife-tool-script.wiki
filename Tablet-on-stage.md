@@ -157,7 +157,9 @@ With several lists the page has tabs, and it switches to the list that just move
 
 ⛶ makes the page full screen on Android. On an iPad, add the page to the home screen instead. A triple tap on the title shows the last 30 messages from QLC+, which helps when something does not move.
 
-Set a long screen timeout on the tablet. A page served over plain `http` cannot keep the screen on by itself.
+The page keeps the tablet's screen on. It plays a tiny silent video in a loop, and phones and tablets do not dim or lock the screen while something plays. Browsers only allow this after a tap, so touch the page once after it opens. ☀ in the corner means the screen stays on; tap it to turn this off (☾) and tap again to turn it back on. The tablet remembers your choice.
+
+Keep the tablet on its charger during a show. The computer running QLC+ must not go to sleep either: on a Mac, run `caffeinate -dis` in Terminal for the length of the show.
 
 In Control mode *Previous*, *Stop* and *Next* sit at the bottom. With the default safety hold, hold *Previous* or *Next* for 0.6 s and *Stop* for 1.2 s; with the hold off, tap *Previous* or *Next* (see *Safety hold* above).
 
@@ -222,6 +224,7 @@ The Wi-Fi adapter has to support access-point mode; most laptop adapters do (`iw
 - [ ] A press on the pedal moves the highlight at once.
 - [ ] Tablet Wi-Fi off and on: the page comes back by itself.
 - [ ] Quit QLC+ and start it again: the page comes back by itself.
+- [ ] Touch the page once and leave the tablet alone for longer than its screen timeout: the screen stays on (☀ in the corner).
 - [ ] Two hours with the screen on: the page and QLC+ still agree.
 
 ## Asking Claude
