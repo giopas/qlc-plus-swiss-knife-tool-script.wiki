@@ -40,12 +40,14 @@ The first CueList opens by itself, **with the songs it already plays**. Each ste
 - **Paste a plain-text setlist**, one song per line.
 - Use **Load setlist…** to open a setlist `.txt` you saved earlier (see *Setlist files* below).
 
+Loading or pasting a setlist into a slot that already has songs keeps their functions: a song with the same name keeps its function, fades and hold, and the file brings the order, new songs and BPMs (`Song | 128 BPM`). Songs still without a function are auto-matched right away; the status line says how many kept their function, how many were matched and how many are left.
+
 Reorder rows with the ▲/▼ buttons, and add or remove rows as you need.
 
 ### 3. Assign functions
 For each song, pick the matching QLC+ function from the pool:
 
-- **Auto-match** runs a four-stage fuzzy matcher (exact, substring, token, fuzzy) and maps all unassigned songs in one click. When both exist, it prefers base functions over existing clones.
+- **Auto-match** runs a four-stage fuzzy matcher (exact, substring, token, fuzzy) and maps all unassigned songs in one click. When both exist, it prefers base functions over existing clones, and a song that matches a copy from an earlier Apply gets the function the copy was made from.
 - **Manual**: select a song, then click a pool function (or press ◀ Assign).
 - **Bulk assignment**: `Ctrl+click` (⌘+click on macOS) toggles songs in a multi-selection, and `Shift+click` selects a range. Clicking a pool function then assigns it to **all selected songs at once**, and ✕ Clear Song clears them all.
 
