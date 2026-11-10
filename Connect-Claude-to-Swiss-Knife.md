@@ -1,8 +1,10 @@
 # Connect Claude to Swiss Knife
 
-> **In one minute.** Connect Claude to Swiss Knife once, and you can ask Claude in plain words to work on your shows: open a show, run the Doctor, shrink a rig, build looks, write the Dictionary. Claude uses the same tools you do, on the folders you list, and it saves new files only. Example: *Open Festival_14fix, run the Doctor and fix what is safe, save it as a new file.*
+> **In one minute.** Connect Claude to Swiss Knife once, and you can ask Claude in plain words to work on your shows: start a new show from a list of fixtures, open a show, run the Doctor, shrink a rig, build looks, write the Dictionary. Claude uses the same tools you do, on the folders you list, and it saves new files only. Example: *Open Festival_14fix, run the Doctor and fix what is safe, save it as a new file.*
 
 *New in 2.9.* Once Claude is connected, you can ask it in plain language to work on your shows, and it uses the Swiss Knife tools to do it. It can open a show, run the Doctor, shrink a rig, port functions from another show, build looks and chasers, edit the Virtual Console, turn a setlist into a chaser, compare two shows, and write the Dictionary descriptions for your functions. The result is always saved as a new file.
+
+*New in 3.19.* Claude can also start from nothing. Tell it which fixtures you have, and it finds their definitions, makes the patch, the groups, the functions and the Virtual Console (the same show the [[Quick Start]] makes) and saves it as a new file. The folder can be empty, or not exist yet: Claude makes it inside a folder you shared. Then it carries on with the other tools, as with any show.
 
 You do not need to know what MCP is. It is the way Claude Desktop (or Claude Code) starts Swiss Knife in the background and asks it to do things. You set it up once.
 
@@ -17,7 +19,8 @@ You do not need to know what MCP is. It is the way Claude Desktop (or Claude Cod
 Through this connection Claude gets two things: the folders you list, and the Swiss Knife tools. Nothing else on your computer is reachable this way. It cannot browse your disk, run commands, open other programs or use the network on your behalf.
 
 - **Folders.** Claude can open `.qxw` files (and the other shows and dictionary files a tool asks for) only inside the folders you chose, and their subfolders. A path outside them is refused, including paths that try to climb out with `../`.
-- **Writing.** The only things written are new files: the show (`Show_v2.qxw`, then `_v3`), its report, its recipe, and a dictionary `.txt`. An existing file is never overwritten or deleted, so the show you opened stays as it was.
+- **Writing.** The only things written are new files: a show made from scratch (`Club_night_v1.qxw`) with the fixture definitions QLC+ does not have next to it, the show (`Show_v2.qxw`, then `_v3`), its report, its recipe, and a dictionary `.txt`. When you ask for a new show in a folder that does not exist yet, that folder is made, always inside one you shared. An existing file is never overwritten or deleted, so the show you opened stays as it was.
+- **QLC+'s fixture library.** To find a fixture by name, Claude can look through the definitions that come with QLC+ and the ones you made in QLC+'s Fixture Editor. It only reads them and never changes them.
 - **Reading.** Claude does not receive the raw file. It receives what the tools answer: names, counts, findings, short facts about each function. Those answers become part of your conversation with Claude, the same as anything you paste into a chat.
 - **Same checks as the window.** A change that would leave the Doctor with new errors is refused here too, and Claude is told why.
 - **Undo.** Every change is a step in the [[Show in Progress]] History, so it can be undone, and the recipe can replay the whole session to the same file.
@@ -98,6 +101,12 @@ Name the show, say what you want, and say whether Claude should save. Adding *"s
 
 Claude lists the findings, applies the fixes, reports the counts before and after, and saves `Festival_14fix_v2.qxw` with its report.
 
+**Start a show from scratch**
+
+> In my Shows folder, make a new show called Club night: four RGB PARs from Generic, two Eurolite slim spots hanging at 3 metres, and a stage 8 by 5 metres. Put the PARs in a group called Front. Show me the patch before you create it.
+
+Claude looks the fixtures up, tells you which definition and mode it picked, and shows you the patch. When you say OK it writes `Club_night_v1.qxw`. You can go on straight away: *"Now add a warm look and a blue look with buttons, then save."*
+
 **Make a smaller rig for a smaller venue**
 
 > Open Festival_14fix. I only have six fixtures at the pub: 6, 7, 8, 9, 11 and 12. Show me what would be removed, then do it, rename fixture 6 to "DR: Drums", fix what the Doctor finds, and save.
@@ -132,7 +141,7 @@ Claude writes only what the names and the structure support. Read the table befo
 
 ## Ready requests and Claude's guide
 
-The connection offers Claude Desktop a few ready requests: *Write the Dictionary of a show*, *Check and fix a show*, *Adapt a show to fewer fixtures*, *Buttons for looks that have none* and *A tablet page for the stage* (the [[Tablet on stage]]). Each asks for the show (and for the smaller venue, the fixtures to keep) and fills in the rest.
+The connection offers Claude Desktop a few ready requests: *Start a new show from scratch*, *Write the Dictionary of a show*, *Check and fix a show*, *Adapt a show to fewer fixtures*, *Buttons for looks that have none* and *A tablet page for the stage* (the [[Tablet on stage]]). Each asks for the show (for a new show, the fixtures and the folder; for the smaller venue, the fixtures to keep) and fills in the rest.
 
 Claude also has a `guide` tool. It answers with the arguments, the answer and an example for any tool, and with the usual sequences of tools for a job. Claude reads it when it is unsure how to call a tool, so you do not need to explain the tools yourself. The same text is on the wiki page [[Claude Tools]].
 
