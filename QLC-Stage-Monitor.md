@@ -47,7 +47,11 @@ Like Swiss Knife, the app is not signed, so the system asks once (see [[Installi
 
 Swiss Knife finds the app in these places: next to Swiss Knife, in Applications (macOS), in your programs folder (Windows), next to Swiss Knife's folder or in `~/.local/share/QLC-Stage-Monitor` (Linux). Swiss Knife run from the sources starts the app from the same sources (`python3 qlc_stage_monitor.py`), so the two always match.
 
-Swiss Knife's *Update and restart* updates Swiss Knife only. Download the new QLC+ Stage Monitor from the same release.
+## Updates
+
+The app checks for a newer version once at start, as Swiss Knife does: one request to GitHub, nothing about you or your shows. When a newer version is out, a card at the top says so. **Update and restart** downloads the app for your computer, checks it against the release's `SHA256SUMS`, and after the app quits swaps it and starts the new one, on the same folder. **Open the release page** is there too. *Check for updates* at the bottom of the window switches the check off; *Check now* asks again.
+
+Each app updates only itself: Swiss Knife's *Update and restart* updates Swiss Knife, and this one updates QLC+ Stage Monitor. Both come from the same release, so update both when you update one. Run from the sources, the card says to use `git pull`.
 
 ## If it does not work
 
