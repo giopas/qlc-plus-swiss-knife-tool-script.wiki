@@ -79,6 +79,8 @@ Add `&who=Guitar` to any of them to show only the guitarist's line. On the **Pag
 
 On the **Send to the tablet** tab, export the page and serve it. The tab lists the address and a QR code for each view. Point the tablet's camera at the code and the right page opens. The code is made on the computer, so no network is used to make it.
 
+**At the gig, QLC+ Stage Monitor does this job.** *Open in QLC+ Stage Monitor* hands the exported folder to the companion app: it serves the page, says whether QLC+ is ready, shows the addresses and QR codes and prints the setlist, while Swiss Knife can stay closed. See [[QLC Stage Monitor]]. When the app is not installed, the button reads *Get QLC+ Stage Monitor* and **▶ Serve** works as before.
+
 The old name of the Live monitor was the Stage Monitor, and the sections below keep that name.
 
 ## Use the live monitor
@@ -91,7 +93,7 @@ The old name of the Live monitor was the Stage Monitor, and the sections below k
 4. On the right: the title, the text size (S to XL), the colours, whether to show the next cue, the time, step numbers and step notes, and the ports (QLC+ 9999, the page 8080).
 5. *Preview* opens the page in your browser, connected to the QLC+ on this computer. From the app's own window it opens your default browser; from a browser tab it opens a new tab in that browser.
 6. *⤓ Export the page* writes a `stage_monitor` folder next to the show (or in the folder you choose): `index.html`, `serve_stage.py` and **Start Stage Monitor**, the file you double-click at the gig (`.command` on macOS, `.bat` on Windows, `.sh` on Linux). *Show the folder* opens it. See *Exporting again* below for what happens when the folder already has a page.
-7. *▶ Serve* shares the folder on the network. The screen shows this computer's addresses and the full address to type on the tablet, for example `http://192.168.2.1:8080/`.
+7. *Open in QLC+ Stage Monitor* opens the folder in the companion app ([[QLC Stage Monitor]]), which serves it and checks QLC+. Or *▶ Serve* shares the folder from Swiss Knife itself. Either way you get this computer's addresses and the full address to type on the tablet, for example `http://192.168.2.1:8080/`.
 
 Your choices are kept in `<show>.stage.json` next to the show, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share them. Lists are matched by widget ID: after you change the show, the screen names the lists that are gone and the new ones, and the next export keeps your labels.
 

@@ -15,6 +15,7 @@ Open the [latest release](https://github.com/giopas/qlc-plus-swiss-knife-tool-sc
 | Windows 10 / 11 | `QLC-Swiss-Knife-<version>-windows-x64-setup.exe` (installer) or `…-windows-x64.zip` |
 | Linux | `QLC-Swiss-Knife-<version>-linux-x64.tar.gz` |
 | Claude Desktop (optional) | `QLC-Swiss-Knife-<version>-claude.mcpb` |
+| QLC+ Stage Monitor (optional companion app) | `QLC-Stage-Monitor-<version>-…` for each computer, see [[QLC Stage Monitor]] |
 
 On macOS, open the `.dmg` and drag *QLC Swiss Knife* to *Applications*. On Windows, run the `-setup.exe` (no administrator needed, with a Start menu entry and an uninstaller in *Apps & features*), or unzip the `.zip` anywhere and run `QLC Swiss Knife.exe`. On Linux, unpack the archive and run `QLC-Swiss-Knife`, which opens in your browser.
 
