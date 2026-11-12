@@ -22,13 +22,13 @@ Swiss Knife is a toolkit for QLC+ 5 workspace files (`.qxw`). You open your show
 
 ## How the screens work
 
-The side menu and the cards on the Start screen use the same six groups, numbered 1 to 6. Hovering a card lights up its tools in the menu.
+The side menu and the cards on the Start screen use the same six groups, numbered 1 to 6. Hovering a card lights up its tools in the menu. Under the tools, **Settings** folds open: the files in use, the colours (dark, grey or light), the language, the update check, **Connect to Claude** and the session file. It stays open or closed as you leave it.
 
 Every tool works on the [[Show in Progress]]. Every screen follows the same layout: a short description at the top with a **?** that opens the tool's page in this wiki, the work area, and the main button at the bottom right, usually **✓ Apply to the show**. A footer next to the button says what Apply will change, for example *Apply will −6 fixtures · −11 functions · ✓ no new Doctor errors*.
 
 For jobs that need several tools, the Start screen offers guided routes: *New show*, *Adapt a show to a new venue*, *Get ready for the gig*, *Finish a QLC+ wizard show*, *Upgrade a show to QLC+ 5.3* and *Do it again with a profile*. A route lists its steps above the tools. You can take any step in any order. See [[Show in Progress#guided-routes]] and [[Show Profiles]].
 
-**⌘K** (Ctrl+K on Windows and Linux) opens *Go to…*. Type a few letters to open a tool or run an action: undo, History, save, a route, a saved profile, the Doctor's check, the theme or this tool's help.
+**⌘K** (Ctrl+K on Windows and Linux) opens *Go to…*. It lists the tools you used last at the top. Type a few letters to open a tool or run an action: undo, History, save, a route, a saved profile, the Doctor's check, the colours or this tool's help.
 
 ---
 

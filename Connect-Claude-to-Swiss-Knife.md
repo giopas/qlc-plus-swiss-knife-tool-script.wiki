@@ -30,7 +30,7 @@ You can narrow or end this at any time: change the folders in Claude Desktop und
 ## Set up (Claude Desktop, one click)
 
 1. Install Swiss Knife and start it once, from the place where you keep it (on a Mac, the Applications folder). It leaves a small note for Claude saying where it is, so Claude still finds it after an update or a move.
-2. In Swiss Knife, open **Connect to Claude** in the left menu and click **⬇ Connect Claude Desktop**.
+2. In Swiss Knife, open **Settings** at the bottom of the side menu, click **Connect to Claude**, then **⬇ Connect Claude Desktop**.
 3. Claude Desktop opens an install window for QLC+ Swiss Knife. Under *Folders with your shows*, add the folder or folders where you keep your shows, then click **Install**.
 4. Open a new chat and ask: *"Which shows do you see in my Swiss Knife folders?"*
 
@@ -181,7 +181,7 @@ Every tool, with its arguments and an example, is on [[Claude Tools]]. In short:
 
 ## Is this computer online?
 
-The dot beside **Connect to Claude** and **Check now**, and in the Connect to Claude card, says whether Claude can be reached:
+The dot beside **Connect to Claude** and **Check now** (under **Settings** in the side menu), and in the Connect to Claude card, says whether Claude can be reached:
 
 | Dot | Means |
 |---|---|

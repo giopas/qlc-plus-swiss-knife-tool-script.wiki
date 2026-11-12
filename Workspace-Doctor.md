@@ -128,7 +128,7 @@ QLC+ 5.3.0 rewrites script commands when it saves a workspace: `stopfunction:6` 
 
 A `.qxw` names each fixture's manufacturer, model, mode and channel count, but it does not carry the definition. QLC+ looks for it in its stock library, in the user folder, and next to the workspace as `<Manufacturer>-<Model>.qxf`. On another computer a custom definition is missing, and QLC+ opens the fixture as a generic dimmer.
 
-**Take the show elsewhere (.zip)…** (in the footer here and in [[Show Paperwork]]) saves one zip with:
+**Take the show elsewhere (.zip)…** (in the bar above the findings here, and in the footer of [[Show Paperwork]]) saves one zip with:
 
 - the show in progress;
 - every definition that is not in QLC+'s stock library, saved under the name QLC+ looks for next to a workspace, so the show loads with no copying;

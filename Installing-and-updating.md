@@ -34,7 +34,7 @@ Each release has a `SHA256SUMS` file. In a terminal, run `shasum -a 256 -c SHA25
 
 ## Updates
 
-Once at start, Swiss Knife asks GitHub which version is the latest. It sends one request, with nothing about you or your shows. If a newer version is out, a badge **⬆ vX.Y.Z available** appears in the header, and clicking it shows the release notes. **Check now**, under the menu next to *Check for updates*, asks again right away. If a check fails, the reason is shown under the menu.
+Once at start, Swiss Knife asks GitHub which version is the latest. It sends one request, with nothing about you or your shows. If a newer version is out, a badge **⬆ vX.Y.Z available** appears in the header, and clicking it shows the release notes. **Check now**, under **Settings** at the bottom of the side menu, next to *Check for updates*, asks again right away. If a check fails, the reason is shown there.
 
 - **Packaged app**: **⬇ Update and restart** downloads the file for your computer and checks it against the release's `SHA256SUMS`. After Swiss Knife quits, it swaps the app and starts the new one. The old version stays next to it as `….old` until the new one has started. On macOS the update comes as a `.tar.gz`, while the `.dmg` is for the first install. Save the show first: the app asks if there are unsaved changes.
 - **Run from the sources**: the card says `git pull`, and then you restart.

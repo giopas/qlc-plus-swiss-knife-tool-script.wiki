@@ -30,7 +30,7 @@ Each effect is a card. It says what it makes ("12 looks, 3 colours × 4 groups")
 
 **Will add**, on the right: the stage seen from above, with your lights lit by the colour looks; what Apply will add (looks, chasers, movement effects, matrices, buttons), worked out by the server as you tick, with the Doctor's verdict; where the buttons go; the folder and the names.
 
-**✓ Add to the show** (bottom right) puts it all in the show in progress as one step you can undo. *Export a copy…* saves it as a separate file instead.
+**✓ Apply to the show** (bottom right) puts it all in the show in progress as one step you can undo. *Export a copy…* saves it as a separate file instead.
 
 ## Colour looks
 
@@ -74,7 +74,7 @@ The swing is worked out from each fixture's pan and tilt range, so a 50° circle
 
 **Rainbow**, **Split colour**, **Ambient loop**, **Strobe chase** and **Pulse** are chasers with a ready recipe. **Edit…** on a ticked card opens the **effect panel** to change it; **+ New chaser** (in *Your chasers*) builds one of your own on any group.
 
-**Cancel** and **Keep these settings ›**, in the footer, close the panel; the settings go into the show only with **✓ Add to the show**. Inside a guided route, the route's second row shows *Looks, in Look Builder › Rainbow*; click the tool's name to go back without keeping the changes.
+**Cancel** and **Keep these settings ›**, in the footer, close the panel; the settings go into the show only with **✓ Apply to the show**. Inside a guided route, the route's second row shows *Looks, in Look Builder › Rainbow*; click the tool's name to go back without keeping the changes.
 
 The panel shows the basics:
 
@@ -131,7 +131,7 @@ When Claude is connected (see [[Connect Claude to Swiss Knife]]), describe what 
 1. Open the show and go to **Look Builder**. The groups show what they can do: the PARs mix colours, the moving heads move.
 2. Click **Concert** under *Start from*. Swiss Knife ticks the effects the wizard ticks for a concert and gives each to the groups it suits.
 3. Read **Will add** on the right. It lists the looks, chasers, effects and buttons, and the Doctor's verdict.
-4. Click **Add to the show**. It is one step in the History.
+4. Click **Apply to the show**. It is one step in the History.
 5. Open QLC+ and look at the console page of each group.
 
 ## If it does not work

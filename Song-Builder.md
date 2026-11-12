@@ -54,7 +54,7 @@ The **coloured bar** under the table follows every key you type: one segment per
 
 ### Build
 
-The line beside **Build the Show** says what is left to do (a name, a look for a part) or that the song is ready. **Build the Show** adds the Show to the show in progress as one step in the History, so Undo works. Build again after a change: the tool **replaces** the Show it made and the copies it made for it, and a copy the Setlist Manager plays is updated too. Then assign the Show to the song in the Setlist Manager and leave the cue on **Wait for the pedal**.
+**Build the Show** sits at the bottom right like Apply on the other tools. It waits for a name, and says so beside it. The line next to it says what is left to do (a look for a part) or that the song is ready. **Build the Show** adds the Show to the show in progress as one step in the History, so Undo works. Build again after a change: the tool **replaces** the Show it made and the copies it made for it, and a copy the Setlist Manager plays is updated too. Then assign the Show to the song in the Setlist Manager and leave the cue on **Wait for the pedal**.
 
 ## Make a click track
 

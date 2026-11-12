@@ -61,7 +61,7 @@ For each one, type the **Name**, tick its fixtures (or select them in the views 
 
 ![The Rainbow in the effect panel: the route's second row shows where you are](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/tutorial/05-looks-effect.png)
 
-5. On the right (**Will add**), check the counts and the Doctor's verdict. **On the console** is *A page per group, like the QLC+ wizard*, on a page called *Looks*. Click **✓ Add to the show**, then **Go on: 6 Console ›**.
+5. On the right (**Will add**), check the counts and the Doctor's verdict. **On the console** is *A page per group, like the QLC+ wizard*, on a page called *Looks*. Click **✓ Apply to the show**, then **Go on: 6 Console ›**.
 
 ## 6 · Console: VC Visual Editor
 
