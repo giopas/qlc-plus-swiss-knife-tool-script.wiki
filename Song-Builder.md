@@ -1,6 +1,6 @@
 # Song Builder
 
-Build a song's **Show** from a table, as a list of parts, and not by dragging boxes on a timeline. The result is one Show with the whole song, music included. In the Setlist Manager that Show is one cue for the song, so the cue-per-section problem does not arise.
+Build a song's **Show** from a table, as a list of parts, and not by dragging boxes on a timeline. The result is one Show with the whole song, music included, and a click track beside it if you want one. In the Setlist Manager that Show is one cue for the song, so the cue-per-section problem does not arise.
 
 ![The Song Builder with the demo song: parts, lengths in bars, and the coloured bar](https://raw.githubusercontent.com/giopas/qlc-plus-swiss-knife-tool-script/main/screenshots/25-song-builder.png)
 
@@ -22,16 +22,22 @@ Open the show, then **Song Builder** in the side menu (group 4, Run the show). T
 - **Tempo (BPM)** and **Time** (4/4 by default). Leave the tempo empty for a song without one.
 - **Count lengths in**: *Bars*, *Beats* or *Seconds*, one choice for the whole song. When you type a tempo into a new song, it switches to bars by itself.
 
-### 2. Music
+### 2. Music and click
 
-One choice:
+The music, one choice:
 
 - **No music**: the Show is as long as its parts.
 - **A sound file…**: press **Browse…** and pick it (or type its path). A file in the show's folder is written as its name only, the way QLC+ does it, so the show and its music can move together. A box for the length only appears when the file's length can't be read, or the file isn't on this computer.
-- **A click track, made for this song**: pick the click sound and press **Make the click track** (see below).
 - **A sound already in the show**, listed by name.
 
 The line under it says what was found, for example *Found, 0:32.0 long*.
+
+Once there is music, two more things appear:
+
+- **Find the tempo** listens to the music and fills in the **Tempo (BPM)** of block 1 and **First beat at**. See [Find the tempo](#find-the-tempo) below.
+- **First beat at**: where bar 1 starts in the music, for example `0:01.250`. Most recordings don't start on the beat at 0:00. The first part still starts at 0:00 and also covers the time before the first beat; its length, and every bar and beat after it, count from the first beat. Leave it empty when the music starts on the beat.
+
+Under it, tick **Click track** for a click beside the music, on a track of its own. See [Make a click track](#make-a-click-track).
 
 ### 3. Parts
 
@@ -58,13 +64,37 @@ The **coloured bar** under the table follows every key you type: one segment per
 
 ## Make a click track
 
-Choose **A click track, made for this song** in block 2, pick the sound (**Beep**, **Wood block** or **Soft tick**) and press **Make the click track**. It writes a sound file with a click on every beat and a louder one on the first beat of each bar, next to the show, and uses it as the music. It follows the tempo of each part: where a part changes the tempo, the click changes too, starting on the first beat of a bar. It lasts as long as the parts, or the music if that is longer. Fill in the tempo and the lengths first, and make it again after you change them.
+Tick **Click track** in block 2, pick the sound (**Beep**, **Wood block** or **Soft tick**) and press **Make the click track**. It writes a sound file with a click on every beat and a louder one on the first beat of each bar, next to the show. The click goes on a track of its own called *Click*, beside the music, so the band hears the song and the drummer hears the click as well. With no music, the click is the only sound of the song.
+
+- It follows the tempo of each part: where a part changes the tempo, the click changes too, starting on the first beat of a bar.
+- It starts on the **first beat**. Before it, the clicks are counted back from the first beat at the same tempo, so a pick-up before bar 1 has its click too.
+- It lasts as long as the parts, or the music if that is longer.
+- Fill in the tempo, the first beat and the lengths first, and make it again after you change them. The bar says so when the click is shorter than the song.
+
+### The click on its own output
+
+The **output** box next to it takes the name of a sound device, for example the interface that feeds the drummer's in-ear monitors. QLC+ then plays the click there and the music on its main output. Use the name exactly as QLC+ shows it in its **Audio** editor (the list offers the outputs already used in this show). Leave it empty for QLC+'s main output.
+
+If that device is not connected when the show runs, QLC+ plays the click on the main output instead, without a warning, and the audience hears it. The [[Workspace Doctor]] lists every sound sent to an output of its own (I010) so you remember to check it at the venue. Two separate sound devices each keep their own time, so on a long song the click and the music can drift apart by a few milliseconds: try a full song once.
+
+## Find the tempo
+
+**Find the tempo** in block 2 listens to the music and proposes two numbers: the tempo and the first beat. It fills them in; nothing is built until you press **Build the Show**.
+
+- Check them by ear: make the click track and play the song in QLC+ with the click (see below).
+- A tempo can come out at half or double the real one. The line under the music offers both: click one to use it instead.
+- *Not sure* means the beat is weak or uneven, for example a song without drums. Check it, or type the tempo.
+- The first beat is usually right to a few milliseconds, but on some songs it lands one beat or one bar off. Change the box if the click's high beat does not fall on the start of the bar.
+- A song that speeds up or slows down (a band not playing to a click) has no single tempo, and no click will stay with it.
+- It reads `.wav`, `.mp3`, `.ogg`, `.flac` and `.aiff`, the first six minutes. An `.m4a` cannot be read: use a copy in another format, or type the tempo.
+
+Finding the tempo needs two add-ons, *numpy* and *soundfile*. The downloaded apps include them. When Swiss Knife runs from its sources without them, the line says so: run `pip install numpy soundfile` and start it again. The rest of the Song Builder works without them.
 
 ## Play it in QLC+ (a quick test)
 
 1. Save the show and open it in QLC+ (5.2.2 or 5.3).
 2. Click **Show Manager** at the top, then click the song's name (the one with the little clapperboard) in the list on the right.
-3. Press the grey **▶** above the timeline. You hear the clicks and the coloured bars light up in turn: the lights change on the beat where each part starts, and everything ends together with the click.
+3. Press the grey **▶** above the timeline. You hear the music and the clicks, and the coloured bars light up in turn: the lights change on the beat where each part starts, and everything ends together.
 4. Press **■** to stop. In the Virtual Console, the setlist cue list plays the same song with its ▶ button.
 
 No sound? Check the Mac's or PC's volume and **Input/Output → Audio** in QLC+, and check that the click file is still where the show says it is (the show remembers its place on this computer).
@@ -83,6 +113,7 @@ Any Show of the open file, not only the ones this tool built, can be shown as th
 ## What it does not do
 
 - It does not cut a music file. QLC+ always plays a sound from its start.
+- It is not a mixer: one music track and one click, with no volumes. QLC+'s Show Manager can add more sounds by hand.
 - It has no timeline to drag. Parts follow each other in the order of the table.
 - A scene's own copy is used only when a fade is set; without fades the Show points to your original scene.
 
@@ -91,5 +122,8 @@ Any Show of the open file, not only the ones this tool built, can be shown as th
 - **"a part has no look".** Click the Look box and pick a scene or chaser from the list.
 - **"needs a tempo".** A song that counts in bars or beats needs the tempo in block 1.
 - **"to the end" says it needs the music.** Choose the music in block 2 first.
+- **The click is a beat or a bar off the music.** Change **First beat at** and make the click track again.
+- **The click comes out of the main speakers.** The output named for the click is not connected, or its name differs from the one QLC+ shows in its Audio editor.
+- **Find the tempo says it needs numpy and soundfile.** Run `pip install numpy soundfile` and start Swiss Knife again, or type the tempo.
 - **The chaser steps setting is missing.** It is only offered when the look is a chaser; a scene has no steps.
 - **The music file is "not found".** A name on its own is looked for next to the show. Press **Browse…** and pick the file again, or type its length in the box that appears to carry on.
