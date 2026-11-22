@@ -8,6 +8,22 @@ The Porter brings the functions **into the [[Show in Progress]]**, as one step y
 
 ---
 
+## Function Porter or QLC+ Fixture Remap?
+
+QLC+ has its own **Fixture Remap** (back in QLC+ 5.2.2). It is the right tool when you stay in the same show and the new lights are the same kind as the old ones. The Porter is for the cases Remap does not cover.
+
+| | QLC+ Fixture Remap | Function Porter |
+|---|---|---|
+| Where | Inside one show | Between two show files, or from another file into the show in progress |
+| What comes along | The whole show | What you tick: console pages, frames or single buttons, functions, fixtures, groups, 3D meshes, with everything they need |
+| Fewer lights than before | One light can go to several, not several to one | Several lights can feed one (*fan-in*), so 14 lights fit into 6 |
+| Lights of another kind | Channels are matched by kind, so an RGB colour has nothing to match on a colour wheel | Looks are translated by what each light can do: colour mixing to the nearest wheel slot, brightness into RGB when there is no dimmer, pan and tilt by angle |
+| Pairing the lights | By hand | Auto-Map by model, by fixture ID or by place on the stage, then by hand |
+| Buttons and controllers | Remapped with the show | Placed on a page of your choice without overlap; key and MIDI clashes solved; the controller's input patch copied |
+| After | A new project file | The Doctor's check, one step in the History you can undo, a report, and a mapping you can save for the next show |
+
+Same show, same kind of light: use Remap. To swap a light for one of another kind, see [[Swiss Knife and QLC#swap-one-light-model-for-another]].
+
 ## Before you start
 
 - Open the show you are bringing things **into**. It is the target, and it is chosen for you.
@@ -43,6 +59,8 @@ Step 3 starts with the mapping. The two stage maps are folded under *Stage maps*
 Each source fixture is sent to one or more target fixtures. The two stage plans at the top are coloured by the mapping. Every target fixture has its own colour, and the source fixtures sent to it share that colour (grey means no target), so you can see at once whether left goes to left.
 
 **Choosing targets.** Click the target box of a row. A drop-down opens with a tick box per target fixture, grouped as *Exact match*, *Same model, different mode* and *Different model (values translated)*, plus *All exact matches* and *None*. Tick as many as you like, and the chosen ones show as chips.
+
+**Save mapping… / Load mapping…** keep the choices of this step in a small file (`<source>_to_<target>.portermap.json`): the targets of each light, the lights not ported, Mirror Pan and the options below. Load it in the next port between the same two rigs. Lights are found by name and ID, so a show that numbers its lights differently still works; lights the file does not know are auto-mapped, and the status line says how many. QLC+'s Fixture Remap cannot reopen a mapping once it is made.
 
 **Auto-Map** has three strategies:
 

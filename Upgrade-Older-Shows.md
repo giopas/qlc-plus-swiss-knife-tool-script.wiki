@@ -6,6 +6,8 @@ Give a show made with **QLC+ 5.0 to 5.2** what QLC+ 5.3 offers. An older show op
 
 It only adds. Nothing is removed, your looks keep every channel, and the whole upgrade is one step in the History you can undo.
 
+The palettes it adds **do not drive the looks you already have**. Those looks keep their own values, so changing a palette in QLC+ does not change them. The palettes are there for new looks and for playing live from the console. See [[Swiss Knife and QLC#palettes-in-short]].
+
 ## Before you start
 
 - An older show open in Swiss Knife.

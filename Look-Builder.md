@@ -118,7 +118,7 @@ Look buttons wear their look's colour. A page that is full says in the report wh
 
 - **Names**: *Plain names* give `Back group · Amber` (no group name for *All fixtures*). The *two-letter prefix* profile gives `BS · Amber` and `PD · Rainbow` (group letter + type letter). A name already used in the show gets ` (2)`.
 - **Folder**: with *a folder per group* (the default), looks go to *<folder>/<group>/Looks* and everything else to *<folder>/<group>/Effects*, like the wizard's folders. Untick it for the old single folder (*<folder>/Looks*, *<folder>/Chasers/<name>*, *<folder>/Matrices*).
-- **Also add QLC+ palettes**: the Dimmer, Shutter, Color and Position3D palettes of [[Upgrade Older Shows|Upgrade to QLC+ 5.3]], for the looks just made, so you can also use them in QLC+ itself.
+- **Also add QLC+ palettes**: the Dimmer, Shutter, Color and Position3D palettes of [[Upgrade Older Shows|Upgrade to QLC+ 5.3]], for the looks just made, so you can also use them in QLC+ itself. These palettes are added beside the looks: the looks Look Builder makes keep their own values, so changing a palette in QLC+ does not change them.
 - An existing **PANIC RESET** script also stops every new look, chaser, movement effect and matrix.
 - New Doctor errors block Apply and the export; *Will add* shows them before you press anything.
 

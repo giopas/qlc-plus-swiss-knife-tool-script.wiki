@@ -75,6 +75,14 @@ Because both buttons work from what is in the show now, they give the same resul
 ### 5. Set the sliders
 Drag the per-group sliders (0 to 200%). **Linked-group mode** (the default) moves all fixtures of the same model and mode together. Untick "Link group" to control each fixture separately.
 
+### Looks that use a Dimmer palette
+
+Shows made by the QLC+ 5.3 Show Wizard build most looks as **palette looks**: the look names a fixture group and a Dimmer palette (*Dimmer Full*, *Dimmer Half*), and holds no level of its own. When such looks use a light you scale, a bar under the toolbar says so, for example *6 looks take their dimmer from a Dimmer palette (Dimmer Full, Dimmer Half)*.
+
+- **By default they stay as they are.** The sliders change the levels stored in scenes, and these looks store none.
+- **Tick *Also scale the Dimmer palettes*** to make them follow. When only the lights you scale use a palette, the palette itself is scaled. When other lights share it, Swiss Knife makes a scaled copy, for example *Dimmer Full 70%*, and only the looks of the scaled lights use it. The other lights keep the original.
+- **A look that mixes lights at different levels** (an *All fixtures* group with PARs at 70% and spots at 100%) stays as it is. The bar counts these looks. Change them in QLC+, or give the lights the same level.
+
 ### 6. Preview and export
 A live counter shows **how many scenes and channel values will change** before you commit, and the footer next to the button sums it up. It warns when values would go above full (they stay at 100%) or when lit values would go dark. **✓ Apply to the show** scales the scenes of the show in progress, and *Export a copy…* writes a separate file through a Save dialog. The *How it works* line under the toolbar opens a short help.
 
@@ -94,6 +102,20 @@ A live counter shows **how many scenes and channel values will change** before y
 
 ---
 
+## Brightness, palettes and channel modifiers
+
+QLC+ has two tools of its own that can do part of this job. Each fits a different case.
+
+| You want | Use |
+|---|---|
+| The show was made with palettes (the Show Wizard), and every look should follow one level | Change the **Dimmer palette** in QLC+. Every palette look that uses it follows. Or tick *Also scale the Dimmer palettes* here. |
+| A fixed output trim on some lights, without changing the show, that you can take off at any time | A QLC+ **channel modifier**: a curve on the light's dimmer channel, applied just before the signal goes out. Make it in QLC+'s channel modifier editor. QLC+ keeps your own curves as files on that computer, so copy them when you move the show. Swiss Knife does not make channel modifiers. |
+| The scenes store their own levels (older shows, hand-built shows), one slider per light model or group, a history of earlier changes and a limit for the brightest scene | **Brightness**, this tool. |
+
+See [[Swiss Knife and QLC]] for the other tools.
+
+---
+
 ## Notes
 
 - Scaling works on values and is clamped to the DMX range (0 to 255). Repeated exports from the *same source file* give the same result.
@@ -109,4 +131,4 @@ A live counter shows **how many scenes and channel values will change** before y
 
 ## Words used here
 
-New to a word? [[Words used here]] explains each one in a sentence. On this page: scene, channel, dimmer, fixture definition.
+New to a word? [[Words used here]] explains each one in a sentence. On this page: scene, channel, dimmer, fixture definition, palette, palette look, channel modifier.

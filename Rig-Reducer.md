@@ -4,6 +4,10 @@
 
 Build a show for a **smaller rig** from the big one. You keep the fixtures you'll have and remove the others, and everything that used them is cleaned up. You can also re-patch the kept fixtures. The result goes into the [[Show in Progress]], and the file you opened is never changed.
 
+## Why not delete the lights in QLC+?
+
+You can, and for one or two lights it is quick. QLC+ removes the light from the patch, but what used it stays: scenes with nothing left in them, chasers whose steps play empty scenes, buttons that do nothing, sliders with no channels. You then find and remove them by hand. QLC+'s Fixture Remap does not help here, because it needs somewhere to send every light. Rig Reducer removes the lights **and** everything that depended on them (the table below), then the Doctor checks the result. See also [[Swiss Knife and QLC]].
+
 ## Before you start
 
 - Open the big show first.

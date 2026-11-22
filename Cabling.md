@@ -6,6 +6,8 @@
 
 Plans the DMX cables of the show with the kit you own: which splitter output feeds which fixtures, in what order, which cable goes where, which adapters and terminators you need, and what is missing. It ends with a cabling plot, a pick list for the bag, a label for each cable and a load-in order for the crew.
 
+Cabling is for small and medium rigs and the kit you own. It is not a CAD lighting plot: in professional work, tools such as Vectorworks Spotlight draw the rig, and the MVR and GDTF formats carry it between programs. QLC+ itself does not plan cables. See [[Swiss Knife and QLC]].
+
 Swiss Knife only reads the show. The plan is kept in `<show>.cabling.json` next to it, without the version number, so `Gig_v7.qxw` and `Gig_v8.qxw` share it. Your kit is kept in Swiss Knife's settings and every new plan starts from a copy of it.
 
 The idea of a planner came from a cheap DMX splitter, bought to stop running one long daisy chain around the stage. The interface (an Enttec DMX USB Pro) has a 5-pin output. The splitter and the fixtures are 3-pin, and the splitter has no termination switch. Cabling knows none of those products by name. It knows **sockets**: in, out or thru, 3-pin or 5-pin (or RJ45, USB, radio), male or female. That is enough for it to see that a 5-pin plug needs an adapter and that a splitter without a switch needs a terminator on its thru.

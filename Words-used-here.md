@@ -44,7 +44,10 @@ The words are grouped by what they are about. Use your browser's search to find 
 | **Effect** | A moving pattern made by QLC+, such as colours running along a row of lights. Swiss Knife also calls these looks when it builds them. |
 | **Script** | A short list of commands QLC+ runs once. PANIC RESET is a script. |
 | **Fixture group** | A name for several fixtures that belong together, such as *Front* or *Drums*. A look can then address the group. |
-| **Palette** | A saved colour or position in QLC+ 5.3 that many scenes can share. Change the palette and every scene that uses it follows. |
+| **Palette** | A saved value in QLC+ 5, such as a dimmer level, a colour or a position, that many scenes can share. Change the palette and every scene that takes its value from it follows. |
+| **Palette look** | A scene that takes its values from palettes: it names a fixture group and one or more palettes, and holds no values of its own. The QLC+ 5.3 Show Wizard builds its looks this way. A scene that stores its own values does not follow a palette. |
+| **Fixture Remap** | A tool of QLC+ itself that sends the lights of a show to other lights, one to one or one to many, and moves the scenes and buttons with them. It works inside one show. |
+| **Channel modifier** | A curve QLC+ puts on one channel of one light just before the signal goes out, for example to keep a light below 70%. It changes no scene. |
 | **Highest value wins** | The QLC+ rule for brightness and colour: when two things set the same channel, the higher value is used. It is why a scene at 0 cannot switch off a look that is still running. |
 | **LTP** | Latest takes precedence: the QLC+ rule for channels such as pan, tilt and gobo. The value set most recently stays, and the highest one does not win. |
 | **PANIC RESET** | A button Swiss Knife adds. It stops everything that is playing and puts every light in a safe, dark state: shutter open, no internal programs, heads centred. |

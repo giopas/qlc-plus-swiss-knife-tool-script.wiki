@@ -18,6 +18,7 @@ Swiss Knife is a toolkit for QLC+ 5 workspace files (`.qxw`). You open your show
 - **Learn the idea.** [[Show in Progress]] explains how one open show serves every tool, with a History you can undo and a single *Save as new file…*.
 - **Follow an example.** [[Tutorial Big Venue to Pub|From a big-venue show to a pub show in 30 minutes]] walks through the *adapt* route on a real show, with screenshots.
 - **Look up a word.** [[Words used here]] explains each lighting and QLC+ word in one sentence.
+- **Know what QLC+ already does.** [[Swiss Knife and QLC]] says, tool by tool, what QLC+ has built in (Fixture Remap, palettes, channel modifiers, the Show Wizard), when to use it, and what Swiss Knife adds.
 - **Let Claude help.** [[Connect Claude to Swiss Knife]] shows how to connect Claude Desktop or Claude Code, what Claude can reach (only the folders you list and Swiss Knife itself), and what to ask.
 
 ## How the screens work
@@ -46,8 +47,8 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 | Tool | What it does |
 |---|---|
 | [[Rig Reducer]] | Keep the fixtures of a smaller rig. Values, groups, empty functions and their buttons are cleaned up, and you can re-patch. |
-| [[Function Porter]] | Bring looks, chasers and effects, with their VC buttons and key or MIDI bindings, from another show. It also copies fixtures, groups and meshes. Other fixture types are translated by capability, and 14 fixtures can fan in to 6. |
-| [[Brightness]] | Scale the master dimmer of a fixture type across every scene, from 0 to 200%. |
+| [[Function Porter]] | Bring looks, chasers and effects, with their VC buttons and key or MIDI bindings, from another show. It also copies fixtures, groups and meshes. Other fixture types are translated by capability, and 14 fixtures can fan in to 6. The mapping can be saved for the next show. |
+| [[Brightness]] | Scale the master dimmer of a fixture type across every scene, from 0 to 200%. Looks that take their dimmer from a QLC+ Dimmer palette can follow too. |
 
 ### 3 · Create
 
@@ -92,6 +93,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 ## More pages
 
 - [[Words used here]]: every lighting and QLC+ word in one sentence, from *address* to *universe*.
+- [[Swiss Knife and QLC]]: what QLC+ already does by itself, when to use it, and what each Swiss Knife tool adds.
 - [[Show in Progress]]: one show for every tool, with apply, History, undo and one save with one report.
 - [[Recipe]]: every change since you opened the show, saved next to it. The command line replays it to the same file.
 - [[Show Profiles]]: the changes of one show, done again on another show, in the app or from the command line.
