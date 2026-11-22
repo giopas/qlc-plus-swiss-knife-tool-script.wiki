@@ -27,7 +27,7 @@ Swiss Knife is a companion to QLC+, not a replacement. It reads and writes QLC+ 
 
 A **palette** is a saved value, such as a dimmer level, a colour or a position, that many scenes can share. A scene that takes its values from palettes is a **palette look**: it holds a fixture group and one or more palettes, and no values of its own. Change the palette in QLC+ and every palette look that uses it follows. The QLC+ 5.3 Show Wizard builds its looks this way.
 
-A scene that stores its own values does not follow a palette, even when the show has one. Older shows and hand-built shows store their own values in each scene. For those, Swiss Knife's tools change the values themselves.
+A scene that stores its own values does not follow a palette, even when the show has one. Older shows and hand-built shows store their own values in each scene. For those, Swiss Knife's tools change the values themselves. [[Upgrade Older Shows|Upgrade to QLC+ 5.3]] can move the dimmer of some looks into Dimmer palettes (*Dimmer from palettes*): only looks whose lit lights share one level, and only when they play exactly the same afterwards.
 
 ## Channel modifiers in short
 

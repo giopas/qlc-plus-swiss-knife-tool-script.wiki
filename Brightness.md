@@ -81,6 +81,7 @@ Shows made by the QLC+ 5.3 Show Wizard build most looks as **palette looks**: th
 
 - **By default they stay as they are.** The sliders change the levels stored in scenes, and these looks store none.
 - **Tick *Also scale the Dimmer palettes*** to make them follow. When only the lights you scale use a palette, the palette itself is scaled. When other lights share it, Swiss Knife makes a scaled copy, for example *Dimmer Full 70%*, and only the looks of the scaled lights use it. The other lights keep the original.
+- **Looks moved to palettes by [[Upgrade Older Shows|Upgrade to QLC+ 5.3]]** (*Dimmer from palettes*) are palette looks too, and are handled the same way.
 - **A look that mixes lights at different levels** (an *All fixtures* group with PARs at 70% and spots at 100%) stays as it is. The bar counts these looks. Change them in QLC+, or give the lights the same level.
 
 ### 6. Preview and export
