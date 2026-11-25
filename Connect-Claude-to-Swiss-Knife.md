@@ -123,6 +123,12 @@ Claude looks the fixtures up, tells you which definition and mode it picked, and
 
 > Open Pub_6fix. Tonight's setlist is Song A, Song B, Song C. Match the songs to the functions of the show and show me what matched and what did not. When I say OK, build the chaser.
 
+**The same job on many shows**
+
+> In my Venues folder, upgrade every show to QLC+ 5.3.1 (only the cross-universe step), fix what the Doctor fixes by default, and tell me what is left in each. Don't save yet.
+
+Claude uses the `batch` tool: it opens each show in turn, runs the same steps and gives back one short table, one line per show. Nothing is written until you say so. When the table looks right, say *"now save them"*: each show that changed is saved as a new file with its report and recipe, next to the original. A show where a step fails is skipped and named; the others go on. See [Many shows at once](#many-shows-at-once).
+
 **Compare two versions**
 
 > Compare Pub_6fix_v3 with Pub_6fix and tell me in a few sentences what changed.
@@ -138,6 +144,34 @@ The easiest way is the **Ask Claude…** button in the Dictionary. It opens a wi
 Claude stores its own lines, asks Swiss Knife for a first draft of everything else (`draft_missing`) and names the helper steps ("Step 3 of Color Fade. Red on the band pair"). You correct what is wrong, say OK, and Claude saves `club_show_dictionary.txt` next to the show, or `_v2` if that name is taken. Load it in the Dictionary with **Load dictionary…**.
 
 Claude writes only what the names and the structure support. Read the table before you accept it. You can also say *"just do it, don't ask first"*, or limit it: *"only the chasers"*, *"only the Chorus FX frame"*.
+
+## Many shows at once
+
+Without `batch`, Claude opens a show, calls a tool, reads the whole answer, calls the next tool, and does it again for the next show. With ten shows that is slow and long answers fill the chat. `batch` takes the list of shows and the list of steps once, does all of it inside Swiss Knife and answers with a table.
+
+It stays as predictable as one show at a time:
+
+- The steps are the same tools Claude calls one by one, with the same arguments. A batch cannot open, save or delete anything by itself: opening each show and saving it as a new file is done by `batch` the way `open_show` and `save_show` do it.
+- Shows run in the order of their paths, at most 50 per batch, so the same request gives the same result.
+- `save` is off unless asked. Try it, read the table, then save.
+- Every saved file has its recipe next to it. The recipe rebuilds that file byte for byte, so you can always check what a batch did to a show.
+- Fixture and function IDs differ from show to show. Steps that need no ID (the Doctor's default fixes, the upgrade steps, new looks for *all*) are the ones that fit a batch.
+
+## Scripts with Claude Code
+
+For a job `batch` cannot describe (*"list every chaser slower than 60 BPM in all my shows"*, *"which shows use fixture model X?"*), Claude Code can write a short Python script that calls the same tools. Run it from the sources, in the repository folder:
+
+```python
+from core.sk_api import SwissKnife
+sk = SwissKnife()                    # the folders of Connect to Claude
+for s in sk.list_shows(limit=200)["shows"]:
+    sk.open_show(path=s["path"])
+    print(s["name"], sk.doctor_check()["by_code"])
+```
+
+Each tool is a function with the same name and arguments (`sk.doctor_fix()`, `sk.save_show(where=...)`), `SwissKnife.help("batch")` prints the guide, and a refusal raises `SwissKnifeError` with the text Claude would read. The rules are the same as for the connection, because the script goes through the same door: only your folders, new files only, the Doctor before saving, a recipe with every saved file. The script itself is ordinary code that Claude Code runs on your computer, so Claude Code asks you before running it, as it does for any command.
+
+To let Claude Code know about it, copy `docs/claude-code/SKILL.md` from the repository to `.claude/skills/swiss-knife/SKILL.md` in the folder where you use Claude Code.
 
 ## Ready requests and Claude's guide
 
@@ -158,7 +192,7 @@ Claude also has a `guide` tool. It answers with the arguments, the answer and an
 
 Claude Desktop asks before it uses a tool, and Swiss Knife has many small ones, so you will see a lot of questions at first. Choosing **Always allow** is reasonable, because the limits live in Swiss Knife and not in the question: only your folders, only new files, nothing deleted or overwritten. The one exception is a page from an earlier [[Tablet on stage]] export: Claude's tool stops and names the files, asks you, and replaces them only after you said yes. Files the Stage Monitor did not write are never replaced.
 
-Each tool also tells Claude whether it only reads or whether it changes the show in progress. Reading tools are the guide, the show list, summary, Doctor check, fixtures, source functions, looks options, Virtual Console pages, compare, Dictionary read and History. Where Claude Desktop lets you set permissions per tool (*Settings › Extensions › QLC+ Swiss Knife*), you can allow the reading group once and keep **Save as a new file** and **Dictionary: save as new file** on *Needs approval*. Those two are the only tools that write to disk.
+Each tool also tells Claude whether it only reads or whether it changes the show in progress. Reading tools are the guide, the show list, summary, Doctor check, fixtures, source functions, looks options, Virtual Console pages, compare, Dictionary read and History. Where Claude Desktop lets you set permissions per tool (*Settings › Extensions › QLC+ Swiss Knife*), you can allow the reading group once and keep **Save as a new file**, **Dictionary: save as new file** and **Batch** on *Needs approval*. Those three are the only tools that write to disk (Batch only with `save` on).
 
 ## The tools
 
@@ -178,6 +212,7 @@ Every tool, with its arguments and an example, is on [[Claude Tools]]. In short:
 | `dictionary_context`, `dictionary_set`, `dictionary_load`, `dictionary_save` | Read what the functions are, store descriptions, load and save the Dictionary `.txt` (new file only) |
 | `show_history`, `undo`, `redo` | The steps so far, and going back |
 | `save_show` | A new `.qxw` in a shared folder, with report and recipe |
+| `batch` | The same steps on many shows, one short table back ([Many shows at once](#many-shows-at-once)) |
 
 ## Is this computer online?
 
