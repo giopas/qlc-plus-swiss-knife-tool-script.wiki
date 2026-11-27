@@ -27,6 +27,7 @@ Claude Desktop can offer these from the Swiss Knife connection. The Dictionary's
 - Check a show: list_shows → open_show → doctor_check → doctor_fix → save_show.
 - The same on many shows: list_shows → batch (save=false, to see) → batch (save=true).
 - Smaller venue: open_show → rig_fixtures → reduce_rig (preview) → reduce_rig → doctor_check → save_show.
+- One light takes another's colours: open_show → rig_fixtures → copy_colours (preview) → copy_colours → save_show.
 - QLC+ 5.3 Show Wizard show: open_show → doctor_check → wizard_repair (no steps, to see) → wizard_repair (steps) → doctor_check → save_show.
 - Older show to QLC+ 5.3: open_show → doctor_check → upgrade_show (no steps, to see) → upgrade_show (steps) → doctor_check → save_show.
 - Bring looks from another show: source_functions → port_functions (preview) → port_functions → save_show.
@@ -61,6 +62,7 @@ QLC+ itself first (3.21.0): when a request fits a feature QLC+ already has, say 
 | `upgrade_show` | Upgrade to QLC+ 5.3 | Changes | Give a show made with QLC+ 5.0 to 5.2 what QLC+ 5.3 offers, without touching its looks: folders, palettes, an All Fixtures group, positions on the stage, a page per group, locked fixtures. |
 | `rig_fixtures` | List fixtures | Reads | List the fixtures of the show in progress (id, name, universe, address). Use it before `reduce_rig`. |
 | `reduce_rig` | Reduce the rig | Changes | Shrink the rig to the fixtures you keep; what only the dropped fixtures used goes too. |
+| `copy_colours` | Copy colours between fixtures | Changes | Give a fixture the colours another fixture shows, in every scene and sequence step. Its own brightness stays unless asked. |
 | `source_functions` | Porter: source functions | Reads | Open another show as the source for porting and list its functions. |
 | `port_functions` | Porter: port functions | Changes | Bring functions, with everything they need, from another show into the show in progress. |
 | `looks_options` | Looks: options | Reads | See what the Looks builder offers for this show before `build_looks`. |
@@ -262,6 +264,25 @@ Answers: The preview, or what was removed and the Doctor counts after.
 ```json
 {"keep": ["6", "7", "8"], "preview": true}
 ```
+
+### `copy_colours`
+
+Give a fixture the colours another fixture shows, in every scene and sequence step. Its own brightness stays unless asked.
+
+| Argument | Meaning |
+|---|---|
+| `pairs` | Fixture that changes → fixture it copies (ids from `rig_fixtures`): `{"7": "6", "8": "6"}`. |
+| `brightness` | `keep` (default): its dimmer and level stay, only the colour changes; a look where either is dark is left as it is. `source`: it also takes the other fixture's level, so it looks the same. |
+| `add` | true: also put it into the looks that set the other fixture but not it; there it plays like the other. |
+| `preview` | true: say what would change and change nothing. |
+
+Answers: The preview (`pairs` with scenes, steps, added, same, dark per fixture, `problems`, `lines`, the Doctor), or the step and the Doctor counts after, with `lines`.
+
+```json
+{"pairs": {"7": "6"}, "brightness": "keep", "preview": true}
+```
+
+Different models are translated by capability (RGB, RGBW, the nearest colour-wheel slot). Both need their .qxf. PANIC RESET, palette looks (QLC+ 5.3) and RGB matrices are left as they are and named in `lines`. Doing it twice changes nothing more.
 
 ### `source_functions`
 
@@ -580,7 +601,7 @@ Do the same steps on many shows in one call and get one short table back.
 |---|---|
 | `shows` | A list of .qxw paths in the shared folders. |
 | `query` | Instead of `shows`: the shows of list_shows whose path contains this text. |
-| `steps` | A list of {tool, args}, run in order on each show after it is opened. A step can be: show_summary, doctor_check, doctor_fix, wizard_repair, upgrade_show, rig_fixtures, reduce_rig, source_functions, port_functions, looks_options, build_looks, vc_pages, edit_vc, setlist, song_builder. |
+| `steps` | A list of {tool, args}, run in order on each show after it is opened. A step can be: show_summary, doctor_check, doctor_fix, wizard_repair, upgrade_show, rig_fixtures, reduce_rig, copy_colours, source_functions, port_functions, looks_options, build_looks, vc_pages, edit_vc, setlist, song_builder. |
 | `save` | true: save each show that changed as a NEW file with its report and recipe. false (default): nothing is written. |
 | `where` | A shared folder for the new files (default: next to each show). |
 

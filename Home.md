@@ -48,6 +48,7 @@ For jobs that need several tools, the Start screen offers guided routes: *New sh
 |---|---|
 | [[Rig Reducer]] | Keep the fixtures of a smaller rig. Values, groups, empty functions and their buttons are cleaned up, and you can re-patch. |
 | [[Function Porter]] | Bring looks, chasers and effects, with their VC buttons and key or MIDI bindings, from another show. It also copies fixtures, groups and meshes. Other fixture types are translated by capability, and 14 fixtures can fan in to 6. The mapping can be saved for the next show. |
+| [[Copy Colours]] | Give a light the colours another light shows, in every look. It keeps its own brightness, and different models are translated (RGB, RGBW, colour wheel). |
 | [[Brightness]] | Scale the master dimmer of a fixture type across every scene, from 0 to 200%. Looks that take their dimmer from a QLC+ Dimmer palette can follow too. |
 
 ### 3 · Create
