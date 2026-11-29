@@ -27,12 +27,35 @@ The views are on the left. The right side has five tabs:
 4. Click a mesh, in a view or in the list, to edit it:
    - **Centre X** (from the left edge, as seen from the audience), **Centre Z** (from the back edge) and **Bottom** (above the floor, 0 = standing on it), then **Move**, or **⤓ On the floor**.
    - **Rotation** (°) and **Scale** (%, the same on X/Y/Z unless you untick it), then **Apply**. With *keep it on its spot and height* the model stays where it was and on the floor.
-   - Under *Model file, duplicate, remove* you can relink the `.obj` file, ⧉ duplicate (0.5 m to the right), remove, and see the raw QLC+ values.
+   - **Delete** removes it from the stage. Under *Model file, duplicate, QLC+ values* you can relink the `.obj` file, ⧉ duplicate (0.5 m to the right) and see the raw QLC+ values.
+   - Several meshes selected: **Delete N mesh(es)** removes them in one step. The **Delete** key does the same. Fixtures are never removed here; Undo brings the meshes back.
 5. **Drag** a mesh in the plan (moves X/Z) or in the front view (moves X and height) in 10 mm steps. With several meshes selected, dragging one moves them all.
 6. **Place** one or several meshes with one click (tab *Place*, see below).
 7. **Add a mesh** (tab *Add*): list your folders of `.obj` models once (for example `~/Documents/QLC+/Meshes`), search, and press **＋ Add**. The mesh goes to the centre of the stage, standing on the floor. You can also paste the full path of an `.obj` file.
-8. **Stage** (tab *Stage*): choose the type (Simple ground, Simple box, Rock stage, Theatre stage) and the size. The meshes keep their place.
+8. **Stage** (tab *Stage*): choose the type (Simple ground, Simple box, Rock stage, Theatre stage) and the size, then say what the meshes and fixtures do when the size changes (see *Resize the stage* below).
 9. Every edit goes straight into the [[Show in Progress]] (as one step while you keep editing the stage). ↶ Undo and ↺ Discard changes work here. **Export a copy…** saves a separate file with `<name>_v<N+1>_stage_report.txt`.
+
+## Resize the stage
+
+Type the new width, height and depth in the *Stage* tab, pick what the meshes and fixtures do, and press **Apply**. The choice is remembered.
+
+| Choice | What happens |
+|---|---|
+| squeeze or stretch with it | Each mesh and fixture keeps its share of the room on every side. One touching the left wall still touches it, one in the middle stays in the middle, a light hung under the ceiling stays under the new ceiling. Nothing changes size, so on a much smaller stage things can end up close together. |
+| keep their distance from the centre | The rig stays around the middle of the stage and moves as a whole. A smaller stage can leave things outside on every side. |
+| keep their distance from the left and back edges | Nothing moves on the floor (how it worked before 3.24.0). A smaller stage can leave things outside on the right and the front. |
+
+Example: a 6 × 3 × 4 m box made 4 × 2.7 × 3 m with *squeeze or stretch*. The riser in the middle is still in the middle, the cube against the right wall is still against it, and the spots hung at 3 m now hang at 2.7 m.
+
+## What no longer fits
+
+A mesh or fixture that reaches past the stage is drawn in red, beside the stage: the two views grow to show it. The card **Off the stage** lists each one and the side it is past (left, right, back, front or too high). From there:
+
+- **Select them** selects them all, to move them with the *Place* tab or by dragging.
+- **Bring all inside** moves each one back inside by the shortest way. One larger than the stage is centred on it; one that is too high is lowered, never below the floor. With some of them selected, only those move.
+- **Delete these N mesh(es)** removes the meshes that are off the stage. The fixtures stay.
+
+Undo brings back anything changed here.
 
 ## Place one or several meshes
 
