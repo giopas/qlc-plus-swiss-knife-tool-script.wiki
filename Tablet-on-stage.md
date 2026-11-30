@@ -120,7 +120,7 @@ In Control mode *Previous* and *Next* do exactly what the pedal or the CueList's
 
 *Stop* keeps a longer hold in every case: twice the safety hold and never less than 1.2 s. Even with the hold off, a tap on Stop does nothing.
 
-*Stop* (since 3.5.5) is the CueList's own Stop button, so it stops that list the way the Stop button in QLC+ would, with the list's own fade. It needs a longer press, 1.2 s with the default safety hold (see *Safety hold* below). It works only while the list plays or is paused and is greyed out otherwise, because in QLC+ a Stop on a list that is already stopped sends it back to its first step. If the CueList uses the *Play/Stop/Pause* layout (set in the CueList's properties in QLC+), its second button pauses instead of stopping, and the tablet's button follows: it reads *Pause*, then *Resume*. *Play* is left out on purpose: the pedal or QLC+ starts the list again from the step where it stopped.
+*Stop* (since 3.5.5) is the CueList's own Stop button, so it stops that list the way the Stop button in QLC+ would, with the list's own fade. It needs a longer press, 1.2 s with the default safety hold (see *Safety hold* below). While the list plays or is paused it stops it. While the list is stopped the same button turns green and reads *Start list* (since 3.25.0): hold it and the CueList's own Play starts the list from the selected step, or the first. It never sends Stop to a stopped list, because in QLC+ that would send it back to its first step. If the CueList uses the *Play/Stop/Pause* layout (set in the CueList's properties in QLC+), its second button pauses instead of stopping, and the tablet's button follows: it reads *Pause*, then *Resume*.
 
 The buttons cannot play a different list, stop the other lists or jump to a step: in QLC+ 5.3.0 selecting a step while the list plays does not change what plays, so the page leaves it out. There is no blackout button either: QLC+ 5's web connection has no blackout command, only Virtual Console buttons set to *Blackout*, and those can get out of step with the real blackout.
 
@@ -163,7 +163,7 @@ The page keeps the tablet's screen on. It plays a tiny silent video in a loop, a
 
 Keep the tablet on its charger during a show. The computer running QLC+ must not go to sleep either: on a Mac, run `caffeinate -dis` in Terminal for the length of the show.
 
-In Control mode *Previous*, *Stop* and *Next* sit at the bottom. With the default safety hold, hold *Previous* or *Next* for 0.6 s and *Stop* for 1.2 s; with the hold off, tap *Previous* or *Next* (see *Safety hold* above).
+In Control mode *Previous*, *Stop* and *Next* sit at the bottom. With the default safety hold, hold *Previous* or *Next* for 0.6 s, *Start list* for 0.6 s and *Stop* for 1.2 s (the middle button is *Start list* while the list is stopped); with the hold off, tap *Previous* or *Next* (see *Safety hold* above).
 
 ## At home and at the gig
 
